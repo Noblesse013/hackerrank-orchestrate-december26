@@ -1,0 +1,215 @@
+{
+ "case_id": "case_548",
+ "request": {
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/lovable.md",
+   "scopes": [
+    "scope_609",
+    "scope_610"
+   ],
+   "eligible_scopes": [
+    "scope_609"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_113",
+     "scope_609"
+    ],
+    [
+     "ad_114",
+     "scope_609"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_609"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_609",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_609",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_610",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_548",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 1000
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_548",
+    "detail": "Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "campaign_briefs/lovable.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_609",
+    "detail": "Eligible Northeast placement (New Lovable users with a draft they have yet to publish, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2604",
+    "detail": "Northeast ad_113: 180 qualifying outcomes on $638.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1311",
+    "detail": "Northeast ad_113: post_publish_verification_failure_rate 35 of 480 (7.29%)."
+   },
+   {
+    "source_id": "delivery_1242",
+    "detail": "ad_113 ran in Northeast: $638.8 spend, 37,995 impressions, 1,149 clicks."
+   },
+   {
+    "source_id": "outcome-report_2606",
+    "detail": "Northeast ad_114: 120 qualifying outcomes on $638.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1312",
+    "detail": "Northeast ad_114: post_publish_verification_failure_rate 70 of 1000 (7%)."
+   },
+   {
+    "source_id": "scope_610",
+    "detail": "Singapore New Lovable users with a draft they have yet to publish (Android, age 25-34) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $145 to ad_113 in Northeast (cost per outcome $3.55, post publish verification failure rate 7.29% vs <= 10%)."
+ }
+}

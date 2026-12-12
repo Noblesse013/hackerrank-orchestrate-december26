@@ -1,0 +1,288 @@
+{
+ "case_id": "case_316",
+ "request": {
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/postman.md",
+   "scopes": [
+    "scope_840",
+    "scope_841",
+    "scope_842",
+    "scope_843"
+   ],
+   "eligible_scopes": [
+    "scope_840",
+    "scope_841",
+    "scope_843"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_25",
+     "scope_843"
+    ],
+    [
+     "ad_24",
+     "scope_841"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_843"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_840",
+     "fundable": false,
+     "reason": "scope has no spend room ($0 cap)"
+    },
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_841",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_842",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_843",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_316",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_840"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 115,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 315
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_841"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 450
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 500
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_25",
+     "ad_25 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per unique confirmed intended guide download falls and failed guide delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_316",
+    "detail": "Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "campaign_briefs/postman.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_840",
+    "detail": "Eligible United States placement (Platform leads building a shortlist for their API catalog, Facebook iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_841",
+    "detail": "Eligible United States placement (Platform leads building a shortlist for their API catalog, Facebook web). Spend cap $140."
+   },
+   {
+    "source_id": "scope_843",
+    "detail": "Eligible Canada placement (Platform leads building a shortlist for their API catalog, Facebook web). Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_3373",
+    "detail": "United States ad_24: 115 qualifying outcomes on $269.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1673",
+    "detail": "United States ad_24: failed_guide_delivery_rate 20 of 315 (6.35%)."
+   },
+   {
+    "source_id": "outcome-report_3375",
+    "detail": "United States ad_24: 75 qualifying outcomes on $269.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1674",
+    "detail": "United States ad_24: failed_guide_delivery_rate 25 of 450 (5.56%)."
+   },
+   {
+    "source_id": "scope_842",
+    "detail": "Canada Platform leads building a shortlist for their API catalog (Android, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_3379",
+    "detail": "Canada ad_25: 105 qualifying outcomes on $269.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1676",
+    "detail": "Canada ad_25: failed_guide_delivery_rate 25 of 500 (5%)."
+   },
+   {
+    "source_id": "delivery_1607",
+    "detail": "ad_25 ran in Canada: $269.55 spend, 28,070 impressions, 1,349 clicks."
+   }
+  ],
+  "rationale": "Fund $140 to ad_25 in Canada (cost per outcome $2.57, failed guide delivery rate 5% vs <= 8%). Not funded: ad_24 in United States (scope has no spend room ($0 cap))."
+ }
+}

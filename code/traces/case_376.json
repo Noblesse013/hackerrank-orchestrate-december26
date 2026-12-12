@@ -1,0 +1,444 @@
+{
+ "case_id": "case_376",
+ "request": {
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/stripe.md",
+   "scopes": [
+    "scope_1263",
+    "scope_1264"
+   ],
+   "eligible_scopes": [
+    "scope_1263"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_839",
+    "ad-limit_841",
+    "ad-limit_843",
+    "ad-limit_844"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_840",
+    "ad-limit_842"
+   ],
+   "comparisons": [
+    "ab-test_376"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_839": "superseded",
+    "ad-limit_841": "superseded",
+    "ad-limit_843": "creative_requirement",
+    "ad-limit_844": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_205@scope_1263#0",
+     "ad_id": "ad_205",
+     "scope_id": "scope_1263",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_843",
+     "played_window": [
+      "00:21.0",
+      "00:25.8"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.15 with the requirement (best 0.15); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_204@scope_1263#0",
+     "ad_id": "ad_204",
+     "scope_id": "scope_1263",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_844",
+     "played_window": [
+      "00:20.7",
+      "00:24.5"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.12 with the requirement (best 0.15); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_205",
+     "scope_1263"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_205",
+     "scope": {
+      "scope_id": "scope_1263"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_205",
+     "scope_id": "scope_1263",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_204",
+     "scope_id": "scope_1263",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.12 with the requirement (best 0.15); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_178",
+     "scope_id": "scope_1264",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_376"
+   ],
+   "segment_deliveries": [
+    "delivery_2212",
+    "delivery_2213"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_376",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 46,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 220
+    }
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 34,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 275
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:24.4–00:25.8 scene.",
+    "reference": "00:24.4–00:25.8",
+    "reason": "That segment drew 21 CTA clicks from 4042 playbacks (0.52 per 100), the strongest in the clip.",
+    "source_id": "video-segment_584"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_376",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_204) 34 qualifying outcomes on $362.2 ($10.65 each), live_mode_misrouting_rate 0% meets the 2% limit; arm_02 (ad_205) 46 qualifying outcomes on $362.2 ($7.87 each), live_mode_misrouting_rate 0% meets the 2% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_204"
+      ],
+      "delivery_ids": [
+       "delivery_2213"
+      ],
+      "spend_usd": 362.2,
+      "qualifying_outcomes": 34,
+      "cost_per_outcome": 10.65,
+      "secondary_value": 0,
+      "secondary_counts": "0/275",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_205"
+      ],
+      "delivery_ids": [
+       "delivery_2212"
+      ],
+      "spend_usd": 362.2,
+      "qualifying_outcomes": 46,
+      "cost_per_outcome": 7.87,
+      "secondary_value": 0,
+      "secondary_counts": "0/220",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_205",
+     "ad_205 with open with the 00:24.4–00:25.8 scene"
+    ],
+    "varied": [
+     "open with the 00:24.4–00:25.8 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first completed assigned test mode checkout falls and live mode misrouting rate stays <= 2% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_376",
+    "detail": "Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-23."
+   },
+   {
+    "source_id": "campaign_briefs/stripe.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1263",
+    "detail": "Eligible US Eastern placement (Small merchants trying Payment Links with a test customer, LinkedIn web). Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_5242",
+    "detail": "US Eastern ad_205: 46 qualifying outcomes on $362.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2242",
+    "detail": "US Eastern ad_205: live_mode_misrouting_rate 0 of 220 (0%)."
+   },
+   {
+    "source_id": "ad-limit_843",
+    "detail": "ad_205 in US Eastern: Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-metho (max $140)."
+   },
+   {
+    "source_id": "delivery_2212",
+    "detail": "ad_205 ran in US Eastern: $362.2 spend, 28,350 impressions, 525 clicks."
+   },
+   {
+    "source_id": "outcome-report_5243",
+    "detail": "US Eastern ad_204: 34 qualifying outcomes on $362.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2243",
+    "detail": "US Eastern ad_204: live_mode_misrouting_rate 0 of 275 (0%)."
+   },
+   {
+    "source_id": "ad-limit_844",
+    "detail": "ad_204 in US Eastern: Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-metho (max $140)."
+   },
+   {
+    "source_id": "scope_1264",
+    "detail": "US Pacific Small merchants trying Payment Links with a test customer (web, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_376",
+    "detail": "Completed comparison: arm_01 ad_204 34 outcomes on $362.2, secondary 0/275; arm_02 ad_205 46 outcomes on $362.2, secondary 0/220"
+   },
+   {
+    "source_id": "delivery_742",
+    "detail": "Reference ad_109 (Square) in US Eastern on 2026-10-15: $684.27 spend, 1,089 clicks, 90 verified_first_invoice_paid. Not a usable benchmark: peer brand Square; measures verified_first_invoice_paid instead of first_completed_assigned_test_mode_checkout; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1085",
+    "detail": "delivery_742 next_step_started = 495 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1086",
+    "detail": "delivery_742 verified_first_invoice_paid = 90 (A merchant's first invoice payment was verified.)"
+   },
+   {
+    "source_id": "delivery_743",
+    "detail": "Reference ad_109 (Square) in US Pacific on 2026-10-13: $427.56 spend, 774 clicks, 90 verified_first_invoice_paid. Not a usable benchmark: peer brand Square; measures verified_first_invoice_paid instead of first_completed_assigned_test_mode_checkout; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1087",
+    "detail": "delivery_743 next_step_started = 378 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1088",
+    "detail": "delivery_743 verified_first_invoice_paid = 90 (A merchant's first invoice payment was verified.)"
+   },
+   {
+    "source_id": "delivery_744",
+    "detail": "Reference ad_110 (Square) in US Eastern on 2026-10-14: $766.08 spend, 1,224 clicks, 90 verified_first_merchant_payment. Not a usable benchmark: peer brand Square; measures verified_first_merchant_payment instead of first_completed_assigned_test_mode_checkout; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1089",
+    "detail": "delivery_744 next_step_started = 486 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1090",
+    "detail": "delivery_744 verified_first_merchant_payment = 90 (A merchant received its first verified payment.)"
+   },
+   {
+    "source_id": "delivery_745",
+    "detail": "Reference ad_110 (Square) in US Pacific on 2026-10-12: $703.68 spend, 1,200 clicks, 192 verified_first_merchant_payment. Not a usable benchmark: peer brand Square; measures verified_first_merchant_payment instead of first_completed_assigned_test_mode_checkout; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1091",
+    "detail": "delivery_745 next_step_started = 756 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1092",
+    "detail": "delivery_745 verified_first_merchant_payment = 192 (A merchant received its first verified payment.)"
+   },
+   {
+    "source_id": "delivery_2057",
+    "detail": "Reference ad_110 (Square) in US Eastern on 2026-10-14: $675.5 spend, 2,140 clicks, 90 verified_first_merchant_payment. Not a usable benchmark: peer brand Square; measures verified_first_merchant_payment instead of first_completed_assigned_test_mode_checkout; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4322",
+    "detail": "delivery_2057 outbound_click = 2140 (Paid outbound clicks. Reporting window 2026-10-08 through 2026-10-14.)"
+   },
+   {
+    "source_id": "outcome-report_4323",
+    "detail": "delivery_2057 verified_first_merchant_payment = 90 (Square campaign outcome. A merchant received its first verified payment.)"
+   },
+   {
+    "source_id": "delivery_2159",
+    "detail": "Reference ad_110 (Square) in US Eastern on 2026-10-14: $831.6 spend, 1,683 clicks, 99 verified_first_merchant_payment. Not a usable benchmark: peer brand Square; measures verified_first_merchant_payment instead of first_completed_assigned_test_mode_checkout; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4535",
+    "detail": "delivery_2159 engagement_interaction = 2354 (All counted interactions, including clicks and reactions. Reporting window 2026-10-01 through 2026-10-14.)"
+   },
+   {
+    "source_id": "outcome-report_4536",
+    "detail": "delivery_2159 verified_first_merchant_payment = 99 (Square campaign outcome. A merchant received its first verified payment.)"
+   },
+   {
+    "source_id": "video-segment_584",
+    "detail": "ad_205 00:24.4–00:25.8: 21 CTA clicks from 4042 playbacks (0.52 per 100)."
+   },
+   {
+    "source_id": "video-segment_580",
+    "detail": "ad_204 00:21.9–00:23.4: 26 CTA clicks from 4292 playbacks (0.61 per 100)."
+   },
+   {
+    "source_id": "ad_205",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The test-flow explai': met (lexical). lexical match 0.15 with the requirement (best 0.15); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_204",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The test-flow explai': not met (lexical). lexical match 0.12 with the requirement (best 0.15); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $140 to ad_205 in US Eastern (cost per outcome $7.87, live mode misrouting rate 0% vs <= 2%). Not funded: ad_204 in US Eastern (creative requirement not met: lexical match 0.12 with the requirement (best 0.15); model verdict unavailable)."
+ }
+}

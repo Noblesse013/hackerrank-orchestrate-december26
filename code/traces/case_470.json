@@ -1,0 +1,250 @@
+{
+ "case_id": "case_470",
+ "request": {
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "question": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "net_value",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.6,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/chagee.md",
+   "scopes": [
+    "scope_564",
+    "scope_565"
+   ],
+   "eligible_scopes": [
+    "scope_564"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_740",
+    "ad-limit_742"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_741"
+   ],
+   "comparisons": [],
+   "ms": 9
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_reservation",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_740": "contribution_terms",
+    "ad-limit_742": "contribution_terms"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_reservation",
+   "ranked": [],
+   "allocations": [],
+   "unallocated_budget_usd": 135,
+   "candidate_status": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_564",
+     "fundable": false,
+     "reason": "non-positive historical net value"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_564",
+     "fundable": false,
+     "reason": "non-positive historical net value"
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_565",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_470",
+  "allocations": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "net_value",
+     "value": -286.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 595
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "net_value",
+     "value": -232.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 873
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current creative",
+     "creative with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled paid featured tiramisu drink order falls and paid pickup cancellation rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_470",
+    "detail": "Budget $135, objective net_value on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "campaign_briefs/chagee.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_564",
+    "detail": "Eligible Los Angeles placement (Customers choosing between the oolong and matcha pickup drinks, Instagram iOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "Los Angeles ad_102: 108 qualifying outcomes on $988.47 spend."
+   },
+   {
+    "source_id": "secondary-report_1241",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 35 of 595 (5.88%)."
+   },
+   {
+    "source_id": "ad-limit_742",
+    "detail": "ad_102 in Los Angeles: Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per- (max $135)."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "Los Angeles ad_101: 144 qualifying outcomes on $988.47 spend."
+   },
+   {
+    "source_id": "secondary-report_1242",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 54 of 873 (6.19%)."
+   },
+   {
+    "source_id": "ad-limit_740",
+    "detail": "ad_101 in Los Angeles: Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per- (max $135)."
+   },
+   {
+    "source_id": "scope_565",
+    "detail": "Ho Chi Minh City Customers choosing between the oolong and matcha pickup drinks (Android, age 25-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Ho Chi Minh City on 2026-07-15: $749.52 spend, 1,192 clicks, 120 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1081",
+    "detail": "delivery_740 next_step_started = 488 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1082",
+    "detail": "delivery_740 fulfilled_mint_drink_pickup_order = 120 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Hanoi on 2026-07-16: $936.84 spend, 1,908 clicks, 216 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1083",
+    "detail": "delivery_741 next_step_started = 456 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1084",
+    "detail": "delivery_741 fulfilled_mint_drink_pickup_order = 216 (One fulfilled paid pickup order including a featured mint drink.)"
+   }
+  ],
+  "rationale": "Hold the spend: no eligible ad has a settled qualifying result that also meets the secondary limit at the cutoff. Not funded: ad_102 in Los Angeles (non-positive historical net value); ad_101 in Los Angeles (non-positive historical net value). $135 stays unallocated because the caps and limits do not support more spend."
+ }
+}

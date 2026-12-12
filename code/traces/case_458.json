@@ -1,0 +1,294 @@
+{
+ "case_id": "case_458",
+ "request": {
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/barnes-and-noble.md",
+   "scopes": [
+    "scope_169",
+    "scope_170"
+   ],
+   "eligible_scopes": [
+    "scope_169"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_458"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_159",
+     "scope_169"
+    ],
+    [
+     "ad_50",
+     "scope_169"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_159",
+     "scope": {
+      "scope_id": "scope_169"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_169",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_159",
+     "scope_id": "scope_169",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_170",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_458"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_458",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "net_value",
+     "value": 1819.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 43,
+     "denominator": 602
+    }
+   },
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "net_value",
+     "value": 3457.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 678
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_458",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Barnes & Noble treatment in Northeast. Added an opening line to the existing ad copy. The caption opens with “Check when the Cozy Cottage playset can arrive before ordering.” The button re"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Barnes & Noble control ran on Instagram feed "
+    ],
+    "finding": "arm_01 (ad_50) 98 qualifying outcomes on $728.28 ($7.43 each), late_gift_delivery_rate 7.14% meets the 8% limit; arm_02 (ad_159) 161 qualifying outcomes on $728.28 ($4.52 each), late_gift_delivery_rate 7.08% meets the 8% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_50"
+      ],
+      "delivery_ids": [
+       "delivery_587"
+      ],
+      "spend_usd": 728.28,
+      "qualifying_outcomes": 98,
+      "cost_per_outcome": 7.43,
+      "secondary_value": 7.14,
+      "secondary_counts": "43/602",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_159"
+      ],
+      "delivery_ids": [
+       "delivery_588"
+      ],
+      "spend_usd": 728.28,
+      "qualifying_outcomes": 161,
+      "cost_per_outcome": 4.52,
+      "secondary_value": 7.08,
+      "secondary_counts": "48/678",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_159",
+     "ad_159 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible playset order falls and late gift delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_458",
+    "detail": "Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "campaign_briefs/barnes-and-noble.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_169",
+    "detail": "Eligible Northeast placement (Gift shoppers browsing the Calico Critters playsets, Instagram iOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_1230",
+    "detail": "Northeast ad_50: 98 qualifying outcomes on $728.28 spend."
+   },
+   {
+    "source_id": "secondary-report_678",
+    "detail": "Northeast ad_50: late_gift_delivery_rate 43 of 602 (7.14%)."
+   },
+   {
+    "source_id": "outcome-report_1232",
+    "detail": "Northeast ad_159: 161 qualifying outcomes on $728.28 spend."
+   },
+   {
+    "source_id": "secondary-report_679",
+    "detail": "Northeast ad_159: late_gift_delivery_rate 48 of 678 (7.08%)."
+   },
+   {
+    "source_id": "delivery_588",
+    "detail": "ad_159 ran in Northeast: $728.28 spend, 44,026 impressions, 1,929 clicks."
+   },
+   {
+    "source_id": "scope_170",
+    "detail": "Midwest Gift shoppers browsing the Calico Critters playsets (Android, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_458",
+    "detail": "Completed comparison: arm_01 ad_50 98 outcomes on $728.28, secondary 43/602; arm_02 ad_159 161 outcomes on $728.28, secondary 48/678"
+   }
+  ],
+  "rationale": "Fund $125 to ad_159 in Northeast (net value $3,457.72, late gift delivery rate 7.08% vs <= 8%)."
+ }
+}

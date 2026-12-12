@@ -1,0 +1,229 @@
+{
+ "case_id": "case_277",
+ "request": {
+  "case_id": "case_277",
+  "campaign_id": "campaign_30",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2139 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/github.md",
+   "scopes": [
+    "scope_1206",
+    "scope_1207",
+    "scope_1208"
+   ],
+   "eligible_scopes": [
+    "scope_1207"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "reference_delivery_ids": [
+     "delivery_2139"
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_139",
+     "scope_1207"
+    ],
+    [
+     "ad_140",
+     "scope_1207"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1207"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_1206",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_1207",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_1207",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_1208",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_277",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "spend_usd": 432.9,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 228
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "spend_usd": 432.9,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 384
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_277",
+    "detail": "Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-15."
+   },
+   {
+    "source_id": "campaign_briefs/github.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1207",
+    "detail": "Eligible Northeast placement (Maintainers trying the assigned workflow in a practice organization, Facebook iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1206",
+    "detail": "Northeast Maintainers trying the assigned workflow in a practice organization (iOS, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_4486",
+    "detail": "Northeast ad_139: 96 qualifying outcomes on $432.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2182",
+    "detail": "Northeast ad_139: workflow_verification_failure_rate 24 of 228 (10.53%)."
+   },
+   {
+    "source_id": "delivery_2136",
+    "detail": "ad_139 ran in Northeast: $432.9 spend, 32,076 impressions, 804 clicks."
+   },
+   {
+    "source_id": "outcome-report_4488",
+    "detail": "Northeast ad_140: 72 qualifying outcomes on $432.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2183",
+    "detail": "Northeast ad_140: workflow_verification_failure_rate 36 of 384 (9.38%)."
+   },
+   {
+    "source_id": "scope_1208",
+    "detail": "West Coast Maintainers trying the assigned workflow in a practice organization (Android, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $130 to ad_139 in Northeast (cost per outcome $4.51, workflow verification failure rate 10.53% vs <= 12%)."
+ }
+}

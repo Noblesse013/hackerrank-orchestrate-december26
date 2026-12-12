@@ -1,0 +1,294 @@
+{
+ "case_id": "case_250",
+ "request": {
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ramp.md",
+   "scopes": [
+    "scope_175",
+    "scope_176"
+   ],
+   "eligible_scopes": [
+    "scope_175"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_250"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_161",
+     "scope_175"
+    ],
+    [
+     "ad_54",
+     "scope_175"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_161",
+     "scope": {
+      "scope_id": "scope_175"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_175",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_161",
+     "scope_id": "scope_175",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_176",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_250"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_250",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 208
+    }
+   },
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 110
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Ramp treatment in Northeast. The caption opens with “See which team owns a charge before your next AI-spend review.” The button reads “See Details”. Added an opening line to the existing a"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp control ran on LinkedIn feed in Northeast on 2025-1"
+    ],
+    "finding": "arm_01 (ad_54) 33 qualifying outcomes on $291.06 ($8.82 each), qualified_demo_no_show_rate 18.75% meets the 20% limit; arm_02 (ad_161) 75 qualifying outcomes on $291.06 ($3.88 each), qualified_demo_no_show_rate 19.09% meets the 20% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_54"
+      ],
+      "delivery_ids": [
+       "delivery_596"
+      ],
+      "spend_usd": 291.06,
+      "qualifying_outcomes": 33,
+      "cost_per_outcome": 8.82,
+      "secondary_value": 18.75,
+      "secondary_counts": "39/208",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_161"
+      ],
+      "delivery_ids": [
+       "delivery_597"
+      ],
+      "spend_usd": 291.06,
+      "qualifying_outcomes": 75,
+      "cost_per_outcome": 3.88,
+      "secondary_value": 19.09,
+      "secondary_counts": "21/110",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_161",
+     "ad_161 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per attended qualified token spend demo falls and qualified demo no show rate stays <= 20% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_250",
+    "detail": "Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-16."
+   },
+   {
+    "source_id": "campaign_briefs/ramp.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Eligible Northeast placement (Finance leads trying to trace AI charges to teams, LinkedIn web). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1248",
+    "detail": "Northeast ad_54: 33 qualifying outcomes on $291.06 spend."
+   },
+   {
+    "source_id": "secondary-report_688",
+    "detail": "Northeast ad_54: qualified_demo_no_show_rate 39 of 208 (18.75%)."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "Northeast ad_161: 75 qualifying outcomes on $291.06 spend."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "Northeast ad_161: qualified_demo_no_show_rate 21 of 110 (19.09%)."
+   },
+   {
+    "source_id": "delivery_597",
+    "detail": "ad_161 ran in Northeast: $291.06 spend, 19,584 impressions, 958 clicks."
+   },
+   {
+    "source_id": "scope_176",
+    "detail": "West Coast Finance leads trying to trace AI charges to teams (web, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_250",
+    "detail": "Completed comparison: arm_01 ad_54 33 outcomes on $291.06, secondary 39/208; arm_02 ad_161 75 outcomes on $291.06, secondary 21/110"
+   }
+  ],
+  "rationale": "Fund $130 to ad_161 in Northeast (cost per outcome $3.88, qualified demo no show rate 19.09% vs <= 20%)."
+ }
+}

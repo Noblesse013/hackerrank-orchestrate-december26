@@ -1,0 +1,242 @@
+{
+ "case_id": "case_281",
+ "request": {
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cursor.md",
+   "scopes": [
+    "scope_469",
+    "scope_470"
+   ],
+   "eligible_scopes": [
+    "scope_469"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_100"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "conditional_test": {
+     "ad_id": "ad_135",
+     "condition": "settled qualifying count is zero"
+    },
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_100": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_136",
+     "scope_469"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_469"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated_budget_usd": 63,
+   "candidate_status": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_469",
+     "fundable": false,
+     "reason": "zero confirmed qualifying outcomes"
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_469",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_470",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_281",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 440.28,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 512
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 522.84,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 344
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_135",
+     "revised ad_135"
+    ],
+    "varied": [
+     "creative message"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch only if the revision produces settled qualifying outcomes at a lower cost and the secondary metric stays within the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_281",
+    "detail": "Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "campaign_briefs/cursor.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "Eligible Northeast placement (Developers who cloned the starter repo and opened setup, YouTube Windows). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2125",
+    "detail": "Northeast ad_135: 0 qualifying outcomes on $440.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1097",
+    "detail": "Northeast ad_135: first_exercise_test_failure_rate 52 of 512 (10.16%)."
+   },
+   {
+    "source_id": "outcome-report_2123",
+    "detail": "Northeast ad_136: 44 qualifying outcomes on $522.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "Northeast ad_136: first_exercise_test_failure_rate 36 of 344 (10.47%)."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "ad_136 in Northeast: Current approved ceiling for this delivery line. (max $62)."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "ad_136 ran in Northeast: $522.84 spend, 30,261 impressions, 1,105 clicks."
+   },
+   {
+    "source_id": "scope_470",
+    "detail": "West Coast Developers who cloned the starter repo and opened setup (Windows, age 18-24) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $62 to ad_136 in Northeast (cost per outcome $11.88, first exercise test failure rate 10.47% vs <= 12%). Not funded: ad_135 in Northeast (zero confirmed qualifying outcomes). $63 stays unallocated because the caps and limits do not support more spend."
+ }
+}

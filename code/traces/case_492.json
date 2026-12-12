@@ -1,0 +1,224 @@
+{
+ "case_id": "case_492",
+ "request": {
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/bose.md",
+   "scopes": [
+    "scope_966",
+    "scope_967"
+   ],
+   "eligible_scopes": [
+    "scope_966",
+    "scope_967"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_386",
+    "ad-limit_387",
+    "ad-limit_389"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_388"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_386": "superseded",
+    "ad-limit_387": "spend_cap",
+    "ad-limit_389": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_124",
+     "scope_967"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_967"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated_budget_usd": 78,
+   "candidate_status": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_966",
+     "fundable": false,
+     "reason": "ad-limit_387 allows $0 for this ad"
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_967",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_492",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_966"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 276,
+    "primary": {
+     "name": "net_value",
+     "value": 10648.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 504
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "net_value",
+     "value": 7624.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 276
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_492",
+    "detail": "Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-18."
+   },
+   {
+    "source_id": "campaign_briefs/bose.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_966",
+    "detail": "Eligible New York placement (Audio shoppers checking whether the Coastal finish can ship locally, Instagram iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_967",
+    "detail": "Eligible Massachusetts placement (Audio shoppers checking whether the Coastal finish can ship locally, Instagram Android). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_3754",
+    "detail": "New York ad_123: 276 qualifying outcomes on $943.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1856",
+    "detail": "New York ad_123: coastal_collection_return_rate 24 of 504 (4.76%)."
+   },
+   {
+    "source_id": "ad-limit_387",
+    "detail": "ad_123 in New York: Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred. (max $0)."
+   },
+   {
+    "source_id": "outcome-report_3756",
+    "detail": "Massachusetts ad_124: 204 qualifying outcomes on $943.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1857",
+    "detail": "Massachusetts ad_124: coastal_collection_return_rate 12 of 276 (4.35%)."
+   },
+   {
+    "source_id": "ad-limit_389",
+    "detail": "ad_124 in Massachusetts: Approved local backup capacity. (max $77)."
+   },
+   {
+    "source_id": "delivery_1788",
+    "detail": "ad_124 ran in Massachusetts: $943.32 spend, 87,770 impressions, 1,848 clicks."
+   }
+  ],
+  "rationale": "Fund $77 to ad_124 in Massachusetts (net value $7,624.68, coastal collection return rate 4.35% vs <= 8%). Not funded: ad_123 in New York (ad-limit_387 allows $0 for this ad). $78 stays unallocated because the caps and limits do not support more spend."
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "case_id": "case_122",
+ "request": {
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 176,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/chagee.md",
+   "scopes": [
+    "scope_325",
+    "scope_326"
+   ],
+   "eligible_scopes": [
+    "scope_325",
+    "scope_326"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_66",
+    "ad-limit_67"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_68"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "test_pricing": {
+     "per_arm_usd": 27,
+     "arms": 2,
+     "setup_fee_usd": 0
+    },
+    "test_market": "Los Angeles",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_66": "superseded",
+    "ad-limit_67": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_102",
+     "scope_325"
+    ],
+    [
+     "ad_101",
+     "scope_326"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_325"
+     },
+     "allocation_usd": 68
+    },
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_326"
+     },
+     "allocation_usd": 71
+    }
+   ],
+   "unallocated_budget_usd": 37,
+   "candidate_status": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_325",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_325",
+     "fundable": false,
+     "reason": "secondary 10.71% misses the <= 8% limit"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_326",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": {
+    "estimated_cost_usd": 54,
+    "available_for_test_usd": 37,
+    "fits_budget": false,
+    "shortfall_usd": 17,
+    "per_arm_affordable_usd": 18.5
+   }
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_122",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "allocation_usd": 68
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_budget_usd": 37,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 48
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 56
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 45
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_102",
+     "ad_102 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled paid featured tiramisu drink order falls and paid pickup cancellation rate stays <= 8% after both arms settle.",
+    "estimated_cost_usd": 54,
+    "available_for_test_usd": 37,
+    "fits_budget": false,
+    "shortfall_usd": 17,
+    "per_arm_affordable_usd": 18.5
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_122",
+    "detail": "Budget $176, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22."
+   },
+   {
+    "source_id": "campaign_briefs/chagee.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_325",
+    "detail": "Eligible Los Angeles placement (adults in participating shops’ pickup areas, Facebook iOS). Spend cap $86."
+   },
+   {
+    "source_id": "scope_326",
+    "detail": "Eligible Orange County placement (adults in participating shops’ pickup areas, Facebook Android). Spend cap $71."
+   },
+   {
+    "source_id": "outcome-report_1613",
+    "detail": "Los Angeles ad_102: 21 qualifying outcomes on $106 spend."
+   },
+   {
+    "source_id": "secondary-report_876",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 2 of 48 (4.17%)."
+   },
+   {
+    "source_id": "ad-limit_67",
+    "detail": "ad_102 in Los Angeles: Signed placement clearance for the current rollout. (max $68)."
+   },
+   {
+    "source_id": "delivery_807",
+    "detail": "ad_102 ran in Los Angeles: $106 spend, 9,880 impressions, 258 clicks."
+   },
+   {
+    "source_id": "outcome-report_1617",
+    "detail": "Los Angeles ad_101: 28 qualifying outcomes on $106 spend."
+   },
+   {
+    "source_id": "secondary-report_878",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 6 of 56 (10.71%)."
+   },
+   {
+    "source_id": "outcome-report_1615",
+    "detail": "Orange County ad_101: 15 qualifying outcomes on $106 spend."
+   },
+   {
+    "source_id": "secondary-report_877",
+    "detail": "Orange County ad_101: paid_pickup_cancellation_rate 3 of 45 (6.67%)."
+   },
+   {
+    "source_id": "delivery_808",
+    "detail": "ad_101 ran in Orange County: $106 spend, 10,290 impressions, 297 clicks."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Ho Chi Minh City on 2026-07-15: $749.52 spend, 1,192 clicks, 120 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1081",
+    "detail": "delivery_740 next_step_started = 488 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1082",
+    "detail": "delivery_740 fulfilled_mint_drink_pickup_order = 120 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Hanoi on 2026-07-16: $936.84 spend, 1,908 clicks, 216 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1083",
+    "detail": "delivery_741 next_step_started = 456 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1084",
+    "detail": "delivery_741 fulfilled_mint_drink_pickup_order = 216 (One fulfilled paid pickup order including a featured mint drink.)"
+   }
+  ],
+  "rationale": "Fund $68 to ad_102 in Los Angeles (cost per outcome $5.05, paid pickup cancellation rate 4.17% vs <= 8%); $71 to ad_101 in Orange County (cost per outcome $7.07, paid pickup cancellation rate 6.67% vs <= 8%). Not funded: ad_101 in Los Angeles (secondary 10.71% misses the <= 8% limit). $37 stays unallocated because the caps and limits do not support more spend."
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "case_id": "case_165",
+ "request": {
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $125. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cursor.md",
+   "scopes": [
+    "scope_1388",
+    "scope_1389"
+   ],
+   "eligible_scopes": [
+    "scope_1388",
+    "scope_1389"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_501",
+    "ad-limit_502",
+    "ad-limit_503"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_504"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap_usd": 125,
+      "effective_on": "2026-10-05"
+     }
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_501": "superseded",
+    "ad-limit_502": "spend_cap",
+    "ad-limit_503": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_135",
+     "scope_1388"
+    ],
+    [
+     "ad_136",
+     "scope_1389"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1388"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_1389"
+     },
+     "allocation_usd": 53
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_1388",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_1389",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_165",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 506
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 258
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_135",
+     "ad_135 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first submitted review of passing agent change falls and first exercise test failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_165",
+    "detail": "Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "campaign_briefs/cursor.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1388",
+    "detail": "Eligible Northeast placement (Developers setting up the assigned Cursor starter repo, LinkedIn macOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1389",
+    "detail": "Eligible West Coast placement (Developers setting up the assigned Cursor starter repo, LinkedIn macOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_5006",
+    "detail": "Northeast ad_135: 96 qualifying outcomes on $438.06 spend."
+   },
+   {
+    "source_id": "secondary-report_2396",
+    "detail": "Northeast ad_135: first_exercise_test_failure_rate 46 of 506 (9.09%)."
+   },
+   {
+    "source_id": "ad-limit_502",
+    "detail": "ad_135 in Northeast: Current signed spend clearance for this placement. (max $72)."
+   },
+   {
+    "source_id": "delivery_2385",
+    "detail": "ad_135 ran in Northeast: $438.06 spend, 43,318 impressions, 1,123 clicks."
+   },
+   {
+    "source_id": "outcome-report_5008",
+    "detail": "West Coast ad_136: 60 qualifying outcomes on $438.06 spend."
+   },
+   {
+    "source_id": "secondary-report_2397",
+    "detail": "West Coast ad_136: first_exercise_test_failure_rate 27 of 258 (10.47%)."
+   },
+   {
+    "source_id": "ad-limit_503",
+    "detail": "ad_136 in West Coast: Current signed spend clearance for this placement. (max $53)."
+   },
+   {
+    "source_id": "delivery_2386",
+    "detail": "ad_136 ran in West Coast: $438.06 spend, 22,282 impressions, 622 clicks."
+   }
+  ],
+  "rationale": "Fund $72 to ad_135 in Northeast (cost per outcome $4.56, first exercise test failure rate 9.09% vs <= 12%); $53 to ad_136 in West Coast (cost per outcome $7.30, first exercise test failure rate 10.47% vs <= 12%)."
+ }
+}

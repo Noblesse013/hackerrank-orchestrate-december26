@@ -1,0 +1,276 @@
+{
+ "case_id": "case_440",
+ "request": {
+  "case_id": "case_440",
+  "campaign_id": "campaign_06",
+  "question": "The Dallas–Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this booking. Use the fixed quotes from the live account note and check the transfer failure rate. Count one eligible household after four lines are active and required number transfers settle within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/att.md",
+   "scopes": [
+    "scope_556",
+    "scope_557"
+   ],
+   "eligible_scopes": [
+    "scope_556"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_710",
+    "ad-limit_711",
+    "ad-limit_712"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_block",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_710": "block_quote",
+    "ad-limit_711": "superseded",
+    "ad-limit_712": "block_quote"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_block",
+   "ranked": [
+    [
+     "ad_29",
+     "scope_556"
+    ],
+    [
+     "ad_28",
+     "scope_556"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_556"
+     },
+     "allocation_usd": 138
+    }
+   ],
+   "unallocated_budget_usd": 7,
+   "candidate_status": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_556",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_556",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_557",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_556",
+     "price": 65.0,
+     "projected_outcomes": 12,
+     "limit_id": "ad-limit_710",
+     "eligible": true
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_556",
+     "price": 138.0,
+     "projected_outcomes": 19,
+     "limit_id": "ad-limit_712",
+     "eligible": true
+    }
+   ]
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_440",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 138
+   }
+  ],
+  "unallocated_budget_usd": 7,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "spend_usd": 447.08,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 88,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 468
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "spend_usd": 447.08,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 64,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 268
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "quote_usd": 65,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 12,
+     "unit": "count",
+     "status": "projected"
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "quote_usd": 138,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 19,
+     "unit": "count",
+     "status": "projected"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_440",
+    "detail": "Budget $145, objective max_confirmed_outcomes on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-13."
+   },
+   {
+    "source_id": "campaign_briefs/att.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_556",
+    "detail": "Eligible Dallas–Fort Worth placement (Shoppers checking whether all four phones can switch together, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2424",
+    "detail": "Dallas–Fort Worth ad_28: 88 qualifying outcomes on $447.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1229",
+    "detail": "Dallas–Fort Worth ad_28: number_transfer_failure_rate 36 of 468 (7.69%)."
+   },
+   {
+    "source_id": "ad-limit_710",
+    "detail": "ad_28 in Dallas–Fort Worth: Signed indivisible booking for the next flight: $65 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included (max $65)."
+   },
+   {
+    "source_id": "outcome-report_2426",
+    "detail": "Dallas–Fort Worth ad_29: 64 qualifying outcomes on $447.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1230",
+    "detail": "Dallas–Fort Worth ad_29: number_transfer_failure_rate 20 of 268 (7.46%)."
+   },
+   {
+    "source_id": "ad-limit_712",
+    "detail": "ad_29 in Dallas–Fort Worth: Signed indivisible booking for the next flight: $138 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include (max $138)."
+   },
+   {
+    "source_id": "delivery_1161",
+    "detail": "ad_29 ran in Dallas–Fort Worth: $447.08 spend, 32,624 impressions, 1,121 clicks."
+   },
+   {
+    "source_id": "scope_557",
+    "detail": "Monterrey Shoppers checking whether all four phones can switch together (Android, age 35-54) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $138 to ad_29 in Dallas–Fort Worth (max confirmed outcomes 64, number transfer failure rate 7.46% vs <= 10%). $7 stays unallocated because the caps and limits do not support more spend."
+ }
+}

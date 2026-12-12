@@ -1,0 +1,294 @@
+{
+ "case_id": "case_438",
+ "request": {
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/fanout.md",
+   "scopes": [
+    "scope_179",
+    "scope_180"
+   ],
+   "eligible_scopes": [
+    "scope_179"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_438"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_163",
+     "scope_179"
+    ],
+    [
+     "ad_58",
+     "scope_179"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_163",
+     "scope": {
+      "scope_id": "scope_179"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_179",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_163",
+     "scope_id": "scope_179",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_180",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_438"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_438",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_163",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "spend_usd": 597.9,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 11.24,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 534
+    }
+   },
+   {
+    "ad_variant_id": "ad_163",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "spend_usd": 597.9,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 666
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_438",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Learn More”. Added an opening line to the existing ad co"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Fanout control ran on workspace home prompt in US Easter"
+    ],
+    "finding": "arm_01 (ad_58) 72 qualifying outcomes on $597.9 ($8.3 each), two_channel_publication_failure_rate 11.24% meets the 12% limit; arm_02 (ad_163) 156 qualifying outcomes on $597.9 ($3.83 each), two_channel_publication_failure_rate 10.81% meets the 12% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_58"
+      ],
+      "delivery_ids": [
+       "delivery_602"
+      ],
+      "spend_usd": 597.9,
+      "qualifying_outcomes": 72,
+      "cost_per_outcome": 8.3,
+      "secondary_value": 11.24,
+      "secondary_counts": "60/534",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_163"
+      ],
+      "delivery_ids": [
+       "delivery_603"
+      ],
+      "spend_usd": 597.9,
+      "qualifying_outcomes": 156,
+      "cost_per_outcome": 3.83,
+      "secondary_value": 10.81,
+      "secondary_counts": "72/666",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_163",
+     "ad_163 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first confirmed two channel cross post falls and two channel publication failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_438",
+    "detail": "Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-10."
+   },
+   {
+    "source_id": "campaign_briefs/fanout.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_179",
+    "detail": "Eligible US Eastern placement (Small marketing teams writing their first cross-post, Fanout web). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_1260",
+    "detail": "US Eastern ad_58: 72 qualifying outcomes on $597.9 spend."
+   },
+   {
+    "source_id": "secondary-report_694",
+    "detail": "US Eastern ad_58: two_channel_publication_failure_rate 60 of 534 (11.24%)."
+   },
+   {
+    "source_id": "outcome-report_1262",
+    "detail": "US Eastern ad_163: 156 qualifying outcomes on $597.9 spend."
+   },
+   {
+    "source_id": "secondary-report_695",
+    "detail": "US Eastern ad_163: two_channel_publication_failure_rate 72 of 666 (10.81%)."
+   },
+   {
+    "source_id": "delivery_603",
+    "detail": "ad_163 ran in US Eastern: $597.9 spend, 46,173 impressions, 1,552 clicks."
+   },
+   {
+    "source_id": "scope_180",
+    "detail": "US Pacific Small marketing teams writing their first cross-post (web, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_438",
+    "detail": "Completed comparison: arm_01 ad_58 72 outcomes on $597.9, secondary 60/534; arm_02 ad_163 156 outcomes on $597.9, secondary 72/666"
+   }
+  ],
+  "rationale": "Fund $135 to ad_163 in US Eastern (cost per outcome $3.83, two channel publication failure rate 10.81% vs <= 12%)."
+ }
+}

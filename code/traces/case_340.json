@@ -1,0 +1,305 @@
+{
+ "case_id": "case_340",
+ "request": {
+  "case_id": "case_340",
+  "campaign_id": "campaign_24",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/lovable.md",
+   "scopes": [
+    "scope_854",
+    "scope_855",
+    "scope_856"
+   ],
+   "eligible_scopes": [
+    "scope_854",
+    "scope_855"
+   ],
+   "deliveries": 6,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_113",
+     "scope_854"
+    ],
+    [
+     "ad_114",
+     "scope_854"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_854"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_854",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_854",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_855",
+     "fundable": false,
+     "reason": "scope has no spend room ($0 cap)"
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_855",
+     "fundable": false,
+     "reason": "scope has no spend room ($0 cap)"
+    },
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_856",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_856",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_340",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 496
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 840
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_855"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 56,
+     "denominator": 712
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_855"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 360
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_340",
+    "detail": "Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07."
+   },
+   {
+    "source_id": "campaign_briefs/lovable.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_854",
+    "detail": "Eligible Northeast placement (First-time Lovable users checking whether their starter project works, Facebook iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_855",
+    "detail": "Eligible Northeast placement (First-time Lovable users checking whether their starter project works, Facebook web). Spend cap $0."
+   },
+   {
+    "source_id": "outcome-report_3410",
+    "detail": "Northeast ad_113: 152 qualifying outcomes on $902.96 spend."
+   },
+   {
+    "source_id": "secondary-report_1690",
+    "detail": "Northeast ad_113: post_publish_verification_failure_rate 32 of 496 (6.45%)."
+   },
+   {
+    "source_id": "delivery_1621",
+    "detail": "ad_113 ran in Northeast: $902.96 spend, 68,738 impressions, 1,480 clicks."
+   },
+   {
+    "source_id": "outcome-report_3412",
+    "detail": "Northeast ad_114: 88 qualifying outcomes on $902.96 spend."
+   },
+   {
+    "source_id": "secondary-report_1691",
+    "detail": "Northeast ad_114: post_publish_verification_failure_rate 64 of 840 (7.62%)."
+   },
+   {
+    "source_id": "outcome-report_3414",
+    "detail": "Northeast ad_113: 80 qualifying outcomes on $902.96 spend."
+   },
+   {
+    "source_id": "secondary-report_1692",
+    "detail": "Northeast ad_113: post_publish_verification_failure_rate 56 of 712 (7.87%)."
+   },
+   {
+    "source_id": "outcome-report_3416",
+    "detail": "Northeast ad_114: 184 qualifying outcomes on $902.96 spend."
+   },
+   {
+    "source_id": "secondary-report_1693",
+    "detail": "Northeast ad_114: post_publish_verification_failure_rate 24 of 360 (6.67%)."
+   },
+   {
+    "source_id": "scope_856",
+    "detail": "West Coast First-time Lovable users checking whether their starter project works (Android, age 18-24) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $145 to ad_113 in Northeast (cost per outcome $5.94, post publish verification failure rate 6.45% vs <= 10%). Not funded: ad_113 in Northeast (scope has no spend room ($0 cap)); ad_114 in Northeast (scope has no spend room ($0 cap))."
+ }
+}

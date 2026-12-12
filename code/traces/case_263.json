@@ -1,0 +1,224 @@
+{
+ "case_id": "case_263",
+ "request": {
+  "case_id": "case_263",
+  "campaign_id": "campaign_13",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/fanout.md",
+   "scopes": [
+    "scope_459",
+    "scope_460"
+   ],
+   "eligible_scopes": [
+    "scope_459"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_99"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "conditional_test": {
+     "ad_id": "ad_58",
+     "condition": "settled qualifying count is zero"
+    },
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_99": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_61",
+     "scope_459"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_459"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated_budget_usd": 68,
+   "candidate_status": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_459",
+     "fundable": false,
+     "reason": "qualifying outcome pending at cutoff"
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_459",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_460",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft",
+    "conditional test for ad_58 not triggered (settled count is not zero)"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_263",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "spend_usd": 265.16,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 252
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "spend_usd": 314.84,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 356
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_263",
+    "detail": "Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07."
+   },
+   {
+    "source_id": "campaign_briefs/fanout.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_459",
+    "detail": "Eligible US Eastern placement (Small teams with a launch post saved in their workspace, Fanout web). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2090",
+    "detail": "US Eastern ad_58: pending qualifying outcomes on $265.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1082",
+    "detail": "US Eastern ad_58: two_channel_publication_failure_rate 26 of 252 (10.32%)."
+   },
+   {
+    "source_id": "outcome-report_2089",
+    "detail": "US Eastern ad_61: 44 qualifying outcomes on $314.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1083",
+    "detail": "US Eastern ad_61: two_channel_publication_failure_rate 36 of 356 (10.11%)."
+   },
+   {
+    "source_id": "ad-limit_99",
+    "detail": "ad_61 in US Eastern: Current approved ceiling for this delivery line. (max $67)."
+   },
+   {
+    "source_id": "delivery_1014",
+    "detail": "ad_61 ran in US Eastern: $314.84 spend, 29,098 impressions, 1,228 clicks."
+   },
+   {
+    "source_id": "scope_460",
+    "detail": "US Pacific Small teams with a launch post saved in their workspace (web, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $67 to ad_61 in US Eastern (cost per outcome $7.16, two channel publication failure rate 10.11% vs <= 12%). Not funded: ad_58 in US Eastern (qualifying outcome pending at cutoff). $68 stays unallocated because the caps and limits do not support more spend."
+ }
+}

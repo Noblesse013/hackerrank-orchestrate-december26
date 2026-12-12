@@ -1,0 +1,233 @@
+{
+ "case_id": "case_231",
+ "request": {
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "question": "Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at 8%? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/postman.md",
+   "scopes": [
+    "scope_438",
+    "scope_439"
+   ],
+   "eligible_scopes": [
+    "scope_438"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_25",
+     "scope_438"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_438"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_438",
+     "fundable": false,
+     "reason": "secondary 9.0% misses the <= 8% limit"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_438",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_439",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_231",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "spend_usd": 251.19,
+    "qualifying_outcomes": 63,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 18,
+     "denominator": 200
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "spend_usd": 251.19,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 200
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_25",
+     "ad_25 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per unique confirmed intended guide download falls and failed guide delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_231",
+    "detail": "Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-22."
+   },
+   {
+    "source_id": "campaign_briefs/postman.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_438",
+    "detail": "Eligible United States placement (API owners who visited the governance guide page, LinkedIn iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2010",
+    "detail": "United States ad_24: 63 qualifying outcomes on $251.19 spend."
+   },
+   {
+    "source_id": "secondary-report_1049",
+    "detail": "United States ad_24: failed_guide_delivery_rate 18 of 200 (9%)."
+   },
+   {
+    "source_id": "outcome-report_2012",
+    "detail": "United States ad_25: 48 qualifying outcomes on $251.19 spend."
+   },
+   {
+    "source_id": "secondary-report_1050",
+    "detail": "United States ad_25: failed_guide_delivery_rate 12 of 200 (6%)."
+   },
+   {
+    "source_id": "delivery_981",
+    "detail": "ad_25 ran in United States: $251.19 spend, 13,434 impressions, 433 clicks."
+   },
+   {
+    "source_id": "scope_439",
+    "detail": "Canada API owners who visited the governance guide page (Android, age 35-44) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $140 to ad_25 in United States (cost per outcome $5.23, failed guide delivery rate 6% vs <= 8%). Not funded: ad_24 in United States (secondary 9.0% misses the <= 8% limit)."
+ }
+}

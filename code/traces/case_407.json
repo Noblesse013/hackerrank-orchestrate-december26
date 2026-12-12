@@ -1,0 +1,247 @@
+{
+ "case_id": "case_407",
+ "request": {
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Country Home play-focused creative. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/barnes-and-noble.md",
+   "scopes": [
+    "scope_1279",
+    "scope_1280"
+   ],
+   "eligible_scopes": [
+    "scope_1279"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "Country Home play-focused creative",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_50@scope_1279#0",
+     "ad_id": "ad_50",
+     "scope_id": "scope_1279",
+     "requirement": "Country Home play-focused creative",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.00 with the requirement (best 0.50); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_51@scope_1279#0",
+     "ad_id": "ad_51",
+     "scope_id": "scope_1279",
+     "requirement": "Country Home play-focused creative",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.50 with the requirement (best 0.50); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_51",
+     "scope_1279"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1279"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1279",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.00 with the requirement (best 0.50); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1279",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_53",
+     "scope_id": "scope_1280",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_407",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1315.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 364
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1315.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 427
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_407",
+    "detail": "Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "campaign_briefs/barnes-and-noble.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1279",
+    "detail": "Eligible Northeast placement (Adults comparing Cozy Cottage and Country Home as gifts, Instagram iPadOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4697",
+    "detail": "Northeast ad_50: 77 qualifying outcomes on $686.49 spend."
+   },
+   {
+    "source_id": "secondary-report_2263",
+    "detail": "Northeast ad_50: late_gift_delivery_rate 21 of 364 (5.77%)."
+   },
+   {
+    "source_id": "outcome-report_4699",
+    "detail": "Northeast ad_51: 77 qualifying outcomes on $686.49 spend."
+   },
+   {
+    "source_id": "secondary-report_2264",
+    "detail": "Northeast ad_51: late_gift_delivery_rate 21 of 427 (4.92%)."
+   },
+   {
+    "source_id": "delivery_2236",
+    "detail": "ad_51 ran in Northeast: $686.49 spend, 43,875 impressions, 1,160 clicks."
+   },
+   {
+    "source_id": "scope_1280",
+    "detail": "Midwest Adults comparing Cozy Cottage and Country Home as gifts (Android, age 55+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Creative check vs 'Country Home play-focused creative': not met (lexical). lexical match 0.00 with the requirement (best 0.50); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Creative check vs 'Country Home play-focused creative': met (lexical). lexical match 0.50 with the requirement (best 0.50); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $125 to ad_51 in Northeast (net value $1,315.51, late gift delivery rate 4.92% vs <= 8%). Not funded: ad_50 in Northeast (creative requirement not met: lexical match 0.00 with the requirement (best 0.50); model verdict unavailable)."
+ }
+}

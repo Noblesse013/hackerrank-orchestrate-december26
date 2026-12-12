@@ -1,0 +1,323 @@
+{
+ "case_id": "case_457",
+ "request": {
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "question": "Use the Nashik receipt pilot to reserve the next slot. The account team wants to reuse the opening. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amul.md",
+   "scopes": [
+    "scope_189",
+    "scope_190"
+   ],
+   "eligible_scopes": [
+    "scope_189"
+   ],
+   "deliveries": 4,
+   "visible_limits": [
+    "ad-limit_705",
+    "ad-limit_706"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_457"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_705": "creative_requirement",
+    "ad-limit_706": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_71@scope_189#0",
+     "ad_id": "ad_71",
+     "scope_id": "scope_189",
+     "requirement": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "source": "ad-limit_705",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_167@scope_189#0",
+     "ad_id": "ad_167",
+     "scope_id": "scope_189",
+     "requirement": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "source": "ad-limit_706",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [],
+   "allocations": [],
+   "unallocated_budget_usd": 150,
+   "candidate_status": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_189",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_167",
+     "scope_id": "scope_189",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_190",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_457"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_457",
+  "allocations": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 327
+    }
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 321
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_457",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence."
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+    ],
+    "finding": "arm_01 (ad_71) 48 qualifying outcomes on $352.23 ($7.34 each), invalid_campaign_code_rate 9.17% meets the 10% limit; arm_02 (ad_167) 81 qualifying outcomes on $352.23 ($4.35 each), invalid_campaign_code_rate 8.41% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_71"
+      ],
+      "delivery_ids": [
+       "delivery_617"
+      ],
+      "spend_usd": 352.23,
+      "qualifying_outcomes": 48,
+      "cost_per_outcome": 7.34,
+      "secondary_value": 9.17,
+      "secondary_counts": "30/327",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_167"
+      ],
+      "delivery_ids": [
+       "delivery_618",
+       "delivery_619"
+      ],
+      "spend_usd": 352.23,
+      "qualifying_outcomes": 81,
+      "cost_per_outcome": 4.35,
+      "secondary_value": 8.41,
+      "secondary_counts": "27/321",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current creative",
+     "creative with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per verified eligible in store purchase falls and invalid campaign code rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_457",
+    "detail": "Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+   },
+   {
+    "source_id": "campaign_briefs/amul.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_189",
+    "detail": "Eligible Nashik placement (Shoppers living near a participating Amul parlour, Facebook Android). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_1290",
+    "detail": "Nashik ad_71: 48 qualifying outcomes on $352.23 spend."
+   },
+   {
+    "source_id": "secondary-report_710",
+    "detail": "Nashik ad_71: invalid_campaign_code_rate 30 of 327 (9.17%)."
+   },
+   {
+    "source_id": "ad-limit_705",
+    "detail": "ad_71 in Nashik: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unc (max $150)."
+   },
+   {
+    "source_id": "outcome-report_1292",
+    "detail": "Nashik ad_167: 81 qualifying outcomes on $352.23 spend."
+   },
+   {
+    "source_id": "outcome-report_1294",
+    "detail": "Nashik ad_167: 81 qualifying outcomes on $352.23 spend."
+   },
+   {
+    "source_id": "secondary-report_711",
+    "detail": "Nashik ad_167: invalid_campaign_code_rate 27 of 321 (8.41%)."
+   },
+   {
+    "source_id": "secondary-report_712",
+    "detail": "Nashik ad_167: invalid_campaign_code_rate 27 of 321 (8.41%)."
+   },
+   {
+    "source_id": "ad-limit_706",
+    "detail": "ad_167 in Nashik: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unc (max $150)."
+   },
+   {
+    "source_id": "scope_190",
+    "detail": "Parbhani Shoppers living near a participating Amul parlour (iOS, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_457",
+    "detail": "Completed comparison: arm_01 ad_71 48 outcomes on $352.23, secondary 30/327; arm_02 ad_167 81 outcomes on $352.23, secondary 27/321"
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Creative check vs 'For the next Nashik placement, the only cleared render of the common storefront photo is t': not met (lexical). lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_167",
+    "detail": "Creative check vs 'For the next Nashik placement, the only cleared render of the common storefront photo is t': not met (lexical). lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+   }
+  ],
+  "rationale": "Hold the spend: no eligible ad has a settled qualifying result that also meets the secondary limit at the cutoff. Not funded: ad_71 in Nashik (creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable); ad_167 in Nashik (creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable). $150 stays unallocated because the caps and limits do not support more spend."
+ }
+}

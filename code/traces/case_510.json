@@ -1,0 +1,211 @@
+{
+ "case_id": "case_510",
+ "request": {
+  "case_id": "case_510",
+  "campaign_id": "campaign_28",
+  "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/linkedin.md",
+   "scopes": [
+    "scope_590",
+    "scope_591"
+   ],
+   "eligible_scopes": [
+    "scope_590"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_132",
+     "scope_590"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_590"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_590",
+     "fundable": false,
+     "reason": "secondary 11.0% misses the <= 10% limit"
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_590",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_591",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_510",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_590"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_590"
+    },
+    "spend_usd": 272.1,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 11,
+     "denominator": 100
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_590"
+    },
+    "spend_usd": 272.1,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 250
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_510",
+    "detail": "Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29."
+   },
+   {
+    "source_id": "campaign_briefs/linkedin.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_590",
+    "detail": "Eligible Texas placement (New advertiser teams who opened the setup checklist, LinkedIn Windows). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_2536",
+    "detail": "Texas ad_131: 60 qualifying outcomes on $272.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1281",
+    "detail": "Texas ad_131: first_sandbox_publish_failure_rate 11 of 100 (11%)."
+   },
+   {
+    "source_id": "outcome-report_2538",
+    "detail": "Texas ad_132: 45 qualifying outcomes on $272.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1282",
+    "detail": "Texas ad_132: first_sandbox_publish_failure_rate 20 of 250 (8%)."
+   },
+   {
+    "source_id": "delivery_1213",
+    "detail": "ad_132 ran in Texas: $272.1 spend, 17,858 impressions, 485 clicks."
+   },
+   {
+    "source_id": "scope_591",
+    "detail": "New York New advertiser teams who opened the setup checklist (Windows, age 35-44) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $120 to ad_132 in Texas (cost per outcome $6.05, first sandbox publish failure rate 8% vs <= 10%). Not funded: ad_131 in Texas (secondary 11.0% misses the <= 10% limit)."
+ }
+}

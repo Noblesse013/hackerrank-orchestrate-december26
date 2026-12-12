@@ -1,0 +1,294 @@
+{
+ "case_id": "case_528",
+ "request": {
+  "case_id": "case_528",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/puma.md",
+   "scopes": [
+    "scope_211",
+    "scope_212"
+   ],
+   "eligible_scopes": [
+    "scope_211"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_528"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_174",
+     "scope_211"
+    ],
+    [
+     "ad_97",
+     "scope_211"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_174",
+     "scope": {
+      "scope_id": "scope_211"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_211",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_174",
+     "scope_id": "scope_211",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_212",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_528"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_528",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "spend_usd": 486.92,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 665
+    }
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "spend_usd": 486.92,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 791
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_528",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the PUMA treatment in Colorado. Added an opening line to the existing ad copy. The caption opens with “Check the PUMA app for products you can order during the drop.” The button reads “Install"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorad"
+    ],
+    "finding": "arm_01 (ad_97) 84 qualifying outcomes on $486.92 ($5.8 each), seven_day_uninstall_rate 9.47% meets the 10% limit; arm_02 (ad_174) 147 qualifying outcomes on $486.92 ($3.31 each), seven_day_uninstall_rate 8.85% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_97"
+      ],
+      "delivery_ids": [
+       "delivery_651"
+      ],
+      "spend_usd": 486.92,
+      "qualifying_outcomes": 84,
+      "cost_per_outcome": 5.8,
+      "secondary_value": 9.47,
+      "secondary_counts": "63/665",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_174"
+      ],
+      "delivery_ids": [
+       "delivery_652"
+      ],
+      "spend_usd": 486.92,
+      "qualifying_outcomes": 147,
+      "cost_per_outcome": 3.31,
+      "secondary_value": 8.85,
+      "secondary_counts": "70/791",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_174",
+     "ad_174 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled first app order from new install falls and seven day uninstall rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_528",
+    "detail": "Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-17."
+   },
+   {
+    "source_id": "campaign_briefs/puma.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_211",
+    "detail": "Eligible Colorado placement (Mobile shoppers checking early access in the PUMA app, Instagram iOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1358",
+    "detail": "Colorado ad_97: 84 qualifying outcomes on $486.92 spend."
+   },
+   {
+    "source_id": "secondary-report_745",
+    "detail": "Colorado ad_97: seven_day_uninstall_rate 63 of 665 (9.47%)."
+   },
+   {
+    "source_id": "outcome-report_1360",
+    "detail": "Colorado ad_174: 147 qualifying outcomes on $486.92 spend."
+   },
+   {
+    "source_id": "secondary-report_746",
+    "detail": "Colorado ad_174: seven_day_uninstall_rate 70 of 791 (8.85%)."
+   },
+   {
+    "source_id": "delivery_652",
+    "detail": "ad_174 ran in Colorado: $486.92 spend, 41,084 impressions, 3,444 clicks."
+   },
+   {
+    "source_id": "scope_212",
+    "detail": "Texas Mobile shoppers checking early access in the PUMA app (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_528",
+    "detail": "Completed comparison: arm_01 ad_97 84 outcomes on $486.92, secondary 63/665; arm_02 ad_174 147 outcomes on $486.92, secondary 70/791"
+   }
+  ],
+  "rationale": "Fund $130 to ad_174 in Colorado (cost per outcome $3.31, seven day uninstall rate 8.85% vs <= 10%)."
+ }
+}

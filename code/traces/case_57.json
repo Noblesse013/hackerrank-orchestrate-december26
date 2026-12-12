@@ -1,0 +1,251 @@
+{
+ "case_id": "case_57",
+ "request": {
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-15",
+  "decision_deadline": "2026-03-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/att.md",
+   "scopes": [
+    "scope_1084",
+    "scope_1085",
+    "scope_1086"
+   ],
+   "eligible_scopes": [
+    "scope_1085"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "reference_delivery_ids": [
+     "delivery_1967"
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_28",
+     "scope_1085"
+    ],
+    [
+     "ad_29",
+     "scope_1085"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_1085"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_1084",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_1085",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1085",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1086",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_57",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "spend_usd": 428.28,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 180
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "spend_usd": 428.28,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 240
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_28",
+     "ad_28 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per four distinct lines active and ports complete falls and number transfer failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_57",
+    "detail": "Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-15."
+   },
+   {
+    "source_id": "campaign_briefs/att.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1085",
+    "detail": "Eligible Dallas–Fort Worth placement (Family plan shoppers comparing four-line costs, Facebook iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_1084",
+    "detail": "Dallas–Fort Worth Family plan shoppers comparing four-line costs (iOS, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_4128",
+    "detail": "Dallas–Fort Worth ad_28: 84 qualifying outcomes on $428.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2032",
+    "detail": "Dallas–Fort Worth ad_28: number_transfer_failure_rate 12 of 180 (6.67%)."
+   },
+   {
+    "source_id": "delivery_1964",
+    "detail": "ad_28 ran in Dallas–Fort Worth: $428.28 spend, 27,240 impressions, 680 clicks."
+   },
+   {
+    "source_id": "outcome-report_4130",
+    "detail": "Dallas–Fort Worth ad_29: 68 qualifying outcomes on $428.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2033",
+    "detail": "Dallas–Fort Worth ad_29: number_transfer_failure_rate 16 of 240 (6.67%)."
+   },
+   {
+    "source_id": "scope_1086",
+    "detail": "Houston Family plan shoppers comparing four-line costs (Android, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $145 to ad_28 in Dallas–Fort Worth (cost per outcome $5.10, number transfer failure rate 6.67% vs <= 10%)."
+ }
+}

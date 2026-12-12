@@ -1,0 +1,242 @@
+{
+ "case_id": "case_109",
+ "request": {
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/fanout.md",
+   "scopes": [
+    "scope_366",
+    "scope_367"
+   ],
+   "eligible_scopes": [
+    "scope_366"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_79"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "conditional_test": {
+     "ad_id": "ad_58",
+     "condition": "settled qualifying count is zero"
+    },
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_79": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_61",
+     "scope_366"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_366"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated_budget_usd": 68,
+   "candidate_status": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_366",
+     "fundable": false,
+     "reason": "zero confirmed qualifying outcomes"
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_366",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_367",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_109",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 271.52,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 378
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 322.44,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 356
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_58",
+     "revised ad_58"
+    ],
+    "varied": [
+     "creative message"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch only if the revision produces settled qualifying outcomes at a lower cost and the secondary metric stays within the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_109",
+    "detail": "Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07."
+   },
+   {
+    "source_id": "campaign_briefs/fanout.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_366",
+    "detail": "Eligible US Eastern placement (Small teams with a launch post saved in their workspace, Fanout web). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_1762",
+    "detail": "US Eastern ad_58: 0 qualifying outcomes on $271.52 spend."
+   },
+   {
+    "source_id": "secondary-report_940",
+    "detail": "US Eastern ad_58: two_channel_publication_failure_rate 39 of 378 (10.32%)."
+   },
+   {
+    "source_id": "outcome-report_1760",
+    "detail": "US Eastern ad_61: 44 qualifying outcomes on $322.44 spend."
+   },
+   {
+    "source_id": "secondary-report_941",
+    "detail": "US Eastern ad_61: two_channel_publication_failure_rate 36 of 356 (10.11%)."
+   },
+   {
+    "source_id": "ad-limit_79",
+    "detail": "ad_61 in US Eastern: Current approved ceiling for this delivery line. (max $67)."
+   },
+   {
+    "source_id": "delivery_872",
+    "detail": "ad_61 ran in US Eastern: $322.44 spend, 38,868 impressions, 1,274 clicks."
+   },
+   {
+    "source_id": "scope_367",
+    "detail": "US Pacific Small teams with a launch post saved in their workspace (web, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $67 to ad_61 in US Eastern (cost per outcome $7.33, two channel publication failure rate 10.11% vs <= 12%). Not funded: ad_58 in US Eastern (zero confirmed qualifying outcomes). $68 stays unallocated because the caps and limits do not support more spend."
+ }
+}

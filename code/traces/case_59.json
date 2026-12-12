@@ -1,0 +1,316 @@
+{
+ "case_id": "case_59",
+ "request": {
+  "case_id": "case_59",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket. Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling. Count each paid featured tiramisu drink order once, after fulfillment. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "net_value",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.55,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/chagee.md",
+   "scopes": [
+    "scope_340",
+    "scope_341"
+   ],
+   "eligible_scopes": [
+    "scope_340"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_737",
+    "ad-limit_739"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_738"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_reservation",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_737": "contribution_terms",
+    "ad-limit_739": "contribution_terms"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_reservation",
+   "ranked": [
+    [
+     "ad_101",
+     "scope_340"
+    ],
+    [
+     "ad_102",
+     "scope_340"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_340"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_340",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_340",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_341",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_340",
+     "price": 135.0,
+     "projected_outcomes": 28,
+     "limit_id": "ad-limit_739",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 5.75,
+     "projected_net_value": 26.0
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_340",
+     "price": 135.0,
+     "projected_outcomes": 21,
+     "limit_id": "ad-limit_737",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 8.65,
+     "projected_net_value": 46.65
+    }
+   ]
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_59",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "spend_usd": 1024.2,
+    "qualifying_outcomes": 220,
+    "primary": {
+     "name": "net_value",
+     "value": 240.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 47,
+     "denominator": 799
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "spend_usd": 1024.2,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 359.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 970
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "quote_usd": 135,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 28,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 26.0,
+     "unit": "USD",
+     "status": "projected"
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "quote_usd": 135,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 21,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 46.65,
+     "unit": "USD",
+     "status": "projected"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_59",
+    "detail": "Budget $135, objective net_value on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "campaign_briefs/chagee.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_340",
+    "detail": "Eligible Los Angeles placement (Customers choosing between the oolong and matcha pickup drinks, Instagram iOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_1666",
+    "detail": "Los Angeles ad_102: 220 qualifying outcomes on $1024.2 spend."
+   },
+   {
+    "source_id": "secondary-report_900",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 47 of 799 (5.88%)."
+   },
+   {
+    "source_id": "ad-limit_739",
+    "detail": "ad_102 in Los Angeles: Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per- (max $135)."
+   },
+   {
+    "source_id": "outcome-report_1668",
+    "detail": "Los Angeles ad_101: 160 qualifying outcomes on $1024.2 spend."
+   },
+   {
+    "source_id": "secondary-report_901",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 60 of 970 (6.19%)."
+   },
+   {
+    "source_id": "ad-limit_737",
+    "detail": "ad_101 in Los Angeles: Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per- (max $135)."
+   },
+   {
+    "source_id": "delivery_832",
+    "detail": "ad_101 ran in Los Angeles: $1024.2 spend, 71,155 impressions, 2,996 clicks."
+   },
+   {
+    "source_id": "scope_341",
+    "detail": "Ho Chi Minh City Customers choosing between the oolong and matcha pickup drinks (Android, age 25-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Ho Chi Minh City on 2026-07-15: $749.52 spend, 1,192 clicks, 120 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1081",
+    "detail": "delivery_740 next_step_started = 488 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1082",
+    "detail": "delivery_740 fulfilled_mint_drink_pickup_order = 120 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Hanoi on 2026-07-16: $936.84 spend, 1,908 clicks, 216 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1083",
+    "detail": "delivery_741 next_step_started = 456 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1084",
+    "detail": "delivery_741 fulfilled_mint_drink_pickup_order = 216 (One fulfilled paid pickup order including a featured mint drink.)"
+   }
+  ],
+  "rationale": "Fund $135 to ad_101 in Los Angeles (net value $359.80, paid pickup cancellation rate 6.19% vs <= 8%)."
+ }
+}

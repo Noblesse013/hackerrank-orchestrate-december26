@@ -1,0 +1,294 @@
+{
+ "case_id": "case_318",
+ "request": {
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/apple.md",
+   "scopes": [
+    "scope_156",
+    "scope_157"
+   ],
+   "eligible_scopes": [
+    "scope_156"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_318"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_154",
+     "scope_156"
+    ],
+    [
+     "ad_37",
+     "scope_156"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_154",
+     "scope": {
+      "scope_id": "scope_156"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_156",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_154",
+     "scope_id": "scope_156",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_38",
+     "scope_id": "scope_157",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_318"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_318",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "spend_usd": 574.98,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 456
+    }
+   },
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "spend_usd": 574.98,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 696
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_318",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Apple treatment in California. The caption opens with “Check whether your Android model qualifies before starting an estimate.” The button reads “Check trade-in value”. Added an opening li"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Apple control ran on Google display in Califo"
+    ],
+    "finding": "arm_01 (ad_37) 66 qualifying outcomes on $574.98 ($8.71 each), invalid_estimate_rate 7.02% meets the 8% limit; arm_02 (ad_154) 150 qualifying outcomes on $574.98 ($3.83 each), invalid_estimate_rate 6.9% meets the 8% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_37"
+      ],
+      "delivery_ids": [
+       "delivery_567"
+      ],
+      "spend_usd": 574.98,
+      "qualifying_outcomes": 66,
+      "cost_per_outcome": 8.71,
+      "secondary_value": 7.02,
+      "secondary_counts": "32/456",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_154"
+      ],
+      "delivery_ids": [
+       "delivery_568"
+      ],
+      "spend_usd": 574.98,
+      "qualifying_outcomes": 150,
+      "cost_per_outcome": 3.83,
+      "secondary_value": 6.9,
+      "secondary_counts": "48/696",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_154",
+     "ad_154 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first completed eligible trade in estimate falls and invalid estimate rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_318",
+    "detail": "Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+   },
+   {
+    "source_id": "campaign_briefs/apple.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_156",
+    "detail": "Eligible California placement (Phone owners checking an upgrade trade-in estimate, Google Ads iOS). Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_1190",
+    "detail": "California ad_37: 66 qualifying outcomes on $574.98 spend."
+   },
+   {
+    "source_id": "secondary-report_658",
+    "detail": "California ad_37: invalid_estimate_rate 32 of 456 (7.02%)."
+   },
+   {
+    "source_id": "outcome-report_1192",
+    "detail": "California ad_154: 150 qualifying outcomes on $574.98 spend."
+   },
+   {
+    "source_id": "secondary-report_659",
+    "detail": "California ad_154: invalid_estimate_rate 48 of 696 (6.9%)."
+   },
+   {
+    "source_id": "delivery_568",
+    "detail": "ad_154 ran in California: $574.98 spend, 54,756 impressions, 1,685 clicks."
+   },
+   {
+    "source_id": "scope_157",
+    "detail": "New York Phone owners checking an upgrade trade-in estimate (Android, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_318",
+    "detail": "Completed comparison: arm_01 ad_37 66 outcomes on $574.98, secondary 32/456; arm_02 ad_154 150 outcomes on $574.98, secondary 48/696"
+   }
+  ],
+  "rationale": "Fund $155 to ad_154 in California (cost per outcome $3.83, invalid estimate rate 6.9% vs <= 8%)."
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "case_id": "case_431",
+ "request": {
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "question": "Which Postman guide ad can we reserve against the signed US audience audit today? Rank ads that pass the floor by cost per confirmed intended-guide download. The general and finance guides each count only when the advertised PDF is delivered once to an eligible person. The audited rate must be at least 84%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "intended_audience_share_of_delivered_guides",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 84
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/postman.md",
+   "scopes": [
+    "scope_550",
+    "scope_551"
+   ],
+   "eligible_scopes": [
+    "scope_550"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_24",
+     "scope_550"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_550"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_550",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_550",
+     "fundable": false,
+     "reason": "secondary 78.69% misses the >= 84% limit"
+    },
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_551",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_431",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 85.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84,
+     "meets_limit": true,
+     "numerator": 108,
+     "denominator": 126
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 78.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84,
+     "meets_limit": false,
+     "numerator": 96,
+     "denominator": 122
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_431",
+    "detail": "Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, intended_audience_share_of_delivered_guides >= 84%, cutoff 2026-02-20."
+   },
+   {
+    "source_id": "campaign_briefs/postman.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_550",
+    "detail": "Eligible United States placement (API architects comparing ways to manage duplicate services, LinkedIn iOS). Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_2405",
+    "detail": "United States ad_24: 55 qualifying outcomes on $518.95 spend."
+   },
+   {
+    "source_id": "secondary-report_2503",
+    "detail": "United States ad_24: intended_audience_share_of_delivered_guides 108 of 126 (85.71%)."
+   },
+   {
+    "source_id": "delivery_1151",
+    "detail": "ad_24 ran in United States: $518.95 spend, 33,863 impressions, 1,661 clicks."
+   },
+   {
+    "source_id": "outcome-report_2404",
+    "detail": "United States ad_25: 75 qualifying outcomes on $518.95 spend."
+   },
+   {
+    "source_id": "secondary-report_2504",
+    "detail": "United States ad_25: intended_audience_share_of_delivered_guides 96 of 122 (78.69%)."
+   },
+   {
+    "source_id": "scope_551",
+    "detail": "Berlin API architects comparing ways to manage duplicate services (Android, age 25-44) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $140 to ad_24 in United States (cost per outcome $9.44, intended audience share of delivered guides 85.71% vs >= 84%). Not funded: ad_25 in United States (secondary 78.69% misses the >= 84% limit)."
+ }
+}

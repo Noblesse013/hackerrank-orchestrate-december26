@@ -1,0 +1,211 @@
+{
+ "case_id": "case_580",
+ "request": {
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amazon.md",
+   "scopes": [
+    "scope_634",
+    "scope_635"
+   ],
+   "eligible_scopes": [
+    "scope_634"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_82",
+     "scope_634"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_634"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_634",
+     "fundable": false,
+     "reason": "secondary 11.0% misses the <= 10% limit"
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_634",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_635",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_580",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "spend_usd": 1198.68,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 121,
+     "denominator": 1100
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "spend_usd": 1198.68,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 96,
+     "denominator": 1200
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_580",
+    "detail": "Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "campaign_briefs/amazon.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_634",
+    "detail": "Eligible Atlanta placement (First-order shoppers comparing evening delivery slots, Instagram iOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_2693",
+    "detail": "Atlanta ad_81: 204 qualifying outcomes on $1198.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1350",
+    "detail": "Atlanta ad_81: substitution_rate 121 of 1100 (11%)."
+   },
+   {
+    "source_id": "outcome-report_2695",
+    "detail": "Atlanta ad_82: 144 qualifying outcomes on $1198.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1351",
+    "detail": "Atlanta ad_82: substitution_rate 96 of 1200 (8%)."
+   },
+   {
+    "source_id": "delivery_1282",
+    "detail": "ad_82 ran in Atlanta: $1198.68 spend, 95,409 impressions, 2,945 clicks."
+   },
+   {
+    "source_id": "scope_635",
+    "detail": "Chicago First-order shoppers comparing evening delivery slots (Android, age 35-54) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $160 to ad_82 in Atlanta (cost per outcome $8.32, substitution rate 8% vs <= 10%). Not funded: ad_81 in Atlanta (secondary 11.0% misses the <= 10% limit)."
+ }
+}

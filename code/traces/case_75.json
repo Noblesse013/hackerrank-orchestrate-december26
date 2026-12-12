@@ -1,0 +1,289 @@
+{
+ "case_id": "case_75",
+ "request": {
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ramp.md",
+   "scopes": [
+    "scope_1102",
+    "scope_1103"
+   ],
+   "eligible_scopes": [
+    "scope_1102"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_637",
+    "ad-limit_638",
+    "ad-limit_640",
+    "ad-limit_641"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_639",
+    "ad-limit_642"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_637": "superseded",
+    "ad-limit_638": "creative_requirement",
+    "ad-limit_640": "superseded",
+    "ad-limit_641": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_54@scope_1102#0",
+     "ad_id": "ad_54",
+     "scope_id": "scope_1102",
+     "requirement": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+     "source": "ad-limit_638",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.47 with the requirement (best 0.47); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_55@scope_1102#0",
+     "ad_id": "ad_55",
+     "scope_id": "scope_1102",
+     "requirement": "Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+     "source": "ad-limit_641",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.00 with the requirement (best 0.00); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_54",
+     "scope_1102"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1102"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_1102",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_1102",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.00 with the requirement (best 0.00); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_161",
+     "scope_id": "scope_1103",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_75",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 124
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 159
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_54",
+     "ad_54 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per attended qualified token spend demo falls and qualified demo no show rate stays <= 20% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_75",
+    "detail": "Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-15."
+   },
+   {
+    "source_id": "campaign_briefs/ramp.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible Northeast placement (Finance teams looking for a demo before their next spend review, LinkedIn ChromeOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "Northeast ad_54: 40 qualifying outcomes on $503.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "Northeast ad_54: qualified_demo_no_show_rate 22 of 124 (17.74%)."
+   },
+   {
+    "source_id": "ad-limit_638",
+    "detail": "ad_54 in Northeast: This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action. (max $130)."
+   },
+   {
+    "source_id": "delivery_1989",
+    "detail": "ad_54 ran in Northeast: $503.2 spend, 32,179 impressions, 625 clicks."
+   },
+   {
+    "source_id": "outcome-report_4182",
+    "detail": "Northeast ad_55: 40 qualifying outcomes on $503.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2054",
+    "detail": "Northeast ad_55: qualified_demo_no_show_rate 27 of 159 (16.98%)."
+   },
+   {
+    "source_id": "ad-limit_641",
+    "detail": "ad_55 in Northeast: Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level owners (max $130)."
+   },
+   {
+    "source_id": "scope_1103",
+    "detail": "West Coast Finance teams looking for a demo before their next spend review (ChromeOS, age 25-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative check vs 'This awareness placement is for cost ownership. Artwork must show a team, project or key-l': met (lexical). lexical match 0.47 with the requirement (best 0.47); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Creative check vs 'Cross-check this unit against the same placement sign-off. This awareness placement is for': not met (lexical). lexical match 0.00 with the requirement (best 0.00); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $130 to ad_54 in Northeast (cost per outcome $12.58, qualified demo no show rate 17.74% vs <= 20%). Not funded: ad_55 in Northeast (creative requirement not met: lexical match 0.00 with the requirement (best 0.00); model verdict unavailable)."
+ }
+}

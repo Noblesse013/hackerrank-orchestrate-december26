@@ -1,0 +1,372 @@
+{
+ "case_id": "case_127",
+ "request": {
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/att.md",
+   "scopes": [
+    "scope_1122",
+    "scope_1123"
+   ],
+   "eligible_scopes": [
+    "scope_1122"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_791",
+    "ad-limit_793",
+    "ad-limit_795",
+    "ad-limit_796"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_792",
+    "ad-limit_794"
+   ],
+   "comparisons": [
+    "ab-test_127"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_791": "superseded",
+    "ad-limit_793": "superseded",
+    "ad-limit_795": "creative_requirement",
+    "ad-limit_796": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_196@scope_1122#0",
+     "ad_id": "ad_196",
+     "scope_id": "scope_1122",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_795",
+     "played_window": [
+      "00:01.7",
+      "00:05.4"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.16 with the requirement (best 0.16); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_197@scope_1122#0",
+     "ad_id": "ad_197",
+     "scope_id": "scope_1122",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_796",
+     "played_window": [
+      "00:07.2",
+      "00:11.6"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.13 with the requirement (best 0.16); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_196",
+     "scope_1122"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_196",
+     "scope": {
+      "scope_id": "scope_1122"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_196",
+     "scope_id": "scope_1122",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_197",
+     "scope_id": "scope_1122",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.13 with the requirement (best 0.16); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_151",
+     "scope_id": "scope_1123",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_127"
+   ],
+   "segment_deliveries": [
+    "delivery_2018",
+    "delivery_2019"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_127",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 340
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 372
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:04.3–00:05.4 scene.",
+    "reference": "00:04.3–00:05.4",
+    "reason": "That segment drew 47 CTA clicks from 7182 playbacks (0.65 per 100), the strongest in the clip.",
+    "source_id": "video-segment_533"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_196) 19 qualifying outcomes on $599.76 ($31.57 each), number_transfer_failure_rate 7.35% meets the 10% limit; arm_02 (ad_197) 26 qualifying outcomes on $599.76 ($23.07 each), number_transfer_failure_rate 6.45% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_196"
+      ],
+      "delivery_ids": [
+       "delivery_2018"
+      ],
+      "spend_usd": 599.76,
+      "qualifying_outcomes": 19,
+      "cost_per_outcome": 31.57,
+      "secondary_value": 7.35,
+      "secondary_counts": "25/340",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_197"
+      ],
+      "delivery_ids": [
+       "delivery_2019"
+      ],
+      "spend_usd": 599.76,
+      "qualifying_outcomes": 26,
+      "cost_per_outcome": 23.07,
+      "secondary_value": 6.45,
+      "secondary_counts": "24/372",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_196",
+     "ad_196 with open with the 00:04.3–00:05.4 scene"
+    ],
+    "varied": [
+     "open with the 00:04.3–00:05.4 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per four distinct lines active and ports complete falls and number transfer failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_127",
+    "detail": "Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-13."
+   },
+   {
+    "source_id": "campaign_briefs/att.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1122",
+    "detail": "Eligible Dallas–Fort Worth placement (Households pricing a switch while keeping their four phones, Instagram iOS). Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_5226",
+    "detail": "Dallas–Fort Worth ad_196: 19 qualifying outcomes on $599.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2080",
+    "detail": "Dallas–Fort Worth ad_196: number_transfer_failure_rate 25 of 340 (7.35%)."
+   },
+   {
+    "source_id": "ad-limit_795",
+    "detail": "ad_196 in Dallas–Fort Worth: Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creativ (max $145)."
+   },
+   {
+    "source_id": "delivery_2018",
+    "detail": "ad_196 ran in Dallas–Fort Worth: $599.76 spend, 50,368 impressions, 1,194 clicks."
+   },
+   {
+    "source_id": "outcome-report_5227",
+    "detail": "Dallas–Fort Worth ad_197: 26 qualifying outcomes on $599.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2081",
+    "detail": "Dallas–Fort Worth ad_197: number_transfer_failure_rate 24 of 372 (6.45%)."
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "ad_197 in Dallas–Fort Worth: Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creativ (max $145)."
+   },
+   {
+    "source_id": "scope_1123",
+    "detail": "Houston Households pricing a switch while keeping their four phones (Android, age 35-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_127",
+    "detail": "Completed comparison: arm_01 ad_196 19 outcomes on $599.76, secondary 25/340; arm_02 ad_197 26 outcomes on $599.76, secondary 24/372"
+   },
+   {
+    "source_id": "video-segment_533",
+    "detail": "ad_196 00:04.3–00:05.4: 47 CTA clicks from 7182 playbacks (0.65 per 100)."
+   },
+   {
+    "source_id": "video-segment_536",
+    "detail": "ad_197 00:10.3–00:11.6: 53 CTA clicks from 7766 playbacks (0.68 per 100)."
+   },
+   {
+    "source_id": "ad_196",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is': met (lexical). lexical match 0.16 with the requirement (best 0.16); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_197",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is': not met (lexical). lexical match 0.13 with the requirement (best 0.16); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $145 to ad_196 in Dallas–Fort Worth (cost per outcome $31.57, number transfer failure rate 7.35% vs <= 10%). Not funded: ad_197 in Dallas–Fort Worth (creative requirement not met: lexical match 0.13 with the requirement (best 0.16); model verdict unavailable)."
+ }
+}

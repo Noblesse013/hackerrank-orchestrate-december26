@@ -1,0 +1,229 @@
+{
+ "case_id": "case_350",
+ "request": {
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2195 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amazon.md",
+   "scopes": [
+    "scope_1248",
+    "scope_1249",
+    "scope_1250"
+   ],
+   "eligible_scopes": [
+    "scope_1249"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "reference_delivery_ids": [
+     "delivery_2195"
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_81",
+     "scope_1249"
+    ],
+    [
+     "ad_82",
+     "scope_1249"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1249"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_1248",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_1249",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_1249",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_1250",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_350",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 273,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 416
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 819
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_350",
+    "detail": "Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "campaign_briefs/amazon.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1249",
+    "detail": "Eligible Atlanta placement (First-time shoppers pricing their weekly grocery basket, Facebook iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1248",
+    "detail": "Atlanta First-time shoppers pricing their weekly grocery basket (iOS, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_4606",
+    "detail": "Atlanta ad_81: 273 qualifying outcomes on $960.57 spend."
+   },
+   {
+    "source_id": "secondary-report_2227",
+    "detail": "Atlanta ad_81: substitution_rate 26 of 416 (6.25%)."
+   },
+   {
+    "source_id": "delivery_2192",
+    "detail": "ad_81 ran in Atlanta: $960.57 spend, 88,153 impressions, 2,093 clicks."
+   },
+   {
+    "source_id": "outcome-report_4608",
+    "detail": "Atlanta ad_82: 221 qualifying outcomes on $960.57 spend."
+   },
+   {
+    "source_id": "secondary-report_2228",
+    "detail": "Atlanta ad_82: substitution_rate 65 of 819 (7.94%)."
+   },
+   {
+    "source_id": "scope_1250",
+    "detail": "Chicago First-time shoppers pricing their weekly grocery basket (Android, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $160 to ad_81 in Atlanta (cost per outcome $3.52, substitution rate 6.25% vs <= 10%)."
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "case_id": "case_235",
+ "request": {
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ramp.md",
+   "scopes": [
+    "scope_442",
+    "scope_443"
+   ],
+   "eligible_scopes": [
+    "scope_442"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_94"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "conditional_test": {
+     "ad_id": "ad_54",
+     "condition": "settled qualifying count is zero"
+    },
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_94": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_55",
+     "scope_442"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_442"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated_budget_usd": 65,
+   "candidate_status": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_442",
+     "fundable": false,
+     "reason": "qualifying outcome pending at cutoff"
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_442",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_443",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft",
+    "conditional test for ad_54 not triggered (settled count is not zero)"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_235",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 415.25,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 170
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 493.1,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 288
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_235",
+    "detail": "Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13."
+   },
+   {
+    "source_id": "campaign_briefs/ramp.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_442",
+    "detail": "Eligible Northeast placement (Finance teams reviewing AI vendor bills this month, Facebook web). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2026",
+    "detail": "Northeast ad_54: pending qualifying outcomes on $415.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1055",
+    "detail": "Northeast ad_54: qualified_demo_no_show_rate 30 of 170 (17.65%)."
+   },
+   {
+    "source_id": "outcome-report_2025",
+    "detail": "Northeast ad_55: 50 qualifying outcomes on $493.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1056",
+    "detail": "Northeast ad_55: qualified_demo_no_show_rate 52 of 288 (18.06%)."
+   },
+   {
+    "source_id": "ad-limit_94",
+    "detail": "ad_55 in Northeast: Current approved ceiling for this delivery line. (max $65)."
+   },
+   {
+    "source_id": "delivery_987",
+    "detail": "ad_55 ran in Northeast: $493.1 spend, 35,158 impressions, 1,086 clicks."
+   },
+   {
+    "source_id": "scope_443",
+    "detail": "West Coast Finance teams reviewing AI vendor bills this month (web, age 35-44) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $65 to ad_55 in Northeast (cost per outcome $9.86, qualified demo no show rate 18.06% vs <= 20%). Not funded: ad_54 in Northeast (qualifying outcome pending at cutoff). $65 stays unallocated because the caps and limits do not support more spend."
+ }
+}

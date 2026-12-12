@@ -1,0 +1,443 @@
+{
+ "case_id": "case_249",
+ "request": {
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/starbucks.md",
+   "scopes": [
+    "scope_792",
+    "scope_793",
+    "scope_794"
+   ],
+   "eligible_scopes": [
+    "scope_792"
+   ],
+   "deliveries": 6,
+   "visible_limits": [
+    "ad-limit_767",
+    "ad-limit_769",
+    "ad-limit_771",
+    "ad-limit_772"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_768",
+    "ad-limit_770"
+   ],
+   "comparisons": [
+    "ab-test_249"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_767": "superseded",
+    "ad-limit_769": "superseded",
+    "ad-limit_771": "creative_requirement",
+    "ad-limit_772": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_192@scope_792#0",
+     "ad_id": "ad_192",
+     "scope_id": "scope_792",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_771",
+     "played_window": [
+      "00:00.0",
+      "00:03.9"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_193@scope_792#0",
+     "ad_id": "ad_193",
+     "scope_id": "scope_792",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_772",
+     "played_window": [
+      "00:00.0",
+      "00:10.0"
+     ],
+     "satisfied": false,
+     "method": "deterministic",
+     "reason": "played window 00:00.0–00:10.0 lasts 10.0s, longer than the sold 4-second slot"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_192",
+     "scope_792"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_192",
+     "scope": {
+      "scope_id": "scope_792"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_192",
+     "scope_id": "scope_792",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_193",
+     "scope_id": "scope_792",
+     "fundable": false,
+     "reason": "creative requirement not met: played window 00:00.0–00:10.0 lasts 10.0s, longer than the sold 4-second slot"
+    },
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_793",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_793",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_794",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_794",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_249"
+   ],
+   "segment_deliveries": [
+    "delivery_1531",
+    "delivery_1532"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_249",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 312
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 535
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_192",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:01.2–00:02.8 scene.",
+    "reference": "00:01.2–00:02.8",
+    "reason": "That segment drew 57 CTA clicks from 7845 playbacks (0.73 per 100), the strongest in the clip.",
+    "source_id": "video-segment_508"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_249",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_192) 28 qualifying outcomes on $593.44 ($21.19 each), seven_day_uninstall_rate 5.13% meets the 10% limit; arm_02 (ad_193) 38 qualifying outcomes on $593.44 ($15.62 each), seven_day_uninstall_rate 6.54% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_192"
+      ],
+      "delivery_ids": [
+       "delivery_1531"
+      ],
+      "spend_usd": 593.44,
+      "qualifying_outcomes": 28,
+      "cost_per_outcome": 21.19,
+      "secondary_value": 5.13,
+      "secondary_counts": "16/312",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_193"
+      ],
+      "delivery_ids": [
+       "delivery_1532"
+      ],
+      "spend_usd": 593.44,
+      "qualifying_outcomes": 38,
+      "cost_per_outcome": 15.62,
+      "secondary_value": 6.54,
+      "secondary_counts": "35/535",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_192",
+     "ad_192 with open with the 00:01.2–00:02.8 scene"
+    ],
+    "varied": [
+     "open with the 00:01.2–00:02.8 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first fulfilled attributed app order falls and seven day uninstall rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_249",
+    "detail": "Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+   },
+   {
+    "source_id": "campaign_briefs/starbucks.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_792",
+    "detail": "Eligible Seattle placement (iPhone users who viewed the pickup menu near work, Facebook iOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_5218",
+    "detail": "Seattle ad_192: 28 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1600",
+    "detail": "Seattle ad_192: seven_day_uninstall_rate 16 of 312 (5.13%)."
+   },
+   {
+    "source_id": "ad-limit_771",
+    "detail": "ad_192 in Seattle: Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot (max $130)."
+   },
+   {
+    "source_id": "delivery_1531",
+    "detail": "ad_192 ran in Seattle: $593.44 spend, 43,178 impressions, 1,149 clicks."
+   },
+   {
+    "source_id": "outcome-report_5219",
+    "detail": "Seattle ad_193: 38 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1601",
+    "detail": "Seattle ad_193: seven_day_uninstall_rate 35 of 535 (6.54%)."
+   },
+   {
+    "source_id": "ad-limit_772",
+    "detail": "ad_193 in Seattle: Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot (max $130)."
+   },
+   {
+    "source_id": "scope_793",
+    "detail": "Seattle iPhone users who viewed the pickup menu near work (iOS, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "scope_794",
+    "detail": "Boston iPhone users who viewed the pickup menu near work (iOS, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_249",
+    "detail": "Completed comparison: arm_01 ad_192 28 outcomes on $593.44, secondary 16/312; arm_02 ad_193 38 outcomes on $593.44, secondary 35/535"
+   },
+   {
+    "source_id": "delivery_724",
+    "detail": "Reference ad_17 (Dunkin’) in Boston on 2026-05-26: $840.19 spend, 2,054 clicks, 156 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1049",
+    "detail": "delivery_724 next_step_started = 572 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1050",
+    "detail": "delivery_724 first_fulfilled_attributed_app_order = 156 (A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "delivery_725",
+    "detail": "Reference ad_17 (Dunkin’) in Providence on 2026-05-25: $1058.64 spend, 1,428 clicks, 168 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1051",
+    "detail": "delivery_725 next_step_started = 564 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1052",
+    "detail": "delivery_725 first_fulfilled_attributed_app_order = 168 (A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Reference ad_17 (Dunkin’) in Seattle on 2026-05-26: $555.2 spend, 808 clicks, 80 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4661",
+    "detail": "delivery_2218 engagement_interaction = 1296 (All counted interactions, including clicks and reactions. Reporting window 2026-05-13 through 2026-05-26.)"
+   },
+   {
+    "source_id": "outcome-report_4662",
+    "detail": "delivery_2218 first_fulfilled_attributed_app_order = 80 (Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "delivery_2348",
+    "detail": "Reference ad_17 (Dunkin’) in Seattle on 2026-05-26: $486.43 spend, 1,134 clicks, 70 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4930",
+    "detail": "delivery_2348 outbound_click = 1134 (Paid outbound clicks. Reporting window 2026-05-20 through 2026-05-26.)"
+   },
+   {
+    "source_id": "outcome-report_4931",
+    "detail": "delivery_2348 first_fulfilled_attributed_app_order = 70 (Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "video-segment_508",
+    "detail": "ad_192 00:01.2–00:02.8: 57 CTA clicks from 7845 playbacks (0.73 per 100)."
+   },
+   {
+    "source_id": "video-segment_512",
+    "detail": "ad_193 00:07.1–00:10.0: 62 CTA clicks from 6513 playbacks (0.95 per 100)."
+   },
+   {
+    "source_id": "ad_192",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The publisher has so': met (lexical). lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_193",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The publisher has so': not met (deterministic). played window 00:00.0–00:10.0 lasts 10.0s, longer than the sold 4-second slot"
+   }
+  ],
+  "rationale": "Fund $130 to ad_192 in Seattle (cost per outcome $21.19, seven day uninstall rate 5.13% vs <= 10%). Not funded: ad_193 in Seattle (creative requirement not met: played window 00:00.0–00:10.0 lasts 10.0s, longer than the sold 4-second slot)."
+ }
+}

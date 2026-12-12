@@ -1,0 +1,213 @@
+{
+ "case_id": "case_348",
+ "request": {
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "question": "Can we commit the last $150 today? The client needs retained eligible case orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-13",
+  "decision_deadline": "2026-05-15",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/dailyobjects.md",
+   "scopes": [
+    "scope_506"
+   ],
+   "eligible_scopes": [
+    "scope_506"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_105"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "min_confirmed_outcomes": 11,
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_105": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_33",
+     "scope_506"
+    ],
+    [
+     "ad_34",
+     "scope_506"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_506"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_506",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_506",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_348",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 108
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_348",
+    "detail": "Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-13."
+   },
+   {
+    "source_id": "campaign_briefs/dailyobjects.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_506",
+    "detail": "Eligible Mumbai placement (iPhone owners comparing case sizes for their model, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2254",
+    "detail": "Mumbai ad_33: 22 qualifying outcomes on $135.61 spend."
+   },
+   {
+    "source_id": "secondary-report_1153",
+    "detail": "Mumbai ad_33: eligible_case_return_rate 8 of 108 (7.41%)."
+   },
+   {
+    "source_id": "delivery_1084",
+    "detail": "ad_33 ran in Mumbai: $135.61 spend, 25,413 impressions, 727 clicks."
+   },
+   {
+    "source_id": "outcome-report_2252",
+    "detail": "Mumbai ad_34: 13 qualifying outcomes on $135.61 spend."
+   },
+   {
+    "source_id": "secondary-report_1154",
+    "detail": "Mumbai ad_34: eligible_case_return_rate 8 of 100 (8%)."
+   },
+   {
+    "source_id": "ad-limit_105",
+    "detail": "ad_34 in Mumbai: Current approved ceiling for this delivery line. (max $75)."
+   }
+  ],
+  "rationale": "Fund $150 to ad_33 in Mumbai (cost per outcome $6.16, eligible case return rate 7.41% vs <= 10%)."
+ }
+}

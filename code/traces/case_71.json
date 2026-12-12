@@ -1,0 +1,444 @@
+{
+ "case_id": "case_71",
+ "request": {
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-16",
+  "decision_deadline": "2026-07-19",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/jbl.md",
+   "scopes": [
+    "scope_1094",
+    "scope_1095"
+   ],
+   "eligible_scopes": [
+    "scope_1094"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_815",
+    "ad-limit_817",
+    "ad-limit_819",
+    "ad-limit_820"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_816",
+    "ad-limit_818"
+   ],
+   "comparisons": [
+    "ab-test_71"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_815": "superseded",
+    "ad-limit_817": "superseded",
+    "ad-limit_819": "creative_requirement",
+    "ad-limit_820": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_200@scope_1094#0",
+     "ad_id": "ad_200",
+     "scope_id": "scope_1094",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_819",
+     "played_window": [
+      "00:00.4",
+      "00:04.4"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.10 with the requirement (best 0.10); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_201@scope_1094#0",
+     "ad_id": "ad_201",
+     "scope_id": "scope_1094",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_820",
+     "played_window": [
+      "00:31.7",
+      "00:35.8"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.10); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_200",
+     "scope_1094"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_200",
+     "scope": {
+      "scope_id": "scope_1094"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_200",
+     "scope_id": "scope_1094",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_201",
+     "scope_id": "scope_1094",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.07 with the requirement (best 0.10); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_181",
+     "scope_id": "scope_1095",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_71"
+   ],
+   "segment_deliveries": [
+    "delivery_1978",
+    "delivery_1979"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_71",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 300
+    }
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 315
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_200",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:03.2–00:04.4 scene.",
+    "reference": "00:03.2–00:04.4",
+    "reason": "That segment drew 66 CTA clicks from 8404 playbacks (0.79 per 100), the strongest in the clip.",
+    "source_id": "video-segment_557"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_71",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_200) 51 qualifying outcomes on $685.71 ($13.45 each), eligible_soundgear_clips_return_rate 6.67% meets the 10% limit; arm_02 (ad_201) 69 qualifying outcomes on $685.71 ($9.94 each), eligible_soundgear_clips_return_rate 6.35% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_200"
+      ],
+      "delivery_ids": [
+       "delivery_1978"
+      ],
+      "spend_usd": 685.71,
+      "qualifying_outcomes": 51,
+      "cost_per_outcome": 13.45,
+      "secondary_value": 6.67,
+      "secondary_counts": "20/300",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_201"
+      ],
+      "delivery_ids": [
+       "delivery_1979"
+      ],
+      "spend_usd": 685.71,
+      "qualifying_outcomes": 69,
+      "cost_per_outcome": 9.94,
+      "secondary_value": 6.35,
+      "secondary_counts": "20/315",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_200",
+     "ad_200 with open with the 00:03.2–00:04.4 scene"
+    ],
+    "varied": [
+     "open with the 00:03.2–00:04.4 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible soundgear clips order falls and eligible soundgear clips return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_71",
+    "detail": "Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-16."
+   },
+   {
+    "source_id": "campaign_briefs/jbl.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1094",
+    "detail": "Eligible California placement (Shoppers comparing open-ear earbuds for calls, Instagram iOS). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_5234",
+    "detail": "California ad_200: 51 qualifying outcomes on $685.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2044",
+    "detail": "California ad_200: eligible_soundgear_clips_return_rate 20 of 300 (6.67%)."
+   },
+   {
+    "source_id": "ad-limit_819",
+    "detail": "ad_200 in California: Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training (max $150)."
+   },
+   {
+    "source_id": "delivery_1978",
+    "detail": "ad_200 ran in California: $685.71 spend, 58,936 impressions, 1,659 clicks."
+   },
+   {
+    "source_id": "outcome-report_5235",
+    "detail": "California ad_201: 69 qualifying outcomes on $685.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2045",
+    "detail": "California ad_201: eligible_soundgear_clips_return_rate 20 of 315 (6.35%)."
+   },
+   {
+    "source_id": "ad-limit_820",
+    "detail": "ad_201 in California: Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training (max $150)."
+   },
+   {
+    "source_id": "scope_1095",
+    "detail": "Florida Shoppers comparing open-ear earbuds for calls (Android, age 45-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_71",
+    "detail": "Completed comparison: arm_01 ad_200 51 outcomes on $685.71, secondary 20/300; arm_02 ad_201 69 outcomes on $685.71, secondary 20/315"
+   },
+   {
+    "source_id": "delivery_746",
+    "detail": "Reference ad_119 (Anker soundcore) in California on 2026-07-07: $527.68 spend, 632 clicks, 56 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1093",
+    "detail": "delivery_746 next_step_started = 336 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1094",
+    "detail": "delivery_746 retained_aeroclip_order = 56 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_747",
+    "detail": "Reference ad_119 (Anker soundcore) in Florida on 2026-07-08: $865.13 spend, 973 clicks, 56 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1095",
+    "detail": "delivery_747 next_step_started = 273 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1096",
+    "detail": "delivery_747 retained_aeroclip_order = 56 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_748",
+    "detail": "Reference ad_122 (Anker soundcore) in California on 2026-07-07: $509.49 spend, 1,035 clicks, 153 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1097",
+    "detail": "delivery_748 next_step_started = 306 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1098",
+    "detail": "delivery_748 retained_aeroclip_order = 153 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_749",
+    "detail": "Reference ad_122 (Anker soundcore) in Florida on 2026-07-08: $805.56 spend, 792 clicks, 144 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1099",
+    "detail": "delivery_749 next_step_started = 768 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1100",
+    "detail": "delivery_749 retained_aeroclip_order = 144 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_2014",
+    "detail": "Reference ad_122 (Anker soundcore) in California on 2026-07-07: $338.36 spend, 1,104 clicks, 32 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4231",
+    "detail": "delivery_2014 outbound_click = 1104 (Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07.)"
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "detail": "delivery_2014 retained_aeroclip_order = 32 (Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_2203",
+    "detail": "Reference ad_122 (Anker soundcore) in California on 2026-07-07: $893.09 spend, 1,518 clicks, 88 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4628",
+    "detail": "delivery_2203 engagement_interaction = 3036 (All counted interactions, including clicks and reactions. Reporting window 2026-06-24 through 2026-07-07.)"
+   },
+   {
+    "source_id": "outcome-report_4629",
+    "detail": "delivery_2203 retained_aeroclip_order = 88 (Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "video-segment_557",
+    "detail": "ad_200 00:03.2–00:04.4: 66 CTA clicks from 8404 playbacks (0.79 per 100)."
+   },
+   {
+    "source_id": "video-segment_560",
+    "detail": "ad_201 00:34.6–00:35.8: 63 CTA clicks from 9246 playbacks (0.68 per 100)."
+   },
+   {
+    "source_id": "ad_200",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The training-story s': met (lexical). lexical match 0.10 with the requirement (best 0.10); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_201",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The training-story s': not met (lexical). lexical match 0.07 with the requirement (best 0.10); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $150 to ad_200 in California (cost per outcome $13.45, eligible soundgear clips return rate 6.67% vs <= 10%). Not funded: ad_201 in California (creative requirement not met: lexical match 0.07 with the requirement (best 0.10); model verdict unavailable)."
+ }
+}

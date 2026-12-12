@@ -1,0 +1,294 @@
+{
+ "case_id": "case_474",
+ "request": {
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/bose.md",
+   "scopes": [
+    "scope_231",
+    "scope_232"
+   ],
+   "eligible_scopes": [
+    "scope_231"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_474"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_182",
+     "scope_231"
+    ],
+    [
+     "ad_123",
+     "scope_231"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_182",
+     "scope": {
+      "scope_id": "scope_231"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_231",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_182",
+     "scope_id": "scope_231",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_232",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_474"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_474",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "net_value",
+     "value": 3725.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 605
+    }
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6749.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 56,
+     "denominator": 744
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_474",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Bose treatment in New York. Added an opening line to the existing ad copy. The caption opens with “Check availability for the Coastal Collection open earbuds first.” The button reads “Shop"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New Yor"
+    ],
+    "finding": "arm_01 (ad_123) 104 qualifying outcomes on $642.32 ($6.18 each), coastal_collection_return_rate 6.61% meets the 8% limit; arm_02 (ad_182) 176 qualifying outcomes on $642.32 ($3.65 each), coastal_collection_return_rate 7.53% meets the 8% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_123"
+      ],
+      "delivery_ids": [
+       "delivery_681"
+      ],
+      "spend_usd": 642.32,
+      "qualifying_outcomes": 104,
+      "cost_per_outcome": 6.18,
+      "secondary_value": 6.61,
+      "secondary_counts": "40/605",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_182"
+      ],
+      "delivery_ids": [
+       "delivery_682"
+      ],
+      "spend_usd": 642.32,
+      "qualifying_outcomes": 176,
+      "cost_per_outcome": 3.65,
+      "secondary_value": 7.53,
+      "secondary_counts": "56/744",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_182",
+     "ad_182 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible coastal collection order falls and coastal collection return rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_474",
+    "detail": "Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-20."
+   },
+   {
+    "source_id": "campaign_briefs/bose.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_231",
+    "detail": "Eligible New York placement (Shoppers looking for Bose Coastal Collection stock, Instagram iOS). Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_1418",
+    "detail": "New York ad_123: 104 qualifying outcomes on $642.32 spend."
+   },
+   {
+    "source_id": "secondary-report_777",
+    "detail": "New York ad_123: coastal_collection_return_rate 40 of 605 (6.61%)."
+   },
+   {
+    "source_id": "outcome-report_1420",
+    "detail": "New York ad_182: 176 qualifying outcomes on $642.32 spend."
+   },
+   {
+    "source_id": "secondary-report_778",
+    "detail": "New York ad_182: coastal_collection_return_rate 56 of 744 (7.53%)."
+   },
+   {
+    "source_id": "delivery_682",
+    "detail": "ad_182 ran in New York: $642.32 spend, 42,176 impressions, 2,035 clicks."
+   },
+   {
+    "source_id": "scope_232",
+    "detail": "Massachusetts Shoppers looking for Bose Coastal Collection stock (Android, age 35-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_474",
+    "detail": "Completed comparison: arm_01 ad_123 104 outcomes on $642.32, secondary 40/605; arm_02 ad_182 176 outcomes on $642.32, secondary 56/744"
+   }
+  ],
+  "rationale": "Fund $155 to ad_182 in New York (net value $6,749.68, coastal collection return rate 7.53% vs <= 8%)."
+ }
+}

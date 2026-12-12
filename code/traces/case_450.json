@@ -1,0 +1,305 @@
+{
+ "case_id": "case_450",
+ "request": {
+  "case_id": "case_450",
+  "campaign_id": "campaign_27",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar? Explain which breakdown matters. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/hersheys.md",
+   "scopes": [
+    "scope_932",
+    "scope_933",
+    "scope_934"
+   ],
+   "eligible_scopes": [
+    "scope_932",
+    "scope_933"
+   ],
+   "deliveries": 6,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_128",
+     "scope_933"
+    ],
+    [
+     "ad_127",
+     "scope_933"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_933"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_932",
+     "fundable": false,
+     "reason": "scope has no spend room ($0 cap)"
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_932",
+     "fundable": false,
+     "reason": "scope has no spend room ($0 cap)"
+    },
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_933",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_933",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_934",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_934",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_450",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_932"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 536
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_932"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 420
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 360
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 420
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_450",
+    "detail": "Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "campaign_briefs/hersheys.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_932",
+    "detail": "Eligible Northeast placement (Chocolate shoppers who used the Creme Bars store finder, Facebook iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_933",
+    "detail": "Eligible Northeast placement (Chocolate shoppers who used the Creme Bars store finder, Facebook web). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_3656",
+    "detail": "Northeast ad_127: 85 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1808",
+    "detail": "Northeast ad_127: featured_bar_substitution_rate 44 of 536 (8.21%)."
+   },
+   {
+    "source_id": "outcome-report_3658",
+    "detail": "Northeast ad_128: 45 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1809",
+    "detail": "Northeast ad_128: featured_bar_substitution_rate 30 of 420 (7.14%)."
+   },
+   {
+    "source_id": "outcome-report_3660",
+    "detail": "Northeast ad_127: 40 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1810",
+    "detail": "Northeast ad_127: featured_bar_substitution_rate 25 of 360 (6.94%)."
+   },
+   {
+    "source_id": "outcome-report_3662",
+    "detail": "Northeast ad_128: 105 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1811",
+    "detail": "Northeast ad_128: featured_bar_substitution_rate 35 of 420 (8.33%)."
+   },
+   {
+    "source_id": "delivery_1742",
+    "detail": "ad_128 ran in Northeast: $523.8 spend, 41,084 impressions, 1,640 clicks."
+   },
+   {
+    "source_id": "scope_934",
+    "detail": "Midwest Chocolate shoppers who used the Creme Bars store finder (Android, age 25-34) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $160 to ad_128 in Northeast (cost per outcome $4.99, featured bar substitution rate 8.33% vs <= 10%). Not funded: ad_127 in Northeast (scope has no spend room ($0 cap)); ad_128 in Northeast (scope has no spend room ($0 cap))."
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "case_id": "case_264",
+ "request": {
+  "case_id": "case_264",
+  "campaign_id": "campaign_05",
+  "question": "The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $140. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-18",
+  "decision_deadline": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/postman.md",
+   "scopes": [
+    "scope_1400",
+    "scope_1401"
+   ],
+   "eligible_scopes": [
+    "scope_1400",
+    "scope_1401"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_525",
+    "ad-limit_526",
+    "ad-limit_527"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_528"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_24",
+       "ad_25"
+      ],
+      "cap_usd": 140,
+      "effective_on": "2026-02-17"
+     }
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_525": "superseded",
+    "ad-limit_526": "spend_cap",
+    "ad-limit_527": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_24",
+     "scope_1400"
+    ],
+    [
+     "ad_25",
+     "scope_1401"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_1400"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_1401"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_1400",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_1401",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_264",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1400"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1401"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1400"
+    },
+    "spend_usd": 336.12,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 261
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1401"
+    },
+    "spend_usd": 336.12,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 264
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_24",
+     "ad_24 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per unique confirmed intended guide download falls and failed guide delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_264",
+    "detail": "Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-18."
+   },
+   {
+    "source_id": "campaign_briefs/postman.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1400",
+    "detail": "Eligible United States placement (API owners who visited the governance guide page, LinkedIn iOS). Spend cap $115."
+   },
+   {
+    "source_id": "scope_1401",
+    "detail": "Eligible Canada placement (API owners who visited the governance guide page, LinkedIn Android). Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_5036",
+    "detail": "United States ad_24: 60 qualifying outcomes on $336.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2411",
+    "detail": "United States ad_24: failed_guide_delivery_rate 12 of 261 (4.6%)."
+   },
+   {
+    "source_id": "ad-limit_526",
+    "detail": "ad_24 in United States: Current signed spend clearance for this placement. (max $80)."
+   },
+   {
+    "source_id": "delivery_2400",
+    "detail": "ad_24 ran in United States: $336.12 spend, 20,306 impressions, 436 clicks."
+   },
+   {
+    "source_id": "outcome-report_5038",
+    "detail": "Canada ad_25: 42 qualifying outcomes on $336.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2412",
+    "detail": "Canada ad_25: failed_guide_delivery_rate 15 of 264 (5.68%)."
+   },
+   {
+    "source_id": "ad-limit_527",
+    "detail": "ad_25 in Canada: Current signed spend clearance for this placement. (max $60)."
+   },
+   {
+    "source_id": "delivery_2401",
+    "detail": "ad_25 ran in Canada: $336.12 spend, 20,563 impressions, 752 clicks."
+   }
+  ],
+  "rationale": "Fund $80 to ad_24 in United States (cost per outcome $5.60, failed guide delivery rate 4.6% vs <= 8%); $60 to ad_25 in Canada (cost per outcome $8, failed guide delivery rate 5.68% vs <= 8%)."
+ }
+}

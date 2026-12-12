@@ -1,0 +1,247 @@
+{
+ "case_id": "case_581",
+ "request": {
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/red-bull.md",
+   "scopes": [
+    "scope_1344",
+    "scope_1345"
+   ],
+   "eligible_scopes": [
+    "scope_1344"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "festive get-together multipack video",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_67@scope_1344#0",
+     "ad_id": "ad_67",
+     "scope_id": "scope_1344",
+     "requirement": "festive get-together multipack video",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.60 with the requirement (best 0.60); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_68@scope_1344#0",
+     "ad_id": "ad_68",
+     "scope_id": "scope_1344",
+     "requirement": "festive get-together multipack video",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.40 with the requirement (best 0.60); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_67",
+     "scope_1344"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1344"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_1344",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_1344",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.40 with the requirement (best 0.60); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_70",
+     "scope_id": "scope_1345",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_581",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 400
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_581",
+    "detail": "Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "campaign_briefs/red-bull.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1344",
+    "detail": "Eligible Greater London placement (Adults planning drinks for a holiday gathering, Facebook iOS). Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "Greater London ad_67: 136 qualifying outcomes on $609.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "Greater London ad_67: stock_related_cancellation_rate 24 of 480 (5%)."
+   },
+   {
+    "source_id": "delivery_2325",
+    "detail": "ad_67 ran in Greater London: $609.76 spend, 49,563 impressions, 1,556 clicks."
+   },
+   {
+    "source_id": "outcome-report_4885",
+    "detail": "Greater London ad_68: 136 qualifying outcomes on $609.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "Greater London ad_68: stock_related_cancellation_rate 24 of 400 (6%)."
+   },
+   {
+    "source_id": "scope_1345",
+    "detail": "West Midlands Adults planning drinks for a holiday gathering (Android, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Creative check vs 'festive get-together multipack video': met (lexical). lexical match 0.60 with the requirement (best 0.60); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative check vs 'festive get-together multipack video': not met (lexical). lexical match 0.40 with the requirement (best 0.60); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $145 to ad_67 in Greater London (cost per outcome $4.48, stock related cancellation rate 5% vs <= 8%). Not funded: ad_68 in Greater London (creative requirement not met: lexical match 0.40 with the requirement (best 0.60); model verdict unavailable)."
+ }
+}

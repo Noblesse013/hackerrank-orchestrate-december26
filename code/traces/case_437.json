@@ -1,0 +1,289 @@
+{
+ "case_id": "case_437",
+ "request": {
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/hersheys.md",
+   "scopes": [
+    "scope_237",
+    "scope_238"
+   ],
+   "eligible_scopes": [
+    "scope_237"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_437"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_127",
+     "scope_237"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_237"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_237",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_183",
+     "scope_id": "scope_237",
+     "fundable": false,
+     "reason": "secondary metric pending at cutoff"
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_238",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_437"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_437",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 728
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "expected_on": "2026-05-13"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Hershey’s treatment in Northeast. Added an opening line to the existing ad copy. The caption opens with “Look for the Affogato Creme Bar in your retailer’s current stock.” The button reads"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Nor"
+    ],
+    "finding": "arm_01 (ad_127) 112 qualifying outcomes on $652.88 ($5.83 each), featured_bar_substitution_rate 8.79% meets the 10% limit; arm_02 (ad_183) 184 qualifying outcomes on $652.88 ($3.55 each), featured_bar_substitution_rate pending cannot yet be checked against the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_127"
+      ],
+      "delivery_ids": [
+       "delivery_690"
+      ],
+      "spend_usd": 652.88,
+      "qualifying_outcomes": 112,
+      "cost_per_outcome": 5.83,
+      "secondary_value": 8.79,
+      "secondary_counts": "64/728",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_183"
+      ],
+      "delivery_ids": [
+       "delivery_691"
+      ],
+      "spend_usd": 652.88,
+      "qualifying_outcomes": 184,
+      "cost_per_outcome": 3.55,
+      "secondary_value": null,
+      "secondary_counts": null,
+      "secondary_status": "pending",
+      "meets_limit": null
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_127",
+     "ad_127 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained order with featured creme bar falls and featured bar substitution rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_437",
+    "detail": "Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "campaign_briefs/hersheys.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Eligible Northeast placement (Shoppers looking for Creme Bars at participating retailers, Facebook iOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "Northeast ad_127: 112 qualifying outcomes on $652.88 spend."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "Northeast ad_127: featured_bar_substitution_rate 64 of 728 (8.79%)."
+   },
+   {
+    "source_id": "delivery_690",
+    "detail": "ad_127 ran in Northeast: $652.88 spend, 48,101 impressions, 2,118 clicks."
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "Northeast ad_183: 184 qualifying outcomes on $652.88 spend."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "Northeast ad_183: featured_bar_substitution_rate pending at cutoff, expected 2026-05-13."
+   },
+   {
+    "source_id": "scope_238",
+    "detail": "Midwest Shoppers looking for Creme Bars at participating retailers (Android, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "Completed comparison: arm_01 ad_127 112 outcomes on $652.88, secondary 64/728; arm_02 ad_183 184 outcomes on $652.88, secondary pending"
+   }
+  ],
+  "rationale": "Fund $160 to ad_127 in Northeast (cost per outcome $5.83, featured bar substitution rate 8.79% vs <= 10%). Not funded: ad_183 in Northeast (secondary metric pending at cutoff)."
+ }
+}

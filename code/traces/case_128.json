@@ -1,0 +1,337 @@
+{
+ "case_id": "case_128",
+ "request": {
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/target.md",
+   "scopes": [
+    "scope_133",
+    "scope_134"
+   ],
+   "eligible_scopes": [
+    "scope_133"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_128"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_09",
+     "scope_133"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_133"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_133",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_145",
+     "scope_id": "scope_133",
+     "fundable": false,
+     "reason": "secondary metric pending at cutoff"
+    },
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_134",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_128"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_128",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 91,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 637
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 154,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null,
+     "expected_on": "2026-12-23"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Target treatment in Twin Cities. The caption opens with “Check holiday pickup availability for this Apple Watch before you order.” The button reads “Shop Now”. Added an opening line to the"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin C"
+    ],
+    "finding": "arm_01 (ad_09) 91 qualifying outcomes on $814.87 ($8.95 each), late_gift_fulfillment_rate 5.49% meets the 6% limit; arm_02 (ad_145) 154 qualifying outcomes on $814.87 ($5.29 each), late_gift_fulfillment_rate pending cannot yet be checked against the 6% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_09"
+      ],
+      "delivery_ids": [
+       "delivery_532"
+      ],
+      "spend_usd": 814.87,
+      "qualifying_outcomes": 91,
+      "cost_per_outcome": 8.95,
+      "secondary_value": 5.49,
+      "secondary_counts": "35/637",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_145"
+      ],
+      "delivery_ids": [
+       "delivery_533"
+      ],
+      "spend_usd": 814.87,
+      "qualifying_outcomes": 154,
+      "cost_per_outcome": 5.29,
+      "secondary_value": null,
+      "secondary_counts": null,
+      "secondary_status": "pending",
+      "meets_limit": null
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_09",
+     "ad_09 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per net fulfilled featured apple unit falls and late gift fulfillment rate stays <= 6% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_128",
+    "detail": "Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "campaign_briefs/target.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Eligible Twin Cities placement (Holiday shoppers browsing Apple gifts at Target, Facebook iOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "Twin Cities ad_09: 91 qualifying outcomes on $814.87 spend."
+   },
+   {
+    "source_id": "secondary-report_621",
+    "detail": "Twin Cities ad_09: late_gift_fulfillment_rate 35 of 637 (5.49%)."
+   },
+   {
+    "source_id": "delivery_532",
+    "detail": "ad_09 ran in Twin Cities: $814.87 spend, 50,095 impressions, 1,838 clicks."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "Twin Cities ad_145: 154 qualifying outcomes on $814.87 spend."
+   },
+   {
+    "source_id": "secondary-report_622",
+    "detail": "Twin Cities ad_145: late_gift_fulfillment_rate pending at cutoff, expected 2026-12-23."
+   },
+   {
+    "source_id": "scope_134",
+    "detail": "Chicago Holiday shoppers browsing Apple gifts at Target (Android, age 35-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_128",
+    "detail": "Completed comparison: arm_01 ad_09 91 outcomes on $814.87, secondary 35/637; arm_02 ad_145 154 outcomes on $814.87, secondary pending"
+   },
+   {
+    "source_id": "delivery_722",
+    "detail": "Reference ad_10 (Best Buy) in Twin Cities on 2026-12-08: $915.48 spend, 1,404 clicks, 168 fulfilled_garmin_unit. Not a usable benchmark: peer brand Best Buy; measures fulfilled_garmin_unit instead of net_fulfilled_featured_apple_unit; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1045",
+    "detail": "delivery_722 next_step_started = 444 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1046",
+    "detail": "delivery_722 fulfilled_garmin_unit = 168 (One paid Garmin unit fulfilled before the promised date.)"
+   },
+   {
+    "source_id": "delivery_723",
+    "detail": "Reference ad_10 (Best Buy) in Chicago on 2026-12-08: $611.28 spend, 864 clicks, 81 fulfilled_garmin_unit. Not a usable benchmark: peer brand Best Buy; measures fulfilled_garmin_unit instead of net_fulfilled_featured_apple_unit; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1047",
+    "detail": "delivery_723 next_step_started = 576 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1048",
+    "detail": "delivery_723 fulfilled_garmin_unit = 81 (One paid Garmin unit fulfilled before the promised date.)"
+   },
+   {
+    "source_id": "delivery_2024",
+    "detail": "Reference ad_10 (Best Buy) in Twin Cities on 2026-12-09: $618.31 spend, 1,792 clicks, 63 fulfilled_garmin_unit. Not a usable benchmark: peer brand Best Buy; measures fulfilled_garmin_unit instead of net_fulfilled_featured_apple_unit; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4252",
+    "detail": "delivery_2024 outbound_click = 1792 (Paid outbound clicks. Reporting window 2026-12-03 through 2026-12-09.)"
+   },
+   {
+    "source_id": "outcome-report_4253",
+    "detail": "delivery_2024 fulfilled_garmin_unit = 63 (Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date.)"
+   },
+   {
+    "source_id": "delivery_2290",
+    "detail": "Reference ad_10 (Best Buy) in Twin Cities on 2026-12-09: $908.16 spend, 1,740 clicks, 108 fulfilled_garmin_unit. Not a usable benchmark: peer brand Best Buy; measures fulfilled_garmin_unit instead of net_fulfilled_featured_apple_unit; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4809",
+    "detail": "delivery_2290 engagement_interaction = 3072 (All counted interactions, including clicks and reactions. Reporting window 2026-11-26 through 2026-12-09.)"
+   },
+   {
+    "source_id": "outcome-report_4810",
+    "detail": "delivery_2290 fulfilled_garmin_unit = 108 (Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date.)"
+   }
+  ],
+  "rationale": "Fund $125 to ad_09 in Twin Cities (max confirmed outcomes 91, late gift fulfillment rate 5.49% vs <= 6%). Not funded: ad_145 in Twin Cities (secondary metric pending at cutoff)."
+ }
+}

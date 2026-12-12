@@ -1,0 +1,314 @@
+{
+ "case_id": "case_343",
+ "request": {
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": 160,
+  "objective": "net_value",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.8,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amazon.md",
+   "scopes": [
+    "scope_500",
+    "scope_501"
+   ],
+   "eligible_scopes": [
+    "scope_500"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_755",
+    "ad-limit_757"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_756"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_reservation",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_755": "contribution_terms",
+    "ad-limit_757": "contribution_terms"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_reservation",
+   "ranked": [
+    [
+     "ad_82",
+     "scope_500"
+    ],
+    [
+     "ad_81",
+     "scope_500"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_500"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_500",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_500",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_501",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_500",
+     "price": 160.0,
+     "projected_outcomes": 41,
+     "limit_id": "ad-limit_755",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 5.3,
+     "projected_net_value": 57.3
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_500",
+     "price": 160.0,
+     "projected_outcomes": 29,
+     "limit_id": "ad-limit_757",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 8.6,
+     "projected_net_value": 89.4
+    }
+   ]
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_343",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "spend_usd": 683.04,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 249.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 650
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "spend_usd": 683.04,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "net_value",
+     "value": 417.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 664
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "quote_usd": 160,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 41,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 57.3,
+     "unit": "USD",
+     "status": "projected"
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "quote_usd": 160,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 29,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 89.4,
+     "unit": "USD",
+     "status": "projected"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_82",
+     "ad_82 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled eligible first grocery order falls and substitution rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_343",
+    "detail": "Budget $160, objective net_value on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-03."
+   },
+   {
+    "source_id": "campaign_briefs/amazon.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_500",
+    "detail": "Eligible Atlanta placement (First-time shoppers pricing their weekly grocery basket, Facebook iOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_2230",
+    "detail": "Atlanta ad_81: 176 qualifying outcomes on $683.04 spend."
+   },
+   {
+    "source_id": "secondary-report_1144",
+    "detail": "Atlanta ad_81: substitution_rate 52 of 650 (8%)."
+   },
+   {
+    "source_id": "ad-limit_755",
+    "detail": "ad_81 in Atlanta: Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per- (max $160)."
+   },
+   {
+    "source_id": "outcome-report_2232",
+    "detail": "Atlanta ad_82: 128 qualifying outcomes on $683.04 spend."
+   },
+   {
+    "source_id": "secondary-report_1145",
+    "detail": "Atlanta ad_82: substitution_rate 48 of 664 (7.23%)."
+   },
+   {
+    "source_id": "ad-limit_757",
+    "detail": "ad_82 in Atlanta: Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per- (max $160)."
+   },
+   {
+    "source_id": "delivery_1076",
+    "detail": "ad_82 ran in Atlanta: $683.04 spend, 41,741 impressions, 1,628 clicks."
+   },
+   {
+    "source_id": "scope_501",
+    "detail": "Monterrey First-time shoppers pricing their weekly grocery basket (Android, age 55+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $160 to ad_82 in Atlanta (net value $417.76, substitution rate 7.23% vs <= 10%)."
+ }
+}

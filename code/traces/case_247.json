@@ -1,0 +1,276 @@
+{
+ "case_id": "case_247",
+ "request": {
+  "case_id": "case_247",
+  "campaign_id": "campaign_28",
+  "question": "LinkedIn can buy one Texas placement block for the next Campaign Manager exercise. Which signed block should it reserve to get more organizations to their first verified sandbox publish? Count each eligible organization once when its first sandbox campaign is verified as published. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-08-27",
+  "decision_deadline": "2026-08-30",
+  "budget_usd": 120,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/linkedin.md",
+   "scopes": [
+    "scope_451",
+    "scope_452"
+   ],
+   "eligible_scopes": [
+    "scope_451"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_731",
+    "ad-limit_732",
+    "ad-limit_733"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_block",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_731": "block_quote",
+    "ad-limit_732": "superseded",
+    "ad-limit_733": "block_quote"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_block",
+   "ranked": [
+    [
+     "ad_132",
+     "scope_451"
+    ],
+    [
+     "ad_131",
+     "scope_451"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_451"
+     },
+     "allocation_usd": 107
+    }
+   ],
+   "unallocated_budget_usd": 13,
+   "candidate_status": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_451",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_451",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_452",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_451",
+     "price": 53.0,
+     "projected_outcomes": 12,
+     "limit_id": "ad-limit_731",
+     "eligible": true
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_451",
+     "price": 107.0,
+     "projected_outcomes": 17,
+     "limit_id": "ad-limit_733",
+     "eligible": true
+    }
+   ]
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_247",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 107
+   }
+  ],
+  "unallocated_budget_usd": 13,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "spend_usd": 590.1,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 140,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 202
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "spend_usd": 590.1,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 98,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 426
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "quote_usd": 53,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 12,
+     "unit": "count",
+     "status": "projected"
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "quote_usd": 107,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 17,
+     "unit": "count",
+     "status": "projected"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_247",
+    "detail": "Budget $120, objective max_confirmed_outcomes on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27."
+   },
+   {
+    "source_id": "campaign_briefs/linkedin.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_451",
+    "detail": "Eligible Texas placement (New advertiser teams who opened the setup checklist, LinkedIn Windows). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_2056",
+    "detail": "Texas ad_131: 140 qualifying outcomes on $590.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1069",
+    "detail": "Texas ad_131: first_sandbox_publish_failure_rate 16 of 202 (7.92%)."
+   },
+   {
+    "source_id": "ad-limit_731",
+    "detail": "ad_131 in Texas: Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included (max $53)."
+   },
+   {
+    "source_id": "outcome-report_2058",
+    "detail": "Texas ad_132: 98 qualifying outcomes on $590.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1070",
+    "detail": "Texas ad_132: first_sandbox_publish_failure_rate 30 of 426 (7.04%)."
+   },
+   {
+    "source_id": "ad-limit_733",
+    "detail": "ad_132 in Texas: Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include (max $107)."
+   },
+   {
+    "source_id": "delivery_1001",
+    "detail": "ad_132 ran in Texas: $590.1 spend, 34,984 impressions, 1,146 clicks."
+   },
+   {
+    "source_id": "scope_452",
+    "detail": "Sydney New advertiser teams who opened the setup checklist (Windows, age 35-44) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $107 to ad_132 in Texas (max confirmed outcomes 98, first sandbox publish failure rate 7.04% vs <= 10%). $13 stays unallocated because the caps and limits do not support more spend."
+ }
+}

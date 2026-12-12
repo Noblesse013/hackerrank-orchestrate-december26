@@ -1,0 +1,342 @@
+{
+ "case_id": "case_134",
+ "request": {
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cadbury.md",
+   "scopes": [
+    "scope_142",
+    "scope_143"
+   ],
+   "eligible_scopes": [
+    "scope_142"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_134"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_148",
+     "scope_142"
+    ],
+    [
+     "ad_21",
+     "scope_142"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_148",
+     "scope": {
+      "scope_id": "scope_142"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_142",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_148",
+     "scope_id": "scope_142",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_143",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_134"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_134",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 660
+    }
+   },
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 642
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_134",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “See Details”. Added an opening line to th"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury control ran on Facebook feed in Greater London o"
+    ],
+    "finding": "arm_01 (ad_21) 66 qualifying outcomes on $506.16 ($7.67 each), rejected_eligible_area_claim_rate 7.27% meets the 8% limit; arm_02 (ad_148) 150 qualifying outcomes on $506.16 ($3.37 each), rejected_eligible_area_claim_rate 6.54% meets the 8% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_21"
+      ],
+      "delivery_ids": [
+       "delivery_546"
+      ],
+      "spend_usd": 506.16,
+      "qualifying_outcomes": 66,
+      "cost_per_outcome": 7.67,
+      "secondary_value": 7.27,
+      "secondary_counts": "48/660",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_148"
+      ],
+      "delivery_ids": [
+       "delivery_547"
+      ],
+      "spend_usd": 506.16,
+      "qualifying_outcomes": 150,
+      "cost_per_outcome": 3.37,
+      "secondary_value": 6.54,
+      "secondary_counts": "42/642",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_148",
+     "ad_148 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per confirmed eligible gift claim falls and rejected eligible area claim rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_134",
+    "detail": "Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+   },
+   {
+    "source_id": "campaign_briefs/cadbury.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_142",
+    "detail": "Eligible Greater London placement (Adults near participating Secret Santa posters, Facebook iOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_1148",
+    "detail": "Greater London ad_21: 66 qualifying outcomes on $506.16 spend."
+   },
+   {
+    "source_id": "secondary-report_636",
+    "detail": "Greater London ad_21: rejected_eligible_area_claim_rate 48 of 660 (7.27%)."
+   },
+   {
+    "source_id": "outcome-report_1150",
+    "detail": "Greater London ad_148: 150 qualifying outcomes on $506.16 spend."
+   },
+   {
+    "source_id": "secondary-report_637",
+    "detail": "Greater London ad_148: rejected_eligible_area_claim_rate 42 of 642 (6.54%)."
+   },
+   {
+    "source_id": "delivery_547",
+    "detail": "ad_148 ran in Greater London: $506.16 spend, 41,060 impressions, 1,739 clicks."
+   },
+   {
+    "source_id": "scope_143",
+    "detail": "West Midlands Adults near participating Secret Santa posters (Android, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_134",
+    "detail": "Completed comparison: arm_01 ad_21 66 outcomes on $506.16, secondary 48/660; arm_02 ad_148 150 outcomes on $506.16, secondary 42/642"
+   },
+   {
+    "source_id": "delivery_726",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-01: $358.64 spend, 776 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1053",
+    "detail": "delivery_726 next_step_started = 376 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1054",
+    "detail": "delivery_726 fulfilled_paid_chocolate_gift_order = 72 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_727",
+    "detail": "Reference ad_20 (Lindt) in West Midlands on 2026-12-03: $516.15 spend, 1,071 clicks, 153 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1055",
+    "detail": "delivery_727 next_step_started = 441 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1056",
+    "detail": "delivery_727 fulfilled_paid_chocolate_gift_order = 153 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2050",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $735.84 spend, 1,539 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4307",
+    "detail": "delivery_2050 outbound_click = 1539 (Paid outbound clicks. Reporting window 2026-11-26 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4308",
+    "detail": "delivery_2050 fulfilled_paid_chocolate_gift_order = 72 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $895.7 spend, 1,420 clicks, 80 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "delivery_2096 engagement_interaction = 1710 (All counted interactions, including clicks and reactions. Reporting window 2026-11-19 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4404",
+    "detail": "delivery_2096 fulfilled_paid_chocolate_gift_order = 80 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   }
+  ],
+  "rationale": "Fund $135 to ad_148 in Greater London (cost per outcome $3.37, rejected eligible area claim rate 6.54% vs <= 8%)."
+ }
+}

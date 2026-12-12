@@ -1,0 +1,294 @@
+{
+ "case_id": "case_471",
+ "request": {
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/dailyobjects.md",
+   "scopes": [
+    "scope_152",
+    "scope_153"
+   ],
+   "eligible_scopes": [
+    "scope_152"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_471"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_153",
+     "scope_152"
+    ],
+    [
+     "ad_33",
+     "scope_152"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_153",
+     "scope": {
+      "scope_id": "scope_152"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_152",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_153",
+     "scope_id": "scope_152",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_153",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_471"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_471",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 824
+    }
+   },
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 9.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 696
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the DailyObjects treatment in Mumbai. Added an opening line to the existing ad copy. The caption opens with “Check your iPhone model before choosing a Stack Leatherette color.” The ad has no C"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects control ran on Instagram feed in"
+    ],
+    "finding": "arm_01 (ad_33) 112 qualifying outcomes on $981.6 ($8.76 each), eligible_case_return_rate 8.74% meets the 10% limit; arm_02 (ad_153) 184 qualifying outcomes on $981.6 ($5.33 each), eligible_case_return_rate 9.2% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_33"
+      ],
+      "delivery_ids": [
+       "delivery_561"
+      ],
+      "spend_usd": 981.6,
+      "qualifying_outcomes": 112,
+      "cost_per_outcome": 8.76,
+      "secondary_value": 8.74,
+      "secondary_counts": "72/824",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_153"
+      ],
+      "delivery_ids": [
+       "delivery_562"
+      ],
+      "spend_usd": 981.6,
+      "qualifying_outcomes": 184,
+      "cost_per_outcome": 5.33,
+      "secondary_value": 9.2,
+      "secondary_counts": "64/696",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_153",
+     "ad_153 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible stack case order falls and eligible case return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_471",
+    "detail": "Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-16."
+   },
+   {
+    "source_id": "campaign_briefs/dailyobjects.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_152",
+    "detail": "Eligible Mumbai placement (iPhone owners browsing Stack Leatherette colors, Instagram iOS). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_1178",
+    "detail": "Mumbai ad_33: 112 qualifying outcomes on $981.6 spend."
+   },
+   {
+    "source_id": "secondary-report_651",
+    "detail": "Mumbai ad_33: eligible_case_return_rate 72 of 824 (8.74%)."
+   },
+   {
+    "source_id": "outcome-report_1180",
+    "detail": "Mumbai ad_153: 184 qualifying outcomes on $981.6 spend."
+   },
+   {
+    "source_id": "secondary-report_652",
+    "detail": "Mumbai ad_153: eligible_case_return_rate 64 of 696 (9.2%)."
+   },
+   {
+    "source_id": "delivery_562",
+    "detail": "ad_153 ran in Mumbai: $981.6 spend, 127,649 impressions, 5,611 clicks."
+   },
+   {
+    "source_id": "scope_153",
+    "detail": "Delhi NCR iPhone owners browsing Stack Leatherette colors (iOS, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_471",
+    "detail": "Completed comparison: arm_01 ad_33 112 outcomes on $981.6, secondary 72/824; arm_02 ad_153 184 outcomes on $981.6, secondary 64/696"
+   }
+  ],
+  "rationale": "Fund $150 to ad_153 in Mumbai (cost per outcome $5.33, eligible case return rate 9.2% vs <= 10%)."
+ }
+}

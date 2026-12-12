@@ -1,0 +1,215 @@
+{
+ "case_id": "case_553",
+ "request": {
+  "case_id": "case_553",
+  "campaign_id": "campaign_30",
+  "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/github.md",
+   "scopes": [
+    "scope_615",
+    "scope_616"
+   ],
+   "eligible_scopes": [
+    "scope_615"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_139",
+     "scope_615"
+    ],
+    [
+     "ad_140",
+     "scope_615"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_615"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_615",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_615",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_616",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_553",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "spend_usd": 386.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 375
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "spend_usd": 386.16,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 390
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_553",
+    "detail": "Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-15."
+   },
+   {
+    "source_id": "campaign_briefs/github.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_615",
+    "detail": "Eligible Northeast placement (New Copilot app users who viewed the sample workflow, YouTube iOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_2624",
+    "detail": "Northeast ad_139: 84 qualifying outcomes on $386.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1320",
+    "detail": "Northeast ad_139: workflow_verification_failure_rate 45 of 375 (12%)."
+   },
+   {
+    "source_id": "delivery_1251",
+    "detail": "ad_139 ran in Northeast: $386.16 spend, 36,715 impressions, 908 clicks."
+   },
+   {
+    "source_id": "outcome-report_2626",
+    "detail": "Northeast ad_140: 64 qualifying outcomes on $386.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1321",
+    "detail": "Northeast ad_140: workflow_verification_failure_rate 39 of 390 (10%)."
+   },
+   {
+    "source_id": "scope_616",
+    "detail": "West Coast New Copilot app users who viewed the sample workflow (Android, age 18-24) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $130 to ad_139 in Northeast (cost per outcome $4.60, workflow verification failure rate 12% vs <= 12%)."
+ }
+}

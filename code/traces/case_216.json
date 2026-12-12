@@ -1,0 +1,420 @@
+{
+ "case_id": "case_216",
+ "request": {
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/samsung.md",
+   "scopes": [
+    "scope_1169",
+    "scope_1170"
+   ],
+   "eligible_scopes": [
+    "scope_1169"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_779",
+    "ad-limit_781",
+    "ad-limit_783",
+    "ad-limit_784"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_780",
+    "ad-limit_782"
+   ],
+   "comparisons": [
+    "ab-test_216"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_779": "superseded",
+    "ad-limit_781": "superseded",
+    "ad-limit_783": "creative_requirement",
+    "ad-limit_784": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_195@scope_1169#0",
+     "ad_id": "ad_195",
+     "scope_id": "scope_1169",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_783",
+     "played_window": [
+      "00:00.0",
+      "00:05.2"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_194@scope_1169#0",
+     "ad_id": "ad_194",
+     "scope_id": "scope_1169",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_784",
+     "played_window": [
+      "00:07.8",
+      "00:12.0"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.00 with the requirement (best 0.07); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_195",
+     "scope_1169"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_195",
+     "scope": {
+      "scope_id": "scope_1169"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_195",
+     "scope_id": "scope_1169",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_194",
+     "scope_id": "scope_1169",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.00 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_45",
+     "scope_id": "scope_1170",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_216"
+   ],
+   "segment_deliveries": [
+    "delivery_2083",
+    "delivery_2084"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_216",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 427
+    }
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 536
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:03.7–00:05.2 scene.",
+    "reference": "00:03.7–00:05.2",
+    "reason": "That segment drew 62 CTA clicks from 7364 playbacks (0.84 per 100), the strongest in the clip.",
+    "source_id": "video-segment_524"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_216",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_194) 69 qualifying outcomes on $775.44 ($11.24 each), eligible_fold8_return_rate 7.46% meets the 10% limit; arm_02 (ad_195) 93 qualifying outcomes on $775.44 ($8.34 each), eligible_fold8_return_rate 6.56% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_194"
+      ],
+      "delivery_ids": [
+       "delivery_2084"
+      ],
+      "spend_usd": 775.44,
+      "qualifying_outcomes": 69,
+      "cost_per_outcome": 11.24,
+      "secondary_value": 7.46,
+      "secondary_counts": "40/536",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_195"
+      ],
+      "delivery_ids": [
+       "delivery_2083"
+      ],
+      "spend_usd": 775.44,
+      "qualifying_outcomes": 93,
+      "cost_per_outcome": 8.34,
+      "secondary_value": 6.56,
+      "secondary_counts": "28/427",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_195",
+     "ad_195 with open with the 00:03.7–00:05.2 scene"
+    ],
+    "varied": [
+     "open with the 00:03.7–00:05.2 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible fold8 switcher order falls and eligible fold8 return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_216",
+    "detail": "Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-26."
+   },
+   {
+    "source_id": "campaign_briefs/samsung.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1169",
+    "detail": "Eligible California placement (Phone switchers comparing the Fold8 with their current model, Facebook iOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5222",
+    "detail": "California ad_195: 93 qualifying outcomes on $775.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2134",
+    "detail": "California ad_195: eligible_fold8_return_rate 28 of 427 (6.56%)."
+   },
+   {
+    "source_id": "ad-limit_783",
+    "detail": "ad_195 in California: Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introd (max $160)."
+   },
+   {
+    "source_id": "delivery_2083",
+    "detail": "ad_195 ran in California: $775.44 spend, 51,646 impressions, 1,574 clicks."
+   },
+   {
+    "source_id": "outcome-report_5223",
+    "detail": "California ad_194: 69 qualifying outcomes on $775.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2135",
+    "detail": "California ad_194: eligible_fold8_return_rate 40 of 536 (7.46%)."
+   },
+   {
+    "source_id": "ad-limit_784",
+    "detail": "ad_194 in California: Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introd (max $160)."
+   },
+   {
+    "source_id": "scope_1170",
+    "detail": "Texas Phone switchers comparing the Fold8 with their current model (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_216",
+    "detail": "Completed comparison: arm_01 ad_194 69 outcomes on $775.44, secondary 40/536; arm_02 ad_195 93 outcomes on $775.44, secondary 28/427"
+   },
+   {
+    "source_id": "delivery_728",
+    "detail": "Reference ad_44 (Google Pixel) in California on 2026-03-19: $1493.52 spend, 2,148 clicks, 156 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1057",
+    "detail": "delivery_728 next_step_started = 492 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1058",
+    "detail": "delivery_728 completed_messaging_feature_demo = 156 (A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "delivery_729",
+    "detail": "Reference ad_44 (Google Pixel) in Texas on 2026-03-18: $1250.08 spend, 1,989 clicks, 104 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1059",
+    "detail": "delivery_729 next_step_started = 572 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1060",
+    "detail": "delivery_729 completed_messaging_feature_demo = 104 (A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "delivery_2064",
+    "detail": "Reference ad_44 (Google Pixel) in California on 2026-03-17: $1531.2 spend, 3,045 clicks, 120 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4337",
+    "detail": "delivery_2064 engagement_interaction = 6210 (All counted interactions, including clicks and reactions. Reporting window 2026-03-04 through 2026-03-17.)"
+   },
+   {
+    "source_id": "outcome-report_4338",
+    "detail": "delivery_2064 completed_messaging_feature_demo = 120 (Google Pixel campaign outcome. A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "delivery_2143",
+    "detail": "Reference ad_44 (Google Pixel) in California on 2026-03-17: $1080 spend, 4,140 clicks, 80 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4500",
+    "detail": "delivery_2143 outbound_click = 4140 (Paid outbound clicks. Reporting window 2026-03-11 through 2026-03-17.)"
+   },
+   {
+    "source_id": "outcome-report_4501",
+    "detail": "delivery_2143 completed_messaging_feature_demo = 80 (Google Pixel campaign outcome. A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "video-segment_524",
+    "detail": "ad_195 00:03.7–00:05.2: 62 CTA clicks from 7364 playbacks (0.84 per 100)."
+   },
+   {
+    "source_id": "video-segment_521",
+    "detail": "ad_194 00:10.8–00:12.0: 73 CTA clicks from 9249 playbacks (0.79 per 100)."
+   },
+   {
+    "source_id": "ad_195",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. This renewal is for ': met (lexical). lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_194",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. This renewal is for ': not met (lexical). lexical match 0.00 with the requirement (best 0.07); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $160 to ad_195 in California (cost per outcome $8.34, eligible fold8 return rate 6.56% vs <= 10%). Not funded: ad_194 in California (creative requirement not met: lexical match 0.00 with the requirement (best 0.07); model verdict unavailable)."
+ }
+}

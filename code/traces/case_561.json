@@ -1,0 +1,289 @@
+{
+ "case_id": "case_561",
+ "request": {
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/red-bull.md",
+   "scopes": [
+    "scope_187",
+    "scope_188"
+   ],
+   "eligible_scopes": [
+    "scope_187"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_561"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_67",
+     "scope_187"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_187"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_187",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_166",
+     "scope_id": "scope_187",
+     "fundable": false,
+     "reason": "secondary metric pending at cutoff"
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_188",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_561"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_561",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 672
+    }
+   },
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null,
+     "expected_on": "2026-12-23"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Red Bull treatment in Greater London. Added an opening line to the existing ad copy. The caption opens with “Check participating retailers for the featured multipack before the holidays.” "
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Gre"
+    ],
+    "finding": "arm_01 (ad_67) 98 qualifying outcomes on $641.41 ($6.54 each), stock_related_cancellation_rate 7.29% meets the 8% limit; arm_02 (ad_166) 161 qualifying outcomes on $641.41 ($3.98 each), stock_related_cancellation_rate pending cannot yet be checked against the 8% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_67"
+      ],
+      "delivery_ids": [
+       "delivery_614"
+      ],
+      "spend_usd": 641.41,
+      "qualifying_outcomes": 98,
+      "cost_per_outcome": 6.54,
+      "secondary_value": 7.29,
+      "secondary_counts": "49/672",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_166"
+      ],
+      "delivery_ids": [
+       "delivery_615"
+      ],
+      "spend_usd": 641.41,
+      "qualifying_outcomes": 161,
+      "cost_per_outcome": 3.98,
+      "secondary_value": null,
+      "secondary_counts": null,
+      "secondary_status": "pending",
+      "meets_limit": null
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_67",
+     "ad_67 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled featured multipack order falls and stock related cancellation rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_561",
+    "detail": "Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "campaign_briefs/red-bull.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_187",
+    "detail": "Eligible Greater London placement (Shoppers adding drinks to a festive grocery order, Instagram iOS). Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_1284",
+    "detail": "Greater London ad_67: 98 qualifying outcomes on $641.41 spend."
+   },
+   {
+    "source_id": "secondary-report_706",
+    "detail": "Greater London ad_67: stock_related_cancellation_rate 49 of 672 (7.29%)."
+   },
+   {
+    "source_id": "delivery_614",
+    "detail": "ad_67 ran in Greater London: $641.41 spend, 53,365 impressions, 2,048 clicks."
+   },
+   {
+    "source_id": "outcome-report_1286",
+    "detail": "Greater London ad_166: 161 qualifying outcomes on $641.41 spend."
+   },
+   {
+    "source_id": "secondary-report_707",
+    "detail": "Greater London ad_166: stock_related_cancellation_rate pending at cutoff, expected 2026-12-23."
+   },
+   {
+    "source_id": "scope_188",
+    "detail": "West Midlands Shoppers adding drinks to a festive grocery order (Android, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_561",
+    "detail": "Completed comparison: arm_01 ad_67 98 outcomes on $641.41, secondary 49/672; arm_02 ad_166 161 outcomes on $641.41, secondary pending"
+   }
+  ],
+  "rationale": "Fund $145 to ad_67 in Greater London (cost per outcome $6.54, stock related cancellation rate 7.29% vs <= 8%). Not funded: ad_166 in Greater London (secondary metric pending at cutoff)."
+ }
+}

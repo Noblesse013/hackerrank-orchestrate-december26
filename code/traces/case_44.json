@@ -1,0 +1,230 @@
+{
+ "case_id": "case_44",
+ "request": {
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/barnes-and-noble.md",
+   "scopes": [
+    "scope_1380"
+   ],
+   "eligible_scopes": [
+    "scope_1380"
+   ],
+   "deliveries": 2,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "value_per_outcome_by_ad": {
+     "ad_50": 22,
+     "ad_51": 25
+    },
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_50",
+     "scope_1380"
+    ],
+    [
+     "ad_51",
+     "scope_1380"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1380"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1380",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1380",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_44",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "net_value",
+     "value": 3624.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 420
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 3224.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 496
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_50",
+     "ad_50 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible playset order falls and late gift delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_44",
+    "detail": "Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "campaign_briefs/barnes-and-noble.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1380",
+    "detail": "Eligible Northeast placement (Gift shoppers browsing the Calico Critters playsets, Instagram iOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4984",
+    "detail": "Northeast ad_50: 200 qualifying outcomes on $775.1 spend."
+   },
+   {
+    "source_id": "secondary-report_2385",
+    "detail": "Northeast ad_50: late_gift_delivery_rate 18 of 420 (4.29%)."
+   },
+   {
+    "source_id": "delivery_2374",
+    "detail": "ad_50 ran in Northeast: $775.1 spend, 61,271 impressions, 1,947 clicks."
+   },
+   {
+    "source_id": "outcome-report_4986",
+    "detail": "Northeast ad_51: 160 qualifying outcomes on $775.1 spend."
+   },
+   {
+    "source_id": "secondary-report_2386",
+    "detail": "Northeast ad_51: late_gift_delivery_rate 24 of 496 (4.84%)."
+   }
+  ],
+  "rationale": "Fund $125 to ad_50 in Northeast (net value $3,624.90, late gift delivery rate 4.29% vs <= 8%)."
+ }
+}

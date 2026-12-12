@@ -1,0 +1,235 @@
+{
+ "case_id": "case_141",
+ "request": {
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/chagee.md",
+   "scopes": [
+    "scope_387",
+    "scope_388"
+   ],
+   "eligible_scopes": [
+    "scope_387"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_101",
+     "scope_387"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_387"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_387",
+     "fundable": false,
+     "reason": "secondary 9.0% misses the <= 8% limit"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_387",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_388",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_141",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "spend_usd": 898.7,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 45,
+     "denominator": 500
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "spend_usd": 898.7,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 750
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_141",
+    "detail": "Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26."
+   },
+   {
+    "source_id": "campaign_briefs/chagee.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_387",
+    "detail": "Eligible Los Angeles placement (Customers who viewed tiramisu tea at a participating shop, Facebook iPadOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_1835",
+    "detail": "Los Angeles ad_102: 210 qualifying outcomes on $898.7 spend."
+   },
+   {
+    "source_id": "secondary-report_972",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 45 of 500 (9%)."
+   },
+   {
+    "source_id": "outcome-report_1837",
+    "detail": "Los Angeles ad_101: 160 qualifying outcomes on $898.7 spend."
+   },
+   {
+    "source_id": "secondary-report_973",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 45 of 750 (6%)."
+   },
+   {
+    "source_id": "delivery_904",
+    "detail": "ad_101 ran in Los Angeles: $898.7 spend, 41,174 impressions, 1,686 clicks."
+   },
+   {
+    "source_id": "scope_388",
+    "detail": "Orange County Customers who viewed tiramisu tea at a participating shop (Android, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Ho Chi Minh City on 2026-07-15: $749.52 spend, 1,192 clicks, 120 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1081",
+    "detail": "delivery_740 next_step_started = 488 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1082",
+    "detail": "delivery_740 fulfilled_mint_drink_pickup_order = 120 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Hanoi on 2026-07-16: $936.84 spend, 1,908 clicks, 216 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1083",
+    "detail": "delivery_741 next_step_started = 456 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1084",
+    "detail": "delivery_741 fulfilled_mint_drink_pickup_order = 216 (One fulfilled paid pickup order including a featured mint drink.)"
+   }
+  ],
+  "rationale": "Fund $135 to ad_101 in Los Angeles (cost per outcome $5.62, paid pickup cancellation rate 6% vs <= 8%). Not funded: ad_102 in Los Angeles (secondary 9.0% misses the <= 8% limit)."
+ }
+}

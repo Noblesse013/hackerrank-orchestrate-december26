@@ -1,0 +1,380 @@
+{
+ "case_id": "case_426",
+ "request": {
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "question": "The Secret Santa review is on December 13. After reserving the eligible London and West Midlands placements, can Cadbury put the poster instructions earlier in the booth cut and have a result by that review? Use the actual footage and the latest signed timeline. Only eligible gift claims confirmed for dispatch count.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": 181,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cadbury.md",
+   "scopes": [
+    "scope_297",
+    "scope_298"
+   ],
+   "eligible_scopes": [
+    "scope_297",
+    "scope_298"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_24",
+    "ad-limit_25"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_26"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_24": "superseded",
+    "ad-limit_25": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_21",
+     "scope_297"
+    ],
+    [
+     "ad_23",
+     "scope_298"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_297"
+     },
+     "allocation_usd": 58
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_298"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated_budget_usd": 46,
+   "candidate_status": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_297",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_297",
+     "fundable": false,
+     "reason": "secondary 10.17% misses the <= 8% limit"
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_298",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": {
+    "estimated_cost_usd": 46.0,
+    "available_for_test_usd": 46,
+    "fits_budget": true,
+    "slot": "signed slot",
+    "slot_source_id": "ad-limit_25",
+    "feasible": false,
+    "fits_inventory": true,
+    "fits_deadline": false,
+    "expected_result_date": "2026-12-14",
+    "start_date": "2026-12-11",
+    "needed_per_arm": 19.0,
+    "available_per_arm": 24.0,
+    "per_arm_per_day": 21.0,
+    "delivery_days": 1,
+    "review_days": 2
+   }
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_426",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_297"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_298"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_297"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 51
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_297"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 10.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 59
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_298"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 48
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_21",
+     "ad_21 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per confirmed eligible gift claim falls and rejected eligible area claim rate stays <= 8% after both arms settle.",
+    "estimated_cost_usd": 46.0,
+    "available_for_test_usd": 46,
+    "fits_budget": true,
+    "slot": "signed slot",
+    "slot_source_id": "ad-limit_25",
+    "feasible": false,
+    "fits_inventory": true,
+    "fits_deadline": false,
+    "expected_result_date": "2026-12-14",
+    "start_date": "2026-12-11",
+    "needed_per_arm": 19.0,
+    "available_per_arm": 24.0,
+    "per_arm_per_day": 21.0,
+    "delivery_days": 1,
+    "review_days": 2
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_426",
+    "detail": "Budget $181, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-09."
+   },
+   {
+    "source_id": "campaign_briefs/cadbury.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_297",
+    "detail": "Eligible Greater London placement (eligible Secret Santa participants, Facebook iOS). Spend cap $76."
+   },
+   {
+    "source_id": "scope_298",
+    "detail": "Eligible West Midlands placement (eligible Secret Santa participants, Facebook Android). Spend cap $77."
+   },
+   {
+    "source_id": "outcome-report_1529",
+    "detail": "Greater London ad_21: 24 qualifying outcomes on $112 spend."
+   },
+   {
+    "source_id": "secondary-report_834",
+    "detail": "Greater London ad_21: rejected_eligible_area_claim_rate 3 of 51 (5.88%)."
+   },
+   {
+    "source_id": "ad-limit_25",
+    "detail": "ad_21 in Greater London: Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-11. The existing booth cut remains approved for r (max $58)."
+   },
+   {
+    "source_id": "delivery_765",
+    "detail": "ad_21 ran in Greater London: $112 spend, 6,010 impressions, 186 clicks."
+   },
+   {
+    "source_id": "outcome-report_1533",
+    "detail": "Greater London ad_23: 31 qualifying outcomes on $112 spend."
+   },
+   {
+    "source_id": "secondary-report_836",
+    "detail": "Greater London ad_23: rejected_eligible_area_claim_rate 6 of 59 (10.17%)."
+   },
+   {
+    "source_id": "outcome-report_1531",
+    "detail": "West Midlands ad_23: 18 qualifying outcomes on $112 spend."
+   },
+   {
+    "source_id": "secondary-report_835",
+    "detail": "West Midlands ad_23: rejected_eligible_area_claim_rate 3 of 48 (6.25%)."
+   },
+   {
+    "source_id": "delivery_766",
+    "detail": "ad_23 ran in West Midlands: $112 spend, 6,420 impressions, 225 clicks."
+   },
+   {
+    "source_id": "delivery_726",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-01: $358.64 spend, 776 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1053",
+    "detail": "delivery_726 next_step_started = 376 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1054",
+    "detail": "delivery_726 fulfilled_paid_chocolate_gift_order = 72 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_727",
+    "detail": "Reference ad_20 (Lindt) in West Midlands on 2026-12-03: $516.15 spend, 1,071 clicks, 153 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1055",
+    "detail": "delivery_727 next_step_started = 441 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1056",
+    "detail": "delivery_727 fulfilled_paid_chocolate_gift_order = 153 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2050",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $735.84 spend, 1,539 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4307",
+    "detail": "delivery_2050 outbound_click = 1539 (Paid outbound clicks. Reporting window 2026-11-26 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4308",
+    "detail": "delivery_2050 fulfilled_paid_chocolate_gift_order = 72 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $895.7 spend, 1,420 clicks, 80 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "delivery_2096 engagement_interaction = 1710 (All counted interactions, including clicks and reactions. Reporting window 2026-11-19 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4404",
+    "detail": "delivery_2096 fulfilled_paid_chocolate_gift_order = 80 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   }
+  ],
+  "rationale": "Fund $58 to ad_21 in Greater London (cost per outcome $4.67, rejected eligible area claim rate 5.88% vs <= 8%); $77 to ad_23 in West Midlands (cost per outcome $6.22, rejected eligible area claim rate 6.25% vs <= 8%). Not funded: ad_23 in Greater London (secondary 10.17% misses the <= 8% limit). $46 stays unallocated because the caps and limits do not support more spend."
+ }
+}

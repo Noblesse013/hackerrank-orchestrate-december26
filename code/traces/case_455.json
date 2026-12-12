@@ -1,0 +1,418 @@
+{
+ "case_id": "case_455",
+ "request": {
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/flipkart.md",
+   "scopes": [
+    "scope_1301",
+    "scope_1302"
+   ],
+   "eligible_scopes": [
+    "scope_1301"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_917",
+    "ad-limit_919",
+    "ad-limit_921",
+    "ad-limit_922"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_918",
+    "ad-limit_920"
+   ],
+   "comparisons": [
+    "ab-test_455"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_917": "superseded",
+    "ad-limit_919": "superseded",
+    "ad-limit_921": "creative_requirement",
+    "ad-limit_922": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_216@scope_1301#0",
+     "ad_id": "ad_216",
+     "scope_id": "scope_1301",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "source": "ad-limit_921",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.09 with the requirement (best 0.09); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_217@scope_1301#0",
+     "ad_id": "ad_217",
+     "scope_id": "scope_1301",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "source": "ad-limit_922",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.00 with the requirement (best 0.09); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_216",
+     "scope_1301"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_216",
+     "scope": {
+      "scope_id": "scope_1301"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_216",
+     "scope_id": "scope_1301",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_217",
+     "scope_id": "scope_1301",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.00 with the requirement (best 0.09); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_90",
+     "scope_id": "scope_1302",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_455"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_455",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 469
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 448
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_216) 93 qualifying outcomes on $509.04 ($5.47 each), first_order_delivery_failure_rate 7.46% meets the 10% limit; arm_02 (ad_217) 69 qualifying outcomes on $509.04 ($7.38 each), first_order_delivery_failure_rate 7.81% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_216"
+      ],
+      "delivery_ids": [
+       "delivery_2265"
+      ],
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 93,
+      "cost_per_outcome": 5.47,
+      "secondary_value": 7.46,
+      "secondary_counts": "35/469",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_217"
+      ],
+      "delivery_ids": [
+       "delivery_2266"
+      ],
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 69,
+      "cost_per_outcome": 7.38,
+      "secondary_value": 7.81,
+      "secondary_counts": "35/448",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_216",
+     "ad_216 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first paid delivered eligible app order falls and first order delivery failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_455",
+    "detail": "Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-19."
+   },
+   {
+    "source_id": "campaign_briefs/flipkart.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1301",
+    "detail": "Eligible Hyderabad placement (Shoppers comparing styles eligible for their first Flipkart order, Facebook iOS). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_5268",
+    "detail": "Hyderabad ad_216: 93 qualifying outcomes on $509.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2290",
+    "detail": "Hyderabad ad_216: first_order_delivery_failure_rate 35 of 469 (7.46%)."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "ad_216 in Hyderabad: Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shar (max $120)."
+   },
+   {
+    "source_id": "delivery_2265",
+    "detail": "ad_216 ran in Hyderabad: $509.04 spend, 83,940 impressions, 1,897 clicks."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "Hyderabad ad_217: 69 qualifying outcomes on $509.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "Hyderabad ad_217: first_order_delivery_failure_rate 35 of 448 (7.81%)."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "ad_217 in Hyderabad: Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shar (max $120)."
+   },
+   {
+    "source_id": "scope_1302",
+    "detail": "Pune Shoppers comparing styles eligible for their first Flipkart order (Android, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_455",
+    "detail": "Completed comparison: arm_01 ad_216 93 outcomes on $509.04, secondary 35/469; arm_02 ad_217 69 outcomes on $509.04, secondary 35/448"
+   },
+   {
+    "source_id": "delivery_734",
+    "detail": "Reference ad_88 (Meesho) in Hyderabad on 2026-11-12: $353.96 spend, 1,108 clicks, 20 fulfilled_returning_shopper_order. Not a usable benchmark: peer brand Meesho; measures fulfilled_returning_shopper_order instead of first_paid_delivered_eligible_app_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1069",
+    "detail": "delivery_734 next_step_started = 232 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1070",
+    "detail": "delivery_734 fulfilled_returning_shopper_order = 20 (A paid delivered app order from an existing shopper.)"
+   },
+   {
+    "source_id": "delivery_735",
+    "detail": "Reference ad_88 (Meesho) in Pune on 2026-11-11: $424.88 spend, 1,296 clicks, 72 fulfilled_returning_shopper_order. Not a usable benchmark: peer brand Meesho; measures fulfilled_returning_shopper_order instead of first_paid_delivered_eligible_app_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1071",
+    "detail": "delivery_735 next_step_started = 464 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1072",
+    "detail": "delivery_735 fulfilled_returning_shopper_order = 72 (A paid delivered app order from an existing shopper.)"
+   },
+   {
+    "source_id": "delivery_736",
+    "detail": "Reference ad_91 (Meesho) in Hyderabad on 2026-11-12: $68 spend, 174 clicks, 13 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1073",
+    "detail": "delivery_736 next_step_started = 63 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1074",
+    "detail": "delivery_736 first_paid_delivered_eligible_app_order = 13 (The first paid app order was delivered to an eligible new shopper.)"
+   },
+   {
+    "source_id": "delivery_737",
+    "detail": "Reference ad_91 (Meesho) in Pune on 2026-11-10: $913.95 spend, 1,818 clicks, 45 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1075",
+    "detail": "delivery_737 next_step_started = 558 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1076",
+    "detail": "delivery_737 first_paid_delivered_eligible_app_order = 45 (The first paid app order was delivered to an eligible new shopper.)"
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Reference ad_91 (Meesho) in Hyderabad on 2026-11-10: $1387.82 spend, 7,098 clicks, 154 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4169",
+    "detail": "delivery_1984 engagement_interaction = 7868 (All counted interactions, including clicks and reactions. Reporting window 2026-10-28 through 2026-11-10.)"
+   },
+   {
+    "source_id": "outcome-report_4170",
+    "detail": "delivery_1984 first_paid_delivered_eligible_app_order = 154 (Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.)"
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Reference ad_91 (Meesho) in Hyderabad on 2026-11-10: $438.52 spend, 2,248 clicks, 44 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4594",
+    "detail": "delivery_2187 outbound_click = 2248 (Paid outbound clicks. Reporting window 2026-11-04 through 2026-11-10.)"
+   },
+   {
+    "source_id": "outcome-report_4595",
+    "detail": "delivery_2187 first_paid_delivered_eligible_app_order = 44 (Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.)"
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The current Hyderaba': met (lexical). lexical match 0.09 with the requirement (best 0.09); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_217",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The current Hyderaba': not met (lexical). lexical match 0.00 with the requirement (best 0.09); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $120 to ad_216 in Hyderabad (cost per outcome $5.47, first order delivery failure rate 7.46% vs <= 10%). Not funded: ad_217 in Hyderabad (creative requirement not met: lexical match 0.00 with the requirement (best 0.09); model verdict unavailable)."
+ }
+}

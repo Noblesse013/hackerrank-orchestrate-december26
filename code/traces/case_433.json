@@ -1,0 +1,311 @@
+{
+ "case_id": "case_433",
+ "request": {
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads. Keep the general PDF and current CTA. Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible. Credit the first confirmed delivery of the advertised guide per eligible person.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/postman.md",
+   "scopes": [
+    "scope_253",
+    "scope_254",
+    "scope_255",
+    "scope_256"
+   ],
+   "eligible_scopes": [
+    "scope_253"
+   ],
+   "deliveries": 4,
+   "visible_limits": [
+    "ad-limit_697",
+    "ad-limit_698"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_699"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_697": "superseded",
+    "ad-limit_698": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_24@scope_253#0",
+     "ad_id": "ad_24",
+     "scope_id": "scope_253",
+     "requirement": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.",
+     "source": "ad-limit_698",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.06 with the requirement (best 0.06); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_24",
+     "scope_253"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_253"
+     },
+     "allocation_usd": 110
+    }
+   ],
+   "unallocated_budget_usd": 30,
+   "candidate_status": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_253",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_254",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_27",
+     "scope_id": "scope_255",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_256",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": {
+    "estimated_cost_usd": 22.0,
+    "available_for_test_usd": 30,
+    "fits_budget": true,
+    "slot": "Accelerated",
+    "slot_source_id": "ad-limit_698",
+    "feasible": true,
+    "fits_inventory": true,
+    "fits_deadline": true,
+    "expected_result_date": "2026-02-25",
+    "start_date": "2026-02-22",
+    "needed_per_arm": 16.0,
+    "available_per_arm": 17.0,
+    "per_arm_per_day": 16.0,
+    "delivery_days": 1,
+    "review_days": 2,
+    "slots_considered": [
+     {
+      "slot": "Standard",
+      "estimated_cost_usd": 28.0,
+      "feasible": false,
+      "fits_inventory": true,
+      "fits_deadline": false,
+      "expected_result_date": "2026-02-26"
+     },
+     {
+      "slot": "Accelerated",
+      "estimated_cost_usd": 22.0,
+      "feasible": true,
+      "fits_inventory": true,
+      "fits_deadline": true,
+      "expected_result_date": "2026-02-25"
+     }
+    ]
+   }
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_433",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "spend_usd": 90,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 18
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_24",
+     "ad_24 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per unique confirmed intended guide download falls and failed guide delivery rate stays <= 8% after both arms settle.",
+    "estimated_cost_usd": 22.0,
+    "available_for_test_usd": 30,
+    "fits_budget": true,
+    "slot": "Accelerated",
+    "slot_source_id": "ad-limit_698",
+    "feasible": true,
+    "fits_inventory": true,
+    "fits_deadline": true,
+    "expected_result_date": "2026-02-25",
+    "start_date": "2026-02-22",
+    "needed_per_arm": 16.0,
+    "available_per_arm": 17.0,
+    "per_arm_per_day": 16.0,
+    "delivery_days": 1,
+    "review_days": 2,
+    "slots_considered": [
+     {
+      "slot": "Standard",
+      "estimated_cost_usd": 28.0,
+      "feasible": false,
+      "fits_inventory": true,
+      "fits_deadline": false,
+      "expected_result_date": "2026-02-26"
+     },
+     {
+      "slot": "Accelerated",
+      "estimated_cost_usd": 22.0,
+      "feasible": true,
+      "fits_inventory": true,
+      "fits_deadline": true,
+      "expected_result_date": "2026-02-25"
+     }
+    ]
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_433",
+    "detail": "Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-22."
+   },
+   {
+    "source_id": "campaign_briefs/postman.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_253",
+    "detail": "Eligible United States placement (platform engineering leads, Facebook web). Spend cap $110."
+   },
+   {
+    "source_id": "outcome-report_1486",
+    "detail": "United States ad_24: 17 qualifying outcomes on $90 spend."
+   },
+   {
+    "source_id": "secondary-report_813",
+    "detail": "United States ad_24: failed_guide_delivery_rate 1 of 18 (5.56%)."
+   },
+   {
+    "source_id": "ad-limit_698",
+    "detail": "ad_24 in United States: Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed dow (max $110)."
+   },
+   {
+    "source_id": "delivery_715",
+    "detail": "ad_24 ran in United States: $90 spend, 6,000 impressions, 126 clicks."
+   },
+   {
+    "source_id": "scope_254",
+    "detail": "United States financial services API leads (iOS, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "scope_256",
+    "detail": "Canada platform engineering leads (web, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Creative check vs 'Both slots attach to this general PDF version and share the same US population rules. Star': met (lexical). lexical match 0.06 with the requirement (best 0.06); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $110 to ad_24 in United States (cost per outcome $5.29, failed guide delivery rate 5.56% vs <= 8%). $30 stays unallocated because the caps and limits do not support more spend."
+ }
+}

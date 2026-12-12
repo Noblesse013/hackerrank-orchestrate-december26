@@ -1,0 +1,294 @@
+{
+ "case_id": "case_166",
+ "request": {
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/lovable.md",
+   "scopes": [
+    "scope_223",
+    "scope_224"
+   ],
+   "eligible_scopes": [
+    "scope_223"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_166"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_179",
+     "scope_223"
+    ],
+    [
+     "ad_113",
+     "scope_223"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_179",
+     "scope": {
+      "scope_id": "scope_223"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_223",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_179",
+     "scope_id": "scope_223",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_224",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_166"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_166",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 99,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 99,
+     "denominator": 1125
+    }
+   },
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 738
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_166",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Lovable treatment in Northeast. The caption opens with “Run the required workflow before publishing your first project.” The ad has no CTA label. Added an opening line to the existing ad c"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Lovable control ran on YouTube in feed in Nor"
+    ],
+    "finding": "arm_01 (ad_113) 99 qualifying outcomes on $1050.3 ($10.61 each), post_publish_verification_failure_rate 8.8% meets the 10% limit; arm_02 (ad_179) 225 qualifying outcomes on $1050.3 ($4.67 each), post_publish_verification_failure_rate 8.54% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_113"
+      ],
+      "delivery_ids": [
+       "delivery_669"
+      ],
+      "spend_usd": 1050.3,
+      "qualifying_outcomes": 99,
+      "cost_per_outcome": 10.61,
+      "secondary_value": 8.8,
+      "secondary_counts": "99/1125",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_179"
+      ],
+      "delivery_ids": [
+       "delivery_670"
+      ],
+      "spend_usd": 1050.3,
+      "qualifying_outcomes": 225,
+      "cost_per_outcome": 4.67,
+      "secondary_value": 8.54,
+      "secondary_counts": "63/738",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_179",
+     "ad_179 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per verified first published working project falls and post publish verification failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_166",
+    "detail": "Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07."
+   },
+   {
+    "source_id": "campaign_briefs/lovable.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_223",
+    "detail": "Eligible Northeast placement (New builders working from the supplied Lovable brief, YouTube iOS). Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_1394",
+    "detail": "Northeast ad_113: 99 qualifying outcomes on $1050.3 spend."
+   },
+   {
+    "source_id": "secondary-report_764",
+    "detail": "Northeast ad_113: post_publish_verification_failure_rate 99 of 1125 (8.8%)."
+   },
+   {
+    "source_id": "outcome-report_1396",
+    "detail": "Northeast ad_179: 225 qualifying outcomes on $1050.3 spend."
+   },
+   {
+    "source_id": "secondary-report_765",
+    "detail": "Northeast ad_179: post_publish_verification_failure_rate 63 of 738 (8.54%)."
+   },
+   {
+    "source_id": "delivery_670",
+    "detail": "ad_179 ran in Northeast: $1050.3 spend, 97,365 impressions, 4,198 clicks."
+   },
+   {
+    "source_id": "scope_224",
+    "detail": "West Coast New builders working from the supplied Lovable brief (Android, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_166",
+    "detail": "Completed comparison: arm_01 ad_113 99 outcomes on $1050.3, secondary 99/1125; arm_02 ad_179 225 outcomes on $1050.3, secondary 63/738"
+   }
+  ],
+  "rationale": "Fund $145 to ad_179 in Northeast (cost per outcome $4.67, post publish verification failure rate 8.54% vs <= 10%)."
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "case_id": "case_367",
+ "request": {
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-03",
+  "decision_deadline": "2026-06-05",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/starbucks.md",
+   "scopes": [
+    "scope_879",
+    "scope_880"
+   ],
+   "eligible_scopes": [
+    "scope_879",
+    "scope_880"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_300",
+    "ad-limit_301",
+    "ad-limit_303"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_302"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_300": "superseded",
+    "ad-limit_301": "spend_cap",
+    "ad-limit_303": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_12",
+     "scope_880"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_880"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated_budget_usd": 65,
+   "candidate_status": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_879",
+     "fundable": false,
+     "reason": "ad-limit_301 allows $0 for this ad"
+    },
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_880",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_367",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_879"
+    },
+    "spend_usd": 742.91,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 567
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "spend_usd": 742.91,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 217
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_367",
+    "detail": "Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-03."
+   },
+   {
+    "source_id": "campaign_briefs/starbucks.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_879",
+    "detail": "Eligible Seattle placement (Nearby iPhone users who checked store hours before their commute, Facebook iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_880",
+    "detail": "Eligible Boston placement (Nearby iPhone users who checked store hours before their commute, Facebook iOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_3499",
+    "detail": "Seattle ad_13: 133 qualifying outcomes on $742.91 spend."
+   },
+   {
+    "source_id": "secondary-report_1733",
+    "detail": "Seattle ad_13: seven_day_uninstall_rate 42 of 567 (7.41%)."
+   },
+   {
+    "source_id": "ad-limit_301",
+    "detail": "ad_13 in Seattle: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred. (max $0)."
+   },
+   {
+    "source_id": "outcome-report_3501",
+    "detail": "Boston ad_12: 91 qualifying outcomes on $742.91 spend."
+   },
+   {
+    "source_id": "secondary-report_1734",
+    "detail": "Boston ad_12: seven_day_uninstall_rate 14 of 217 (6.45%)."
+   },
+   {
+    "source_id": "ad-limit_303",
+    "detail": "ad_12 in Boston: Approved local backup capacity. (max $65)."
+   },
+   {
+    "source_id": "delivery_1665",
+    "detail": "ad_12 ran in Boston: $742.91 spend, 59,982 impressions, 1,490 clicks."
+   },
+   {
+    "source_id": "delivery_724",
+    "detail": "Reference ad_17 (Dunkin’) in Boston on 2026-05-26: $840.19 spend, 2,054 clicks, 156 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1049",
+    "detail": "delivery_724 next_step_started = 572 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1050",
+    "detail": "delivery_724 first_fulfilled_attributed_app_order = 156 (A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "delivery_725",
+    "detail": "Reference ad_17 (Dunkin’) in Providence on 2026-05-25: $1058.64 spend, 1,428 clicks, 168 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1051",
+    "detail": "delivery_725 next_step_started = 564 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1052",
+    "detail": "delivery_725 first_fulfilled_attributed_app_order = 168 (A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Reference ad_17 (Dunkin’) in Seattle on 2026-05-26: $555.2 spend, 808 clicks, 80 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4661",
+    "detail": "delivery_2218 engagement_interaction = 1296 (All counted interactions, including clicks and reactions. Reporting window 2026-05-13 through 2026-05-26.)"
+   },
+   {
+    "source_id": "outcome-report_4662",
+    "detail": "delivery_2218 first_fulfilled_attributed_app_order = 80 (Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "delivery_2348",
+    "detail": "Reference ad_17 (Dunkin’) in Seattle on 2026-05-26: $486.43 spend, 1,134 clicks, 70 first_fulfilled_attributed_app_order. Not a usable benchmark: peer brand Dunkin’; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4930",
+    "detail": "delivery_2348 outbound_click = 1134 (Paid outbound clicks. Reporting window 2026-05-20 through 2026-05-26.)"
+   },
+   {
+    "source_id": "outcome-report_4931",
+    "detail": "delivery_2348 first_fulfilled_attributed_app_order = 70 (Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.)"
+   }
+  ],
+  "rationale": "Fund $65 to ad_12 in Boston (cost per outcome $8.16, seven day uninstall rate 6.45% vs <= 10%). Not funded: ad_13 in Seattle (ad-limit_301 allows $0 for this ad). $65 stays unallocated because the caps and limits do not support more spend."
+ }
+}

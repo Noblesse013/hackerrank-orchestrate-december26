@@ -1,0 +1,329 @@
+{
+ "case_id": "case_342",
+ "request": {
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/chagee.md",
+   "scopes": [
+    "scope_859",
+    "scope_860",
+    "scope_861"
+   ],
+   "eligible_scopes": [
+    "scope_859",
+    "scope_860"
+   ],
+   "deliveries": 6,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_101",
+     "scope_860"
+    ],
+    [
+     "ad_102",
+     "scope_860"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_860"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_859",
+     "fundable": false,
+     "reason": "scope has no spend room ($0 cap)"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_859",
+     "fundable": false,
+     "reason": "scope has no spend room ($0 cap)"
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_860",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_860",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_861",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_861",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_342",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.39,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 472
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 17.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 1200
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 464
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.58,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 1165
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_342",
+    "detail": "Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+   },
+   {
+    "source_id": "campaign_briefs/chagee.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_859",
+    "detail": "Eligible Los Angeles placement (Nearby tea shoppers who checked the pickup menu, Facebook iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_860",
+    "detail": "Eligible Los Angeles placement (Nearby tea shoppers who checked the pickup menu, Facebook web). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_3429",
+    "detail": "Los Angeles ad_102: 120 qualifying outcomes on $1006.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1699",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 24 of 472 (5.08%)."
+   },
+   {
+    "source_id": "outcome-report_3431",
+    "detail": "Los Angeles ad_101: 56 qualifying outcomes on $1006.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1700",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 66 of 1200 (5.5%)."
+   },
+   {
+    "source_id": "outcome-report_3433",
+    "detail": "Los Angeles ad_102: 48 qualifying outcomes on $1006.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1701",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 24 of 464 (5.17%)."
+   },
+   {
+    "source_id": "outcome-report_3435",
+    "detail": "Los Angeles ad_101: 152 qualifying outcomes on $1006.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1702",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 65 of 1165 (5.58%)."
+   },
+   {
+    "source_id": "delivery_1633",
+    "detail": "ad_101 ran in Los Angeles: $1006.48 spend, 93,375 impressions, 4,245 clicks."
+   },
+   {
+    "source_id": "scope_861",
+    "detail": "Orange County Nearby tea shoppers who checked the pickup menu (Android, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Ho Chi Minh City on 2026-07-15: $749.52 spend, 1,192 clicks, 120 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1081",
+    "detail": "delivery_740 next_step_started = 488 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1082",
+    "detail": "delivery_740 fulfilled_mint_drink_pickup_order = 120 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Hanoi on 2026-07-16: $936.84 spend, 1,908 clicks, 216 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1083",
+    "detail": "delivery_741 next_step_started = 456 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1084",
+    "detail": "delivery_741 fulfilled_mint_drink_pickup_order = 216 (One fulfilled paid pickup order including a featured mint drink.)"
+   }
+  ],
+  "rationale": "Fund $135 to ad_101 in Los Angeles (cost per outcome $6.62, paid pickup cancellation rate 5.58% vs <= 8%). Not funded: ad_102 in Los Angeles (scope has no spend room ($0 cap)); ad_101 in Los Angeles (scope has no spend room ($0 cap))."
+ }
+}

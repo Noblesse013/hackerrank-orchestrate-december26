@@ -1,0 +1,247 @@
+{
+ "case_id": "case_304",
+ "request": {
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use QuietComfort Coastal Collection headphones creative. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/bose.md",
+   "scopes": [
+    "scope_1227",
+    "scope_1228"
+   ],
+   "eligible_scopes": [
+    "scope_1227"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "QuietComfort Coastal Collection headphones creative",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_123@scope_1227#0",
+     "ad_id": "ad_123",
+     "scope_id": "scope_1227",
+     "requirement": "QuietComfort Coastal Collection headphones creative",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.50 with the requirement (best 1.00); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_124@scope_1227#0",
+     "ad_id": "ad_124",
+     "scope_id": "scope_1227",
+     "requirement": "QuietComfort Coastal Collection headphones creative",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 1.00 with the requirement (best 1.00); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_124",
+     "scope_1227"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1227"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_1227",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.50 with the requirement (best 1.00); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_1227",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_126",
+     "scope_id": "scope_1228",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_304",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "value": 3132.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 360
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "value": 3132.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 310
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_304",
+    "detail": "Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-19."
+   },
+   {
+    "source_id": "campaign_briefs/bose.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1227",
+    "detail": "Eligible New York placement (People checking delivery for limited-edition Bose headphones and earbuds, Facebook iOS). Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_4544",
+    "detail": "New York ad_123: 84 qualifying outcomes on $395.22 spend."
+   },
+   {
+    "source_id": "secondary-report_2203",
+    "detail": "New York ad_123: coastal_collection_return_rate 18 of 360 (5%)."
+   },
+   {
+    "source_id": "outcome-report_4546",
+    "detail": "New York ad_124: 84 qualifying outcomes on $395.22 spend."
+   },
+   {
+    "source_id": "secondary-report_2204",
+    "detail": "New York ad_124: coastal_collection_return_rate 15 of 310 (4.84%)."
+   },
+   {
+    "source_id": "delivery_2164",
+    "detail": "ad_124 ran in New York: $395.22 spend, 35,884 impressions, 1,036 clicks."
+   },
+   {
+    "source_id": "scope_1228",
+    "detail": "Massachusetts People checking delivery for limited-edition Bose headphones and earbuds (Android, age 55+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Creative check vs 'QuietComfort Coastal Collection headphones creative': not met (lexical). lexical match 0.50 with the requirement (best 1.00); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "Creative check vs 'QuietComfort Coastal Collection headphones creative': met (lexical). lexical match 1.00 with the requirement (best 1.00); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $155 to ad_124 in New York (net value $3,132.78, coastal collection return rate 4.84% vs <= 8%). Not funded: ad_123 in New York (creative requirement not met: lexical match 0.50 with the requirement (best 1.00); model verdict unavailable)."
+ }
+}

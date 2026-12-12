@@ -1,0 +1,307 @@
+{
+ "case_id": "case_266",
+ "request": {
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-14",
+  "decision_deadline": "2026-01-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ramp.md",
+   "scopes": [
+    "scope_810",
+    "scope_811"
+   ],
+   "eligible_scopes": [
+    "scope_810",
+    "scope_811"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_240",
+    "ad-limit_241"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_240": "spend_cap",
+    "ad-limit_241": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_54",
+     "scope_810"
+    ],
+    [
+     "ad_55",
+     "scope_810"
+    ],
+    [
+     "ad_55",
+     "scope_811"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_810"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_811"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated_budget_usd": 30,
+   "candidate_status": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_810",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_810",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_811",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_266",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 256
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 135
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "spend_usd": 388,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 24.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 51,
+     "denominator": 288
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_54",
+     "ad_54 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per attended qualified token spend demo falls and qualified demo no show rate stays <= 20% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_266",
+    "detail": "Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-14."
+   },
+   {
+    "source_id": "campaign_briefs/ramp.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_810",
+    "detail": "Eligible Northeast placement (Finance teams reviewing AI vendor bills this month, LinkedIn Windows). Spend cap $65."
+   },
+   {
+    "source_id": "scope_811",
+    "detail": "Eligible West Coast placement (Finance teams reviewing AI vendor bills this month, LinkedIn Windows). Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3283",
+    "detail": "Northeast ad_54: 52 qualifying outcomes on $365.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1629",
+    "detail": "Northeast ad_54: qualified_demo_no_show_rate 46 of 256 (17.97%)."
+   },
+   {
+    "source_id": "ad-limit_240",
+    "detail": "ad_54 in Northeast: Placement approval for this variant and segment. (max $65)."
+   },
+   {
+    "source_id": "delivery_1560",
+    "detail": "ad_54 ran in Northeast: $365.16 spend, 19,791 impressions, 1,147 clicks."
+   },
+   {
+    "source_id": "outcome-report_3285",
+    "detail": "Northeast ad_55: 28 qualifying outcomes on $365.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1630",
+    "detail": "Northeast ad_55: qualified_demo_no_show_rate 21 of 135 (15.56%)."
+   },
+   {
+    "source_id": "ad-limit_241",
+    "detail": "ad_55 in Northeast: Placement approval for this variant and segment. (max $65)."
+   },
+   {
+    "source_id": "outcome-report_3287",
+    "detail": "West Coast ad_55: 16 qualifying outcomes on $388 spend."
+   },
+   {
+    "source_id": "secondary-report_1631",
+    "detail": "West Coast ad_55: qualified_demo_no_show_rate 51 of 288 (17.71%)."
+   },
+   {
+    "source_id": "delivery_1562",
+    "detail": "ad_55 ran in West Coast: $388 spend, 33,847 impressions, 1,081 clicks."
+   }
+  ],
+  "rationale": "Fund $65 to ad_54 in Northeast (cost per outcome $7.02, qualified demo no show rate 17.97% vs <= 20%); $35 to ad_55 in West Coast (cost per outcome $24.25, qualified demo no show rate 17.71% vs <= 20%). $30 stays unallocated because the caps and limits do not support more spend."
+ }
+}

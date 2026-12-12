@@ -1,0 +1,294 @@
+{
+ "case_id": "case_337",
+ "request": {
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/postman.md",
+   "scopes": [
+    "scope_144",
+    "scope_145"
+   ],
+   "eligible_scopes": [
+    "scope_144"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_337"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_149",
+     "scope_144"
+    ],
+    [
+     "ad_24",
+     "scope_144"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_149",
+     "scope": {
+      "scope_id": "scope_144"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_144",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_149",
+     "scope_id": "scope_144",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_145",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_337"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_337",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 470
+    }
+   },
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 620
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Postman treatment in United States. The caption opens with “Find out who owns each API before your next platform review.” The button reads “Download”. Added an opening line to the existing"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Postman control ran on LinkedIn feed in Unite"
+    ],
+    "finding": "arm_01 (ad_24) 72 qualifying outcomes on $525.42 ($7.3 each), failed_guide_delivery_rate 7.45% meets the 8% limit; arm_02 (ad_149) 156 qualifying outcomes on $525.42 ($3.37 each), failed_guide_delivery_rate 7.26% meets the 8% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_24"
+      ],
+      "delivery_ids": [
+       "delivery_549"
+      ],
+      "spend_usd": 525.42,
+      "qualifying_outcomes": 72,
+      "cost_per_outcome": 7.3,
+      "secondary_value": 7.45,
+      "secondary_counts": "35/470",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_149"
+      ],
+      "delivery_ids": [
+       "delivery_550"
+      ],
+      "spend_usd": 525.42,
+      "qualifying_outcomes": 156,
+      "cost_per_outcome": 3.37,
+      "secondary_value": 7.26,
+      "secondary_counts": "45/620",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_149",
+     "ad_149 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per unique confirmed intended guide download falls and failed guide delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_337",
+    "detail": "Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "campaign_briefs/postman.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_144",
+    "detail": "Eligible United States placement (Platform engineering leads reviewing API ownership, LinkedIn iOS). Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_1154",
+    "detail": "United States ad_24: 72 qualifying outcomes on $525.42 spend."
+   },
+   {
+    "source_id": "secondary-report_639",
+    "detail": "United States ad_24: failed_guide_delivery_rate 35 of 470 (7.45%)."
+   },
+   {
+    "source_id": "outcome-report_1156",
+    "detail": "United States ad_149: 156 qualifying outcomes on $525.42 spend."
+   },
+   {
+    "source_id": "secondary-report_640",
+    "detail": "United States ad_149: failed_guide_delivery_rate 45 of 620 (7.26%)."
+   },
+   {
+    "source_id": "delivery_550",
+    "detail": "ad_149 ran in United States: $525.42 spend, 35,954 impressions, 1,376 clicks."
+   },
+   {
+    "source_id": "scope_145",
+    "detail": "Canada Platform engineering leads reviewing API ownership (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_337",
+    "detail": "Completed comparison: arm_01 ad_24 72 outcomes on $525.42, secondary 35/470; arm_02 ad_149 156 outcomes on $525.42, secondary 45/620"
+   }
+  ],
+  "rationale": "Fund $140 to ad_149 in United States (cost per outcome $3.37, failed guide delivery rate 7.26% vs <= 8%)."
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "case_id": "case_393",
+ "request": {
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim and where could we repeat it? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ikea.md",
+   "scopes": [
+    "scope_129",
+    "scope_130"
+   ],
+   "eligible_scopes": [
+    "scope_129"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_393"
+   ],
+   "ms": 5
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_144",
+     "scope_129"
+    ],
+    [
+     "ad_01",
+     "scope_129"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_144",
+     "scope": {
+      "scope_id": "scope_129"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_129",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_144",
+     "scope_id": "scope_129",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_130",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_393"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_393",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_144",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "spend_usd": 464.45,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 420
+    }
+   },
+   {
+    "ad_variant_id": "ad_144",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "spend_usd": 464.45,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 10.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 505
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_393",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the IKEA treatment in New York City. The caption opens with “Check your dresser model before requesting the free anchoring kit.” The button reads “See Details”. Added an opening line to the ex"
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2"
+    ],
+    "finding": "arm_01 (ad_01) 60 qualifying outcomes on $464.45 ($7.74 each), kit_eligibility_rejection_rate 10.71% meets the 12% limit; arm_02 (ad_144) 130 qualifying outcomes on $464.45 ($3.57 each), kit_eligibility_rejection_rate 10.89% meets the 12% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_01"
+      ],
+      "delivery_ids": [
+       "delivery_526"
+      ],
+      "spend_usd": 464.45,
+      "qualifying_outcomes": 60,
+      "cost_per_outcome": 7.74,
+      "secondary_value": 10.71,
+      "secondary_counts": "45/420",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_144"
+      ],
+      "delivery_ids": [
+       "delivery_527"
+      ],
+      "spend_usd": 464.45,
+      "qualifying_outcomes": 130,
+      "cost_per_outcome": 3.57,
+      "secondary_value": 10.89,
+      "secondary_counts": "55/505",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_144",
+     "ad_144 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per confirmed eligible kit request falls and kit eligibility rejection rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_393",
+    "detail": "Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30."
+   },
+   {
+    "source_id": "campaign_briefs/ikea.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_129",
+    "detail": "Eligible New York City placement (Dresser owners looking up anchoring instructions, Instagram iOS). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_1108",
+    "detail": "New York City ad_01: 60 qualifying outcomes on $464.45 spend."
+   },
+   {
+    "source_id": "secondary-report_615",
+    "detail": "New York City ad_01: kit_eligibility_rejection_rate 45 of 420 (10.71%)."
+   },
+   {
+    "source_id": "outcome-report_1110",
+    "detail": "New York City ad_144: 130 qualifying outcomes on $464.45 spend."
+   },
+   {
+    "source_id": "secondary-report_616",
+    "detail": "New York City ad_144: kit_eligibility_rejection_rate 55 of 505 (10.89%)."
+   },
+   {
+    "source_id": "delivery_527",
+    "detail": "ad_144 ran in New York City: $464.45 spend, 27,504 impressions, 1,245 clicks."
+   },
+   {
+    "source_id": "scope_130",
+    "detail": "Chicago Dresser owners looking up anchoring instructions (Android, age 35-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_393",
+    "detail": "Completed comparison: arm_01 ad_01 60 outcomes on $464.45, secondary 45/420; arm_02 ad_144 130 outcomes on $464.45, secondary 55/505"
+   }
+  ],
+  "rationale": "Fund $120 to ad_144 in New York City (cost per outcome $3.57, kit eligibility rejection rate 10.89% vs <= 12%)."
+ }
+}

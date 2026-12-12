@@ -1,0 +1,355 @@
+{
+ "case_id": "case_533",
+ "request": {
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/samsung.md",
+   "scopes": [
+    "scope_1442",
+    "scope_1443"
+   ],
+   "eligible_scopes": [
+    "scope_1442",
+    "scope_1443"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_605",
+    "ad-limit_606",
+    "ad-limit_607"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_608"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_605": "superseded",
+    "ad-limit_606": "spend_cap",
+    "ad-limit_607": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_41",
+     "scope_1442"
+    ],
+    [
+     "ad_42",
+     "scope_1443"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1442"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1443"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated_budget_usd": 10,
+   "candidate_status": [
+    {
+     "ad_id": "ad_41",
+     "scope_id": "scope_1442",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_45",
+     "scope_id": "scope_1442",
+     "fundable": false,
+     "reason": "secondary 15.0% misses the <= 10% limit"
+    },
+    {
+     "ad_id": "ad_42",
+     "scope_id": "scope_1443",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_533",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 242,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 360
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 330,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 15,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 105,
+     "denominator": 700
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 585
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_41",
+     "ad_41 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible fold8 switcher order falls and eligible fold8 return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_533",
+    "detail": "Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-24."
+   },
+   {
+    "source_id": "campaign_briefs/samsung.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1442",
+    "detail": "Eligible California placement (People switching to Fold8 who want to keep their chats, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "scope_1443",
+    "detail": "Eligible Texas placement (People switching to Fold8 who want to keep their chats, Instagram Android). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_5138",
+    "detail": "California ad_41: 242 qualifying outcomes on $1121.01 spend."
+   },
+   {
+    "source_id": "secondary-report_2462",
+    "detail": "California ad_41: eligible_fold8_return_rate 20 of 360 (5.56%)."
+   },
+   {
+    "source_id": "ad-limit_606",
+    "detail": "ad_41 in California: Current signed spend clearance for this placement. (max $60)."
+   },
+   {
+    "source_id": "delivery_2451",
+    "detail": "ad_41 ran in California: $1121.01 spend, 68,633 impressions, 1,185 clicks."
+   },
+   {
+    "source_id": "outcome-report_5142",
+    "detail": "California ad_45: 330 qualifying outcomes on $1121.01 spend."
+   },
+   {
+    "source_id": "secondary-report_2464",
+    "detail": "California ad_45: eligible_fold8_return_rate 105 of 700 (15%)."
+   },
+   {
+    "source_id": "outcome-report_5140",
+    "detail": "Texas ad_42: 165 qualifying outcomes on $1121.01 spend."
+   },
+   {
+    "source_id": "secondary-report_2463",
+    "detail": "Texas ad_42: eligible_fold8_return_rate 39 of 585 (6.67%)."
+   },
+   {
+    "source_id": "ad-limit_607",
+    "detail": "ad_42 in Texas: Current signed spend clearance for this placement. (max $90)."
+   },
+   {
+    "source_id": "delivery_2452",
+    "detail": "ad_42 ran in Texas: $1121.01 spend, 77,714 impressions, 1,950 clicks."
+   },
+   {
+    "source_id": "delivery_728",
+    "detail": "Reference ad_44 (Google Pixel) in California on 2026-03-19: $1493.52 spend, 2,148 clicks, 156 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1057",
+    "detail": "delivery_728 next_step_started = 492 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1058",
+    "detail": "delivery_728 completed_messaging_feature_demo = 156 (A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "delivery_729",
+    "detail": "Reference ad_44 (Google Pixel) in Texas on 2026-03-18: $1250.08 spend, 1,989 clicks, 104 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1059",
+    "detail": "delivery_729 next_step_started = 572 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1060",
+    "detail": "delivery_729 completed_messaging_feature_demo = 104 (A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "delivery_2064",
+    "detail": "Reference ad_44 (Google Pixel) in California on 2026-03-17: $1531.2 spend, 3,045 clicks, 120 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4337",
+    "detail": "delivery_2064 engagement_interaction = 6210 (All counted interactions, including clicks and reactions. Reporting window 2026-03-04 through 2026-03-17.)"
+   },
+   {
+    "source_id": "outcome-report_4338",
+    "detail": "delivery_2064 completed_messaging_feature_demo = 120 (Google Pixel campaign outcome. A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "delivery_2143",
+    "detail": "Reference ad_44 (Google Pixel) in California on 2026-03-17: $1080 spend, 4,140 clicks, 80 completed_messaging_feature_demo. Not a usable benchmark: peer brand Google Pixel; measures completed_messaging_feature_demo instead of retained_eligible_fold8_switcher_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4500",
+    "detail": "delivery_2143 outbound_click = 4140 (Paid outbound clicks. Reporting window 2026-03-11 through 2026-03-17.)"
+   },
+   {
+    "source_id": "outcome-report_4501",
+    "detail": "delivery_2143 completed_messaging_feature_demo = 80 (Google Pixel campaign outcome. A verified completion of the messaging feature demo.)"
+   }
+  ],
+  "rationale": "Fund $60 to ad_41 in California (cost per outcome $4.63, eligible fold8 return rate 5.56% vs <= 10%); $90 to ad_42 in Texas (cost per outcome $6.79, eligible fold8 return rate 6.67% vs <= 10%). Not funded: ad_45 in California (secondary 15.0% misses the <= 10% limit). $10 stays unallocated because the caps and limits do not support more spend."
+ }
+}

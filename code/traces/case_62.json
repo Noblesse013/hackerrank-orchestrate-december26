@@ -1,0 +1,246 @@
+{
+ "case_id": "case_62",
+ "request": {
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-07",
+  "decision_deadline": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cursor.md",
+   "scopes": [
+    "scope_674",
+    "scope_675"
+   ],
+   "eligible_scopes": [
+    "scope_674",
+    "scope_675"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_137",
+    "ad-limit_138",
+    "ad-limit_140"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_139"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_137": "superseded",
+    "ad-limit_138": "spend_cap",
+    "ad-limit_140": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_136",
+     "scope_675"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_675"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated_budget_usd": 63,
+   "candidate_status": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_674",
+     "fundable": false,
+     "reason": "ad-limit_138 allows $0 for this ad"
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_675",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_62",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_674"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 720
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 580
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_136",
+     "ad_136 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first submitted review of passing agent change falls and first exercise test failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_62",
+    "detail": "Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-07."
+   },
+   {
+    "source_id": "campaign_briefs/cursor.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_674",
+    "detail": "Eligible Northeast placement (Developers preparing their first tested agent change, Facebook web). Spend cap $20."
+   },
+   {
+    "source_id": "scope_675",
+    "detail": "Eligible West Coast placement (Developers preparing their first tested agent change, Facebook web). Spend cap $75."
+   },
+   {
+    "source_id": "outcome-report_2833",
+    "detail": "Northeast ad_135: 110 qualifying outcomes on $447.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1414",
+    "detail": "Northeast ad_135: first_exercise_test_failure_rate 70 of 720 (9.72%)."
+   },
+   {
+    "source_id": "ad-limit_138",
+    "detail": "ad_135 in Northeast: Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred. (max $0)."
+   },
+   {
+    "source_id": "outcome-report_2835",
+    "detail": "West Coast ad_136: 80 qualifying outcomes on $447.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1415",
+    "detail": "West Coast ad_136: first_exercise_test_failure_rate 60 of 580 (10.34%)."
+   },
+   {
+    "source_id": "ad-limit_140",
+    "detail": "ad_136 in West Coast: Approved local backup capacity. (max $62)."
+   },
+   {
+    "source_id": "delivery_1346",
+    "detail": "ad_136 ran in West Coast: $447.55 spend, 43,160 impressions, 1,328 clicks."
+   }
+  ],
+  "rationale": "Fund $62 to ad_136 in West Coast (cost per outcome $5.59, first exercise test failure rate 10.34% vs <= 12%). Not funded: ad_135 in Northeast (ad-limit_138 allows $0 for this ad). $63 stays unallocated because the caps and limits do not support more spend."
+ }
+}

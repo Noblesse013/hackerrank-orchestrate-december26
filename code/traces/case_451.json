@@ -1,0 +1,247 @@
+{
+ "case_id": "case_451",
+ "request": {
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/barnes-and-noble.md",
+   "scopes": [
+    "scope_1294",
+    "scope_1295"
+   ],
+   "eligible_scopes": [
+    "scope_1294"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "Cozy Cottage unboxing or gift-focused copy",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_50@scope_1294#0",
+     "ad_id": "ad_50",
+     "scope_id": "scope_1294",
+     "requirement": "Cozy Cottage unboxing or gift-focused copy",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.33 with the requirement (best 0.33); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_51@scope_1294#0",
+     "ad_id": "ad_51",
+     "scope_id": "scope_1294",
+     "requirement": "Cozy Cottage unboxing or gift-focused copy",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.00 with the requirement (best 0.33); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_50",
+     "scope_1294"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1294"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1294",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1294",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.00 with the requirement (best 0.33); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_53",
+     "scope_id": "scope_1295",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_451",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "value": 1568.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 416
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "value": 1568.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 488
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_451",
+    "detail": "Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "campaign_briefs/barnes-and-noble.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1294",
+    "detail": "Eligible Northeast placement (Adults comparing Cozy Cottage and Country Home as gifts, Instagram iPadOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4741",
+    "detail": "Northeast ad_50: 88 qualifying outcomes on $719.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2281",
+    "detail": "Northeast ad_50: late_gift_delivery_rate 24 of 416 (5.77%)."
+   },
+   {
+    "source_id": "delivery_2256",
+    "detail": "ad_50 ran in Northeast: $719.12 spend, 49,197 impressions, 1,398 clicks."
+   },
+   {
+    "source_id": "outcome-report_4743",
+    "detail": "Northeast ad_51: 88 qualifying outcomes on $719.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2282",
+    "detail": "Northeast ad_51: late_gift_delivery_rate 24 of 488 (4.92%)."
+   },
+   {
+    "source_id": "scope_1295",
+    "detail": "Midwest Adults comparing Cozy Cottage and Country Home as gifts (Android, age 55+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Creative check vs 'Cozy Cottage unboxing or gift-focused copy': met (lexical). lexical match 0.33 with the requirement (best 0.33); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Creative check vs 'Cozy Cottage unboxing or gift-focused copy': not met (lexical). lexical match 0.00 with the requirement (best 0.33); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $125 to ad_50 in Northeast (net value $1,568.88, late gift delivery rate 5.77% vs <= 8%). Not funded: ad_51 in Northeast (creative requirement not met: lexical match 0.00 with the requirement (best 0.33); model verdict unavailable)."
+ }
+}

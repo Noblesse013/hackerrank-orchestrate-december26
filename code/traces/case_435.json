@@ -1,0 +1,372 @@
+{
+ "case_id": "case_435",
+ "request": {
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. Inspect the served playback windows and the latest handoff. Explain what ran, what the trial measured, and a clean next test for the placement. Count the first paid and fulfilled grocery order once per eligible customer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amazon.md",
+   "scopes": [
+    "scope_1289",
+    "scope_1290"
+   ],
+   "eligible_scopes": [
+    "scope_1289"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_941",
+    "ad-limit_943",
+    "ad-limit_945",
+    "ad-limit_946"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_942",
+    "ad-limit_944"
+   ],
+   "comparisons": [
+    "ab-test_435"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_941": "superseded",
+    "ad-limit_943": "superseded",
+    "ad-limit_945": "creative_requirement",
+    "ad-limit_946": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_221@scope_1289#0",
+     "ad_id": "ad_221",
+     "scope_id": "scope_1289",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_945",
+     "played_window": [
+      "00:04.9",
+      "00:10.5"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.03 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_220@scope_1289#0",
+     "ad_id": "ad_220",
+     "scope_id": "scope_1289",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_946",
+     "played_window": [
+      "00:04.9",
+      "00:10.5"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_220",
+     "scope_1289"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_220",
+     "scope": {
+      "scope_id": "scope_1289"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_221",
+     "scope_id": "scope_1289",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.03 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_220",
+     "scope_id": "scope_1289",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_83",
+     "scope_id": "scope_1290",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_435"
+   ],
+   "segment_deliveries": [
+    "delivery_2249",
+    "delivery_2250"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_435",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_221",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 82,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 376
+    }
+   },
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 432
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_221",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:08.9–00:10.5 scene.",
+    "reference": "00:08.9–00:10.5",
+    "reason": "That segment drew 56 CTA clicks from 6899 playbacks (0.81 per 100), the strongest in the clip.",
+    "source_id": "video-segment_623"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_435",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_221) 82 qualifying outcomes on $664.08 ($8.1 each), substitution_rate 6.38% meets the 10% limit; arm_02 (ad_220) 110 qualifying outcomes on $664.08 ($6.04 each), substitution_rate 7.41% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_221"
+      ],
+      "delivery_ids": [
+       "delivery_2249"
+      ],
+      "spend_usd": 664.08,
+      "qualifying_outcomes": 82,
+      "cost_per_outcome": 8.1,
+      "secondary_value": 6.38,
+      "secondary_counts": "24/376",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_220"
+      ],
+      "delivery_ids": [
+       "delivery_2250"
+      ],
+      "spend_usd": 664.08,
+      "qualifying_outcomes": 110,
+      "cost_per_outcome": 6.04,
+      "secondary_value": 7.41,
+      "secondary_counts": "32/432",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_220",
+     "ad_220 with open with the 00:08.9–00:10.5 scene"
+    ],
+    "varied": [
+     "open with the 00:08.9–00:10.5 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled eligible first grocery order falls and substitution rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_435",
+    "detail": "Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-03."
+   },
+   {
+    "source_id": "campaign_briefs/amazon.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1289",
+    "detail": "Eligible Atlanta placement (Shoppers checking available slots for a first grocery order, Instagram iPadOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5276",
+    "detail": "Atlanta ad_221: 82 qualifying outcomes on $664.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2275",
+    "detail": "Atlanta ad_221: substitution_rate 24 of 376 (6.38%)."
+   },
+   {
+    "source_id": "ad-limit_945",
+    "detail": "ad_221 in Atlanta: Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table  (max $160)."
+   },
+   {
+    "source_id": "outcome-report_5277",
+    "detail": "Atlanta ad_220: 110 qualifying outcomes on $664.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2276",
+    "detail": "Atlanta ad_220: substitution_rate 32 of 432 (7.41%)."
+   },
+   {
+    "source_id": "ad-limit_946",
+    "detail": "ad_220 in Atlanta: Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table  (max $160)."
+   },
+   {
+    "source_id": "delivery_2250",
+    "detail": "ad_220 ran in Atlanta: $664.08 spend, 47,400 impressions, 1,671 clicks."
+   },
+   {
+    "source_id": "scope_1290",
+    "detail": "Chicago Shoppers checking available slots for a first grocery order (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_435",
+    "detail": "Completed comparison: arm_01 ad_221 82 outcomes on $664.08, secondary 24/376; arm_02 ad_220 110 outcomes on $664.08, secondary 32/432"
+   },
+   {
+    "source_id": "video-segment_623",
+    "detail": "ad_221 00:08.9–00:10.5: 56 CTA clicks from 6899 playbacks (0.81 per 100)."
+   },
+   {
+    "source_id": "video-segment_626",
+    "detail": "ad_220 00:08.9–00:10.5: 66 CTA clicks from 6759 playbacks (0.98 per 100)."
+   },
+   {
+    "source_id": "ad_221",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The pantry-restock p': not met (lexical). lexical match 0.03 with the requirement (best 0.07); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_220",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The pantry-restock p': met (lexical). lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $160 to ad_220 in Atlanta (cost per outcome $6.04, substitution rate 7.41% vs <= 10%). Not funded: ad_221 in Atlanta (creative requirement not met: lexical match 0.03 with the requirement (best 0.07); model verdict unavailable)."
+ }
+}

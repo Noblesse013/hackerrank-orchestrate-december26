@@ -1,0 +1,379 @@
+{
+ "case_id": "case_320",
+ "request": {
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/jbl.md",
+   "scopes": [
+    "scope_1407",
+    "scope_1408"
+   ],
+   "eligible_scopes": [
+    "scope_1407",
+    "scope_1408"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_537",
+    "ad-limit_538",
+    "ad-limit_539"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_540"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_537": "superseded",
+    "ad-limit_538": "spend_cap",
+    "ad-limit_539": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_117",
+     "scope_1407"
+    ],
+    [
+     "ad_118",
+     "scope_1408"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1407"
+     },
+     "allocation_usd": 55
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1408"
+     },
+     "allocation_usd": 85
+    }
+   ],
+   "unallocated_budget_usd": 10,
+   "candidate_status": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_1407",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_121",
+     "scope_id": "scope_1407",
+     "fundable": false,
+     "reason": "secondary 14.94% misses the <= 10% limit"
+    },
+    {
+     "ad_id": "ad_118",
+     "scope_id": "scope_1408",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_320",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "allocation_usd": 55
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1408"
+    },
+    "allocation_usd": 85
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "spend_usd": 349.35,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 155
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "spend_usd": 349.35,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 14.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 65,
+     "denominator": 435
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1408"
+    },
+    "spend_usd": 349.35,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 225
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_117",
+     "ad_117 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible soundgear clips order falls and eligible soundgear clips return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_320",
+    "detail": "Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-14."
+   },
+   {
+    "source_id": "campaign_briefs/jbl.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1407",
+    "detail": "Eligible California placement (Open-ear shoppers comparing earbuds for work calls, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "scope_1408",
+    "detail": "Eligible Florida placement (Open-ear shoppers comparing earbuds for work calls, Instagram Android). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_5056",
+    "detail": "California ad_117: 110 qualifying outcomes on $349.35 spend."
+   },
+   {
+    "source_id": "secondary-report_2421",
+    "detail": "California ad_117: eligible_soundgear_clips_return_rate 10 of 155 (6.45%)."
+   },
+   {
+    "source_id": "ad-limit_538",
+    "detail": "ad_117 in California: Current signed spend clearance for this placement. (max $55)."
+   },
+   {
+    "source_id": "delivery_2410",
+    "detail": "ad_117 ran in California: $349.35 spend, 23,572 impressions, 840 clicks."
+   },
+   {
+    "source_id": "outcome-report_5060",
+    "detail": "California ad_121: 150 qualifying outcomes on $349.35 spend."
+   },
+   {
+    "source_id": "secondary-report_2423",
+    "detail": "California ad_121: eligible_soundgear_clips_return_rate 65 of 435 (14.94%)."
+   },
+   {
+    "source_id": "outcome-report_5058",
+    "detail": "Florida ad_118: 75 qualifying outcomes on $349.35 spend."
+   },
+   {
+    "source_id": "secondary-report_2422",
+    "detail": "Florida ad_118: eligible_soundgear_clips_return_rate 15 of 225 (6.67%)."
+   },
+   {
+    "source_id": "ad-limit_539",
+    "detail": "ad_118 in Florida: Current signed spend clearance for this placement. (max $85)."
+   },
+   {
+    "source_id": "delivery_2411",
+    "detail": "ad_118 ran in Florida: $349.35 spend, 20,822 impressions, 1,105 clicks."
+   },
+   {
+    "source_id": "delivery_746",
+    "detail": "Reference ad_119 (Anker soundcore) in California on 2026-07-07: $527.68 spend, 632 clicks, 56 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1093",
+    "detail": "delivery_746 next_step_started = 336 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1094",
+    "detail": "delivery_746 retained_aeroclip_order = 56 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_747",
+    "detail": "Reference ad_119 (Anker soundcore) in Florida on 2026-07-08: $865.13 spend, 973 clicks, 56 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1095",
+    "detail": "delivery_747 next_step_started = 273 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1096",
+    "detail": "delivery_747 retained_aeroclip_order = 56 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_748",
+    "detail": "Reference ad_122 (Anker soundcore) in California on 2026-07-07: $509.49 spend, 1,035 clicks, 153 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1097",
+    "detail": "delivery_748 next_step_started = 306 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1098",
+    "detail": "delivery_748 retained_aeroclip_order = 153 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_749",
+    "detail": "Reference ad_122 (Anker soundcore) in Florida on 2026-07-08: $805.56 spend, 792 clicks, 144 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1099",
+    "detail": "delivery_749 next_step_started = 768 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1100",
+    "detail": "delivery_749 retained_aeroclip_order = 144 (A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_2014",
+    "detail": "Reference ad_122 (Anker soundcore) in California on 2026-07-07: $338.36 spend, 1,104 clicks, 32 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4231",
+    "detail": "delivery_2014 outbound_click = 1104 (Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07.)"
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "detail": "delivery_2014 retained_aeroclip_order = 32 (Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_2203",
+    "detail": "Reference ad_122 (Anker soundcore) in California on 2026-07-07: $893.09 spend, 1,518 clicks, 88 retained_aeroclip_order. Not a usable benchmark: peer brand Anker soundcore; measures retained_aeroclip_order instead of retained_eligible_soundgear_clips_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4628",
+    "detail": "delivery_2203 engagement_interaction = 3036 (All counted interactions, including clicks and reactions. Reporting window 2026-06-24 through 2026-07-07.)"
+   },
+   {
+    "source_id": "outcome-report_4629",
+    "detail": "delivery_2203 retained_aeroclip_order = 88 (Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.)"
+   }
+  ],
+  "rationale": "Fund $55 to ad_117 in California (cost per outcome $3.18, eligible soundgear clips return rate 6.45% vs <= 10%); $85 to ad_118 in Florida (cost per outcome $4.66, eligible soundgear clips return rate 6.67% vs <= 10%). Not funded: ad_121 in California (secondary 14.94% misses the <= 10% limit). $10 stays unallocated because the caps and limits do not support more spend."
+ }
+}

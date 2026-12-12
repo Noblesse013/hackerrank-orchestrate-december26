@@ -1,0 +1,372 @@
+{
+ "case_id": "case_126",
+ "request": {
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/lovable.md",
+   "scopes": [
+    "scope_1120",
+    "scope_1121"
+   ],
+   "eligible_scopes": [
+    "scope_1120"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_803",
+    "ad-limit_805",
+    "ad-limit_807",
+    "ad-limit_808"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_804",
+    "ad-limit_806"
+   ],
+   "comparisons": [
+    "ab-test_126"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_803": "superseded",
+    "ad-limit_805": "superseded",
+    "ad-limit_807": "creative_requirement",
+    "ad-limit_808": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_199@scope_1120#0",
+     "ad_id": "ad_199",
+     "scope_id": "scope_1120",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_807",
+     "played_window": [
+      "00:00.0",
+      "00:05.2"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.15 with the requirement (best 0.15); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_198@scope_1120#0",
+     "ad_id": "ad_198",
+     "scope_id": "scope_1120",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_808",
+     "played_window": [
+      "00:06.3",
+      "00:11.5"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.08 with the requirement (best 0.15); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_199",
+     "scope_1120"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_199",
+     "scope": {
+      "scope_id": "scope_1120"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_199",
+     "scope_id": "scope_1120",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_198",
+     "scope_id": "scope_1120",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.08 with the requirement (best 0.15); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_116",
+     "scope_id": "scope_1121",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_126"
+   ],
+   "segment_deliveries": [
+    "delivery_2015",
+    "delivery_2016"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_126",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 558
+    }
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 612
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:01.7–00:03.7 scene.",
+    "reference": "00:01.7–00:03.7",
+    "reason": "That segment drew 66 CTA clicks from 10348 playbacks (0.64 per 100), the strongest in the clip.",
+    "source_id": "video-segment_547"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_198) 39 qualifying outcomes on $801.9 ($20.56 each), post_publish_verification_failure_rate 7.35% meets the 10% limit; arm_02 (ad_199) 53 qualifying outcomes on $801.9 ($15.13 each), post_publish_verification_failure_rate 6.45% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_198"
+      ],
+      "delivery_ids": [
+       "delivery_2016"
+      ],
+      "spend_usd": 801.9,
+      "qualifying_outcomes": 39,
+      "cost_per_outcome": 20.56,
+      "secondary_value": 7.35,
+      "secondary_counts": "45/612",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_199"
+      ],
+      "delivery_ids": [
+       "delivery_2015"
+      ],
+      "spend_usd": 801.9,
+      "qualifying_outcomes": 53,
+      "cost_per_outcome": 15.13,
+      "secondary_value": 6.45,
+      "secondary_counts": "36/558",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_199",
+     "ad_199 with open with the 00:01.7–00:03.7 scene"
+    ],
+    "varied": [
+     "open with the 00:01.7–00:03.7 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per verified first published working project falls and post publish verification failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_126",
+    "detail": "Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "campaign_briefs/lovable.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible Northeast placement (First-time Lovable users checking whether their starter project works, Facebook iOS). Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "Northeast ad_199: 53 qualifying outcomes on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2077",
+    "detail": "Northeast ad_199: post_publish_verification_failure_rate 36 of 558 (6.45%)."
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "ad_199 in Northeast: Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introduci (max $145)."
+   },
+   {
+    "source_id": "delivery_2015",
+    "detail": "ad_199 ran in Northeast: $801.9 spend, 56,951 impressions, 1,323 clicks."
+   },
+   {
+    "source_id": "outcome-report_5231",
+    "detail": "Northeast ad_198: 39 qualifying outcomes on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2078",
+    "detail": "Northeast ad_198: post_publish_verification_failure_rate 45 of 612 (7.35%)."
+   },
+   {
+    "source_id": "ad-limit_808",
+    "detail": "ad_198 in Northeast: Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introduci (max $145)."
+   },
+   {
+    "source_id": "scope_1121",
+    "detail": "West Coast First-time Lovable users checking whether their starter project works (Android, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_126",
+    "detail": "Completed comparison: arm_01 ad_198 39 outcomes on $801.9, secondary 45/612; arm_02 ad_199 53 outcomes on $801.9, secondary 36/558"
+   },
+   {
+    "source_id": "video-segment_547",
+    "detail": "ad_199 00:01.7–00:03.7: 66 CTA clicks from 10348 playbacks (0.64 per 100)."
+   },
+   {
+    "source_id": "video-segment_545",
+    "detail": "ad_198 00:10.0–00:11.5: 90 CTA clicks from 10725 playbacks (0.84 per 100)."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The awareness slot r': met (lexical). lexical match 0.15 with the requirement (best 0.15); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_198",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The awareness slot r': not met (lexical). lexical match 0.08 with the requirement (best 0.15); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $145 to ad_199 in Northeast (cost per outcome $15.13, post publish verification failure rate 6.45% vs <= 10%). Not funded: ad_198 in Northeast (creative requirement not met: lexical match 0.08 with the requirement (best 0.15); model verdict unavailable)."
+ }
+}

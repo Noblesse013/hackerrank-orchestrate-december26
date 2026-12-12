@@ -1,0 +1,224 @@
+{
+ "case_id": "case_335",
+ "request": {
+  "case_id": "case_335",
+  "campaign_id": "campaign_07",
+  "question": "Which additional spend can we actually use for retained eligible case orders before the next operating cutoff? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/dailyobjects.md",
+   "scopes": [
+    "scope_852",
+    "scope_853"
+   ],
+   "eligible_scopes": [
+    "scope_852",
+    "scope_853"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_282",
+    "ad-limit_283",
+    "ad-limit_285"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_284"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_282": "superseded",
+    "ad-limit_283": "spend_cap",
+    "ad-limit_285": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_34",
+     "scope_853"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_853"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated_budget_usd": 75,
+   "candidate_status": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_852",
+     "fundable": false,
+     "reason": "ad-limit_283 allows $0 for this ad"
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_853",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_335",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_853"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_852"
+    },
+    "spend_usd": 530.74,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 245
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_853"
+    },
+    "spend_usd": 530.74,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 490
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_335",
+    "detail": "Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-14."
+   },
+   {
+    "source_id": "campaign_briefs/dailyobjects.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_852",
+    "detail": "Eligible Mumbai placement (Compatible iPhone owners checking delivery by PIN code, Facebook iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_853",
+    "detail": "Eligible Delhi NCR placement (Compatible iPhone owners checking delivery by PIN code, Facebook iOS). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_3406",
+    "detail": "Mumbai ad_33: 119 qualifying outcomes on $530.74 spend."
+   },
+   {
+    "source_id": "secondary-report_1688",
+    "detail": "Mumbai ad_33: eligible_case_return_rate 14 of 245 (5.71%)."
+   },
+   {
+    "source_id": "ad-limit_283",
+    "detail": "ad_33 in Mumbai: Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred. (max $0)."
+   },
+   {
+    "source_id": "outcome-report_3408",
+    "detail": "Delhi NCR ad_34: 77 qualifying outcomes on $530.74 spend."
+   },
+   {
+    "source_id": "secondary-report_1689",
+    "detail": "Delhi NCR ad_34: eligible_case_return_rate 35 of 490 (7.14%)."
+   },
+   {
+    "source_id": "ad-limit_285",
+    "detail": "ad_34 in Delhi NCR: Approved local backup capacity. (max $75)."
+   },
+   {
+    "source_id": "delivery_1620",
+    "detail": "ad_34 ran in Delhi NCR: $530.74 spend, 122,540 impressions, 3,552 clicks."
+   }
+  ],
+  "rationale": "Fund $75 to ad_34 in Delhi NCR (cost per outcome $6.89, eligible case return rate 7.14% vs <= 10%). Not funded: ad_33 in Mumbai (ad-limit_283 allows $0 for this ad). $75 stays unallocated because the caps and limits do not support more spend."
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "case_id": "case_384",
+ "request": {
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_2225 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-27",
+  "decision_deadline": "2026-09-30",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/nike.md",
+   "scopes": [
+    "scope_1271",
+    "scope_1272"
+   ],
+   "eligible_scopes": [
+    "scope_1271"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "reference_delivery_ids": [
+     "delivery_2225"
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_92",
+     "scope_1271"
+    ],
+    [
+     "ad_93",
+     "scope_1271"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1271"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_1271",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_1271",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_1272",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_384",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "spend_usd": 1061.7,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "spend_usd": 1061.7,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 748
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_92",
+     "ad_92 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible air monarch iv order falls and eligible air monarch iv return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_384",
+    "detail": "Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-27."
+   },
+   {
+    "source_id": "campaign_briefs/nike.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1271",
+    "detail": "Eligible California placement (Air Monarch IV shoppers checking size availability, Facebook iOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4670",
+    "detail": "California ad_92: 225 qualifying outcomes on $1061.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2251",
+    "detail": "California ad_92: eligible_air_monarch_iv_return_rate 30 of 480 (6.25%)."
+   },
+   {
+    "source_id": "delivery_2222",
+    "detail": "ad_92 ran in California: $1061.7 spend, 76,185 impressions, 1,425 clicks."
+   },
+   {
+    "source_id": "outcome-report_4672",
+    "detail": "California ad_93: 165 qualifying outcomes on $1061.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2252",
+    "detail": "California ad_93: eligible_air_monarch_iv_return_rate 55 of 748 (7.35%)."
+   },
+   {
+    "source_id": "scope_1272",
+    "detail": "New York Air Monarch IV shoppers checking size availability (Android, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_738",
+    "detail": "Reference ad_95 (New Balance) in California on 2026-09-17: $355.1 spend, 395 clicks, 65 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1077",
+    "detail": "delivery_738 next_step_started = 220 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1078",
+    "detail": "delivery_738 verified_in_store_footwear_sale = 65 (A campaign-linked footwear purchase at a participating store.)"
+   },
+   {
+    "source_id": "delivery_739",
+    "detail": "Reference ad_95 (New Balance) in New York on 2026-09-17: $309.56 spend, 608 clicks, 32 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1079",
+    "detail": "delivery_739 next_step_started = 160 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1080",
+    "detail": "delivery_739 verified_in_store_footwear_sale = 32 (A campaign-linked footwear purchase at a participating store.)"
+   },
+   {
+    "source_id": "delivery_1977",
+    "detail": "Reference ad_95 (New Balance) in California on 2026-09-16: $603.54 spend, 972 clicks, 72 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4154",
+    "detail": "delivery_1977 engagement_interaction = 1269 (All counted interactions, including clicks and reactions. Reporting window 2026-09-03 through 2026-09-16.)"
+   },
+   {
+    "source_id": "outcome-report_4155",
+    "detail": "delivery_1977 verified_in_store_footwear_sale = 72 (New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.)"
+   },
+   {
+    "source_id": "delivery_2225",
+    "detail": "Reference ad_95 (New Balance) in California on 2026-09-16: $337.85 spend, 705 clicks, 40 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4676",
+    "detail": "delivery_2225 outbound_click = 705 (Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.)"
+   },
+   {
+    "source_id": "outcome-report_4677",
+    "detail": "delivery_2225 verified_in_store_footwear_sale = 40 (New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.)"
+   }
+  ],
+  "rationale": "Fund $125 to ad_92 in California (cost per outcome $4.72, eligible air monarch iv return rate 6.25% vs <= 10%)."
+ }
+}

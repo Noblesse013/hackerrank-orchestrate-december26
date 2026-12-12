@@ -1,0 +1,394 @@
+{
+ "case_id": "case_78",
+ "request": {
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-09-25",
+  "decision_deadline": "2026-09-28",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/nike.md",
+   "scopes": [
+    "scope_1104",
+    "scope_1105"
+   ],
+   "eligible_scopes": [
+    "scope_1104"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_923",
+    "ad-limit_925",
+    "ad-limit_927",
+    "ad-limit_928"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_924",
+    "ad-limit_926"
+   ],
+   "comparisons": [
+    "ab-test_78"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_923": "superseded",
+    "ad-limit_925": "superseded",
+    "ad-limit_927": "creative_requirement",
+    "ad-limit_928": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_219@scope_1104#0",
+     "ad_id": "ad_219",
+     "scope_id": "scope_1104",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "source": "ad-limit_927",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_218@scope_1104#0",
+     "ad_id": "ad_218",
+     "scope_id": "scope_1104",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "source": "ad-limit_928",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.03 with the requirement (best 0.07); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_219",
+     "scope_1104"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_219",
+     "scope": {
+      "scope_id": "scope_1104"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_219",
+     "scope_id": "scope_1104",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_218",
+     "scope_id": "scope_1104",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.03 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_173",
+     "scope_id": "scope_1105",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_78"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_78",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 399
+    }
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 23,
+     "denominator": 322
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_78",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_218) 69 qualifying outcomes on $518.14 ($7.51 each), eligible_air_monarch_iv_return_rate 7.14% meets the 10% limit; arm_02 (ad_219) 93 qualifying outcomes on $518.14 ($5.57 each), eligible_air_monarch_iv_return_rate 7.02% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_218"
+      ],
+      "delivery_ids": [
+       "delivery_1993"
+      ],
+      "spend_usd": 518.14,
+      "qualifying_outcomes": 69,
+      "cost_per_outcome": 7.51,
+      "secondary_value": 7.14,
+      "secondary_counts": "23/322",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_219"
+      ],
+      "delivery_ids": [
+       "delivery_1992"
+      ],
+      "spend_usd": 518.14,
+      "qualifying_outcomes": 93,
+      "cost_per_outcome": 5.57,
+      "secondary_value": 7.02,
+      "secondary_counts": "28/399",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_219",
+     "ad_219 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible air monarch iv order falls and eligible air monarch iv return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_78",
+    "detail": "Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+   },
+   {
+    "source_id": "campaign_briefs/nike.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1104",
+    "detail": "Eligible California placement (Shoppers comparing everyday trainers for walking and errands, Google Ads iOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_5270",
+    "detail": "California ad_219: 93 qualifying outcomes on $518.14 spend."
+   },
+   {
+    "source_id": "secondary-report_2056",
+    "detail": "California ad_219: eligible_air_monarch_iv_return_rate 28 of 399 (7.02%)."
+   },
+   {
+    "source_id": "ad-limit_927",
+    "detail": "ad_219 in California: Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must (max $125)."
+   },
+   {
+    "source_id": "delivery_1992",
+    "detail": "ad_219 ran in California: $518.14 spend, 66,481 impressions, 1,211 clicks."
+   },
+   {
+    "source_id": "outcome-report_5271",
+    "detail": "California ad_218: 69 qualifying outcomes on $518.14 spend."
+   },
+   {
+    "source_id": "secondary-report_2057",
+    "detail": "California ad_218: eligible_air_monarch_iv_return_rate 23 of 322 (7.14%)."
+   },
+   {
+    "source_id": "ad-limit_928",
+    "detail": "ad_218 in California: Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must (max $125)."
+   },
+   {
+    "source_id": "scope_1105",
+    "detail": "New York Shoppers comparing everyday trainers for walking and errands (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_78",
+    "detail": "Completed comparison: arm_01 ad_218 69 outcomes on $518.14, secondary 23/322; arm_02 ad_219 93 outcomes on $518.14, secondary 28/399"
+   },
+   {
+    "source_id": "delivery_738",
+    "detail": "Reference ad_95 (New Balance) in California on 2026-09-17: $355.1 spend, 395 clicks, 65 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1077",
+    "detail": "delivery_738 next_step_started = 220 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1078",
+    "detail": "delivery_738 verified_in_store_footwear_sale = 65 (A campaign-linked footwear purchase at a participating store.)"
+   },
+   {
+    "source_id": "delivery_739",
+    "detail": "Reference ad_95 (New Balance) in New York on 2026-09-17: $309.56 spend, 608 clicks, 32 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1079",
+    "detail": "delivery_739 next_step_started = 160 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1080",
+    "detail": "delivery_739 verified_in_store_footwear_sale = 32 (A campaign-linked footwear purchase at a participating store.)"
+   },
+   {
+    "source_id": "delivery_1977",
+    "detail": "Reference ad_95 (New Balance) in California on 2026-09-16: $603.54 spend, 972 clicks, 72 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4154",
+    "detail": "delivery_1977 engagement_interaction = 1269 (All counted interactions, including clicks and reactions. Reporting window 2026-09-03 through 2026-09-16.)"
+   },
+   {
+    "source_id": "outcome-report_4155",
+    "detail": "delivery_1977 verified_in_store_footwear_sale = 72 (New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.)"
+   },
+   {
+    "source_id": "delivery_2225",
+    "detail": "Reference ad_95 (New Balance) in California on 2026-09-16: $337.85 spend, 705 clicks, 40 verified_in_store_footwear_sale. Not a usable benchmark: peer brand New Balance; measures verified_in_store_footwear_sale instead of retained_eligible_air_monarch_iv_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4676",
+    "detail": "delivery_2225 outbound_click = 705 (Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.)"
+   },
+   {
+    "source_id": "outcome-report_4677",
+    "detail": "delivery_2225 verified_in_store_footwear_sale = 40 (New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.)"
+   },
+   {
+    "source_id": "ad_219",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The white SKU displa': met (lexical). lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_218",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The white SKU displa': not met (lexical). lexical match 0.03 with the requirement (best 0.07); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $125 to ad_219 in California (cost per outcome $5.57, eligible air monarch iv return rate 7.02% vs <= 10%). Not funded: ad_218 in California (creative requirement not met: lexical match 0.03 with the requirement (best 0.07); model verdict unavailable)."
+ }
+}

@@ -1,0 +1,347 @@
+{
+ "case_id": "case_379",
+ "request": {
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-08",
+  "decision_deadline": "2026-10-11",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cursor.md",
+   "scopes": [
+    "scope_1268",
+    "scope_1269"
+   ],
+   "eligible_scopes": [
+    "scope_1268"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_857",
+    "ad-limit_859",
+    "ad-limit_861",
+    "ad-limit_862"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_858",
+    "ad-limit_860"
+   ],
+   "comparisons": [
+    "ab-test_379"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_857": "superseded",
+    "ad-limit_859": "superseded",
+    "ad-limit_861": "creative_requirement",
+    "ad-limit_862": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_206@scope_1268#0",
+     "ad_id": "ad_206",
+     "scope_id": "scope_1268",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_861",
+     "played_window": [
+      "00:00.0",
+      "00:02.9"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_207@scope_1268#0",
+     "ad_id": "ad_207",
+     "scope_id": "scope_1268",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_862",
+     "played_window": [
+      "00:00.0",
+      "00:03.0"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [],
+   "allocations": [],
+   "unallocated_budget_usd": 125,
+   "candidate_status": [
+    {
+     "ad_id": "ad_206",
+     "scope_id": "scope_1268",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_207",
+     "scope_id": "scope_1268",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_137",
+     "scope_id": "scope_1269",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_379"
+   ],
+   "segment_deliveries": [
+    "delivery_2219",
+    "delivery_2220"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_379",
+  "allocations": [],
+  "unallocated_budget_usd": 125,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 402
+    }
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 414
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_206",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:02.1–00:02.9 scene.",
+    "reference": "00:02.1–00:02.9",
+    "reason": "That segment drew 28 CTA clicks from 4565 playbacks (0.61 per 100), the strongest in the clip.",
+    "source_id": "video-segment_599"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_206) 31 qualifying outcomes on $473.16 ($15.26 each), first_exercise_test_failure_rate 8.96% meets the 12% limit; arm_02 (ad_207) 42 qualifying outcomes on $473.16 ($11.27 each), first_exercise_test_failure_rate 8.7% meets the 12% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_206"
+      ],
+      "delivery_ids": [
+       "delivery_2219"
+      ],
+      "spend_usd": 473.16,
+      "qualifying_outcomes": 31,
+      "cost_per_outcome": 15.26,
+      "secondary_value": 8.96,
+      "secondary_counts": "36/402",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_207"
+      ],
+      "delivery_ids": [
+       "delivery_2220"
+      ],
+      "spend_usd": 473.16,
+      "qualifying_outcomes": 42,
+      "cost_per_outcome": 11.27,
+      "secondary_value": 8.7,
+      "secondary_counts": "36/414",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current creative",
+     "creative with open with the 00:02.1–00:02.9 scene"
+    ],
+    "varied": [
+     "open with the 00:02.1–00:02.9 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first submitted review of passing agent change falls and first exercise test failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_379",
+    "detail": "Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-08."
+   },
+   {
+    "source_id": "campaign_briefs/cursor.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1268",
+    "detail": "Eligible Northeast placement (Developers reviewing their first passing change in the starter repo, LinkedIn macOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_5248",
+    "detail": "Northeast ad_206: 31 qualifying outcomes on $473.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2248",
+    "detail": "Northeast ad_206: first_exercise_test_failure_rate 36 of 402 (8.96%)."
+   },
+   {
+    "source_id": "ad-limit_861",
+    "detail": "ad_206 in Northeast: Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. (max $125)."
+   },
+   {
+    "source_id": "outcome-report_5249",
+    "detail": "Northeast ad_207: 42 qualifying outcomes on $473.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2249",
+    "detail": "Northeast ad_207: first_exercise_test_failure_rate 36 of 414 (8.7%)."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "detail": "ad_207 in Northeast: Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. (max $125)."
+   },
+   {
+    "source_id": "scope_1269",
+    "detail": "West Coast Developers reviewing their first passing change in the starter repo (macOS, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_379",
+    "detail": "Completed comparison: arm_01 ad_206 31 outcomes on $473.16, secondary 36/402; arm_02 ad_207 42 outcomes on $473.16, secondary 36/414"
+   },
+   {
+    "source_id": "video-segment_599",
+    "detail": "ad_206 00:02.1–00:02.9: 28 CTA clicks from 4565 playbacks (0.61 per 100)."
+   },
+   {
+    "source_id": "video-segment_601",
+    "detail": "ad_207 00:01.0–00:02.1: 48 CTA clicks from 6616 playbacks (0.73 per 100)."
+   },
+   {
+    "source_id": "ad_206",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The work-session slo': not met (lexical). lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_207",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The work-session slo': not met (lexical). lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+   }
+  ],
+  "rationale": "Hold the spend: no eligible ad has a settled qualifying result that also meets the secondary limit at the cutoff. Not funded: ad_206 in Northeast (creative requirement not met: lexical match 0.07 with the requirement (best 0.07); model verdict unavailable); ad_207 in Northeast (creative requirement not met: lexical match 0.07 with the requirement (best 0.07); model verdict unavailable). $125 stays unallocated because the caps and limits do not support more spend."
+ }
+}

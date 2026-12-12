@@ -1,0 +1,379 @@
+{
+ "case_id": "case_256",
+ "request": {
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-18",
+  "decision_deadline": "2026-11-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/flipkart.md",
+   "scopes": [
+    "scope_800",
+    "scope_801"
+   ],
+   "eligible_scopes": [
+    "scope_800",
+    "scope_801"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_230",
+    "ad-limit_231"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_230": "spend_cap",
+    "ad-limit_231": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_86",
+     "scope_800"
+    ],
+    [
+     "ad_85",
+     "scope_800"
+    ],
+    [
+     "ad_86",
+     "scope_801"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_800"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_801"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated_budget_usd": 25,
+   "candidate_status": [
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_800",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_800",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_801",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_256",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "spend_usd": 1027.56,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 120,
+     "denominator": 1680
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "spend_usd": 1027.56,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 156,
+     "denominator": 2040
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "spend_usd": 1091.88,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 972
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_86",
+     "ad_86 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first paid delivered eligible app order falls and first order delivery failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_256",
+    "detail": "Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18."
+   },
+   {
+    "source_id": "campaign_briefs/flipkart.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_800",
+    "detail": "Eligible Hyderabad placement (New app shoppers who saved an eligible clothing item, Instagram iOS). Spend cap $60."
+   },
+   {
+    "source_id": "scope_801",
+    "detail": "Eligible Pune placement (New app shoppers who saved an eligible clothing item, Instagram Android). Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3248",
+    "detail": "Hyderabad ad_86: 252 qualifying outcomes on $1027.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1614",
+    "detail": "Hyderabad ad_86: first_order_delivery_failure_rate 120 of 1680 (7.14%)."
+   },
+   {
+    "source_id": "ad-limit_230",
+    "detail": "ad_86 in Hyderabad: Placement approval for this variant and segment. (max $60)."
+   },
+   {
+    "source_id": "delivery_1545",
+    "detail": "ad_86 ran in Hyderabad: $1027.56 spend, 192,842 impressions, 6,311 clicks."
+   },
+   {
+    "source_id": "outcome-report_3250",
+    "detail": "Hyderabad ad_85: 180 qualifying outcomes on $1027.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1615",
+    "detail": "Hyderabad ad_85: first_order_delivery_failure_rate 156 of 2040 (7.65%)."
+   },
+   {
+    "source_id": "ad-limit_231",
+    "detail": "ad_85 in Hyderabad: Placement approval for this variant and segment. (max $60)."
+   },
+   {
+    "source_id": "outcome-report_3252",
+    "detail": "Pune ad_86: 144 qualifying outcomes on $1091.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1616",
+    "detail": "Pune ad_86: first_order_delivery_failure_rate 72 of 972 (7.41%)."
+   },
+   {
+    "source_id": "delivery_1547",
+    "detail": "ad_86 ran in Pune: $1091.88 spend, 220,503 impressions, 7,644 clicks."
+   },
+   {
+    "source_id": "delivery_734",
+    "detail": "Reference ad_88 (Meesho) in Hyderabad on 2026-11-12: $353.96 spend, 1,108 clicks, 20 fulfilled_returning_shopper_order. Not a usable benchmark: peer brand Meesho; measures fulfilled_returning_shopper_order instead of first_paid_delivered_eligible_app_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1069",
+    "detail": "delivery_734 next_step_started = 232 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1070",
+    "detail": "delivery_734 fulfilled_returning_shopper_order = 20 (A paid delivered app order from an existing shopper.)"
+   },
+   {
+    "source_id": "delivery_735",
+    "detail": "Reference ad_88 (Meesho) in Pune on 2026-11-11: $424.88 spend, 1,296 clicks, 72 fulfilled_returning_shopper_order. Not a usable benchmark: peer brand Meesho; measures fulfilled_returning_shopper_order instead of first_paid_delivered_eligible_app_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1071",
+    "detail": "delivery_735 next_step_started = 464 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1072",
+    "detail": "delivery_735 fulfilled_returning_shopper_order = 72 (A paid delivered app order from an existing shopper.)"
+   },
+   {
+    "source_id": "delivery_736",
+    "detail": "Reference ad_91 (Meesho) in Hyderabad on 2026-11-12: $68 spend, 174 clicks, 13 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1073",
+    "detail": "delivery_736 next_step_started = 63 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1074",
+    "detail": "delivery_736 first_paid_delivered_eligible_app_order = 13 (The first paid app order was delivered to an eligible new shopper.)"
+   },
+   {
+    "source_id": "delivery_737",
+    "detail": "Reference ad_91 (Meesho) in Pune on 2026-11-10: $913.95 spend, 1,818 clicks, 45 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1075",
+    "detail": "delivery_737 next_step_started = 558 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1076",
+    "detail": "delivery_737 first_paid_delivered_eligible_app_order = 45 (The first paid app order was delivered to an eligible new shopper.)"
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Reference ad_91 (Meesho) in Hyderabad on 2026-11-10: $1387.82 spend, 7,098 clicks, 154 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4169",
+    "detail": "delivery_1984 engagement_interaction = 7868 (All counted interactions, including clicks and reactions. Reporting window 2026-10-28 through 2026-11-10.)"
+   },
+   {
+    "source_id": "outcome-report_4170",
+    "detail": "delivery_1984 first_paid_delivered_eligible_app_order = 154 (Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.)"
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Reference ad_91 (Meesho) in Hyderabad on 2026-11-10: $438.52 spend, 2,248 clicks, 44 first_paid_delivered_eligible_app_order. Not a usable benchmark: peer brand Meesho; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4594",
+    "detail": "delivery_2187 outbound_click = 2248 (Paid outbound clicks. Reporting window 2026-11-04 through 2026-11-10.)"
+   },
+   {
+    "source_id": "outcome-report_4595",
+    "detail": "delivery_2187 first_paid_delivered_eligible_app_order = 44 (Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.)"
+   }
+  ],
+  "rationale": "Fund $60 to ad_86 in Hyderabad (cost per outcome $4.08, first order delivery failure rate 7.14% vs <= 10%); $35 to ad_86 in Pune (cost per outcome $7.58, first order delivery failure rate 7.41% vs <= 10%). $25 stays unallocated because the caps and limits do not support more spend."
+ }
+}

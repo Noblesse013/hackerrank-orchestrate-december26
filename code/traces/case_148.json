@@ -1,0 +1,246 @@
+{
+ "case_id": "case_148",
+ "request": {
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/nvidia.md",
+   "scopes": [
+    "scope_721",
+    "scope_722"
+   ],
+   "eligible_scopes": [
+    "scope_721",
+    "scope_722"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_180",
+    "ad-limit_181",
+    "ad-limit_183"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_182"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_180": "superseded",
+    "ad-limit_181": "spend_cap",
+    "ad-limit_183": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_47",
+     "scope_722"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_722"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated_budget_usd": 60,
+   "candidate_status": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_721",
+     "fundable": false,
+     "reason": "ad-limit_181 allows $0 for this ad"
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_722",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_148",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_721"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 324
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 384
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_47",
+     "ad_47 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per unique confirmed ai factory guide download falls and failed guide delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_148",
+    "detail": "Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20."
+   },
+   {
+    "source_id": "campaign_briefs/nvidia.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_721",
+    "detail": "Eligible Northeast placement (Data center planners comparing power and rack requirements, LinkedIn iOS). Spend cap $80."
+   },
+   {
+    "source_id": "scope_722",
+    "detail": "Eligible West Coast placement (Data center planners comparing power and rack requirements, LinkedIn Android). Spend cap $95."
+   },
+   {
+    "source_id": "outcome-report_2973",
+    "detail": "Northeast ad_46: 90 qualifying outcomes on $496.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1481",
+    "detail": "Northeast ad_46: failed_guide_delivery_rate 18 of 324 (5.56%)."
+   },
+   {
+    "source_id": "ad-limit_181",
+    "detail": "ad_46 in Northeast: Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred. (max $0)."
+   },
+   {
+    "source_id": "outcome-report_2975",
+    "detail": "West Coast ad_47: 60 qualifying outcomes on $496.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1482",
+    "detail": "West Coast ad_47: failed_guide_delivery_rate 22 of 384 (5.73%)."
+   },
+   {
+    "source_id": "ad-limit_183",
+    "detail": "ad_47 in West Coast: Approved local backup capacity. (max $60)."
+   },
+   {
+    "source_id": "delivery_1413",
+    "detail": "ad_47 ran in West Coast: $496.85 spend, 32,390 impressions, 1,045 clicks."
+   }
+  ],
+  "rationale": "Fund $60 to ad_47 in West Coast (cost per outcome $8.28, failed guide delivery rate 5.73% vs <= 8%). Not funded: ad_46 in Northeast (ad-limit_181 allows $0 for this ad). $60 stays unallocated because the caps and limits do not support more spend."
+ }
+}

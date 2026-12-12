@@ -1,0 +1,229 @@
+{
+ "case_id": "case_587",
+ "request": {
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_2335 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-11",
+  "decision_deadline": "2026-04-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/fanout.md",
+   "scopes": [
+    "scope_1350",
+    "scope_1351",
+    "scope_1352"
+   ],
+   "eligible_scopes": [
+    "scope_1351"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "reference_delivery_ids": [
+     "delivery_2335"
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_58",
+     "scope_1351"
+    ],
+    [
+     "ad_61",
+     "scope_1351"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1351"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_1350",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_1351",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1351",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1352",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_587",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 288
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 306
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_587",
+    "detail": "Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-11."
+   },
+   {
+    "source_id": "campaign_briefs/fanout.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1351",
+    "detail": "Eligible US Eastern placement (New workspaces preparing a first announcement for two channels, Fanout web). Spend cap $135."
+   },
+   {
+    "source_id": "scope_1350",
+    "detail": "US Eastern New workspaces preparing a first announcement for two channels (web, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_4897",
+    "detail": "US Eastern ad_58: 90 qualifying outcomes on $338.94 spend."
+   },
+   {
+    "source_id": "secondary-report_2347",
+    "detail": "US Eastern ad_58: two_channel_publication_failure_rate 30 of 288 (10.42%)."
+   },
+   {
+    "source_id": "delivery_2332",
+    "detail": "ad_58 ran in US Eastern: $338.94 spend, 31,644 impressions, 1,002 clicks."
+   },
+   {
+    "source_id": "outcome-report_4899",
+    "detail": "US Eastern ad_61: 66 qualifying outcomes on $338.94 spend."
+   },
+   {
+    "source_id": "secondary-report_2348",
+    "detail": "US Eastern ad_61: two_channel_publication_failure_rate 30 of 306 (9.8%)."
+   },
+   {
+    "source_id": "scope_1352",
+    "detail": "US Pacific New workspaces preparing a first announcement for two channels (web, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $135 to ad_58 in US Eastern (cost per outcome $3.77, two channel publication failure rate 10.42% vs <= 12%)."
+ }
+}

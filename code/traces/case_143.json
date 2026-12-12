@@ -1,0 +1,278 @@
+{
+ "case_id": "case_143",
+ "request": {
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $145. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/lovable.md",
+   "scopes": [
+    "scope_1385",
+    "scope_1386"
+   ],
+   "eligible_scopes": [
+    "scope_1385",
+    "scope_1386"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_497",
+    "ad-limit_498",
+    "ad-limit_499"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_500"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_113",
+       "ad_114"
+      ],
+      "cap_usd": 145,
+      "effective_on": "2026-02-03"
+     }
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_497": "superseded",
+    "ad-limit_498": "spend_cap",
+    "ad-limit_499": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_113",
+     "scope_1385"
+    ],
+    [
+     "ad_114",
+     "scope_1386"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1385"
+     },
+     "allocation_usd": 82
+    },
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_1386"
+     },
+     "allocation_usd": 63
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_1385",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_1386",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_143",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 442
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 470
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_113",
+     "ad_113 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per verified first published working project falls and post publish verification failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_143",
+    "detail": "Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+   },
+   {
+    "source_id": "campaign_briefs/lovable.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1385",
+    "detail": "Eligible Northeast placement (New Lovable users with a draft they have yet to publish, YouTube iOS). Spend cap $110."
+   },
+   {
+    "source_id": "scope_1386",
+    "detail": "Eligible West Coast placement (New Lovable users with a draft they have yet to publish, YouTube Android). Spend cap $90."
+   },
+   {
+    "source_id": "outcome-report_4998",
+    "detail": "Northeast ad_113: 85 qualifying outcomes on $516.95 spend."
+   },
+   {
+    "source_id": "secondary-report_2392",
+    "detail": "Northeast ad_113: post_publish_verification_failure_rate 34 of 442 (7.69%)."
+   },
+   {
+    "source_id": "ad-limit_498",
+    "detail": "ad_113 in Northeast: Current signed spend clearance for this placement. (max $82)."
+   },
+   {
+    "source_id": "delivery_2381",
+    "detail": "ad_113 ran in Northeast: $516.95 spend, 43,970 impressions, 990 clicks."
+   },
+   {
+    "source_id": "outcome-report_5000",
+    "detail": "West Coast ad_114: 55 qualifying outcomes on $516.95 spend."
+   },
+   {
+    "source_id": "secondary-report_2393",
+    "detail": "West Coast ad_114: post_publish_verification_failure_rate 35 of 470 (7.45%)."
+   },
+   {
+    "source_id": "ad-limit_499",
+    "detail": "ad_114 in West Coast: Current signed spend clearance for this placement. (max $63)."
+   },
+   {
+    "source_id": "delivery_2382",
+    "detail": "ad_114 ran in West Coast: $516.95 spend, 45,110 impressions, 1,996 clicks."
+   }
+  ],
+  "rationale": "Fund $82 to ad_113 in Northeast (cost per outcome $6.08, post publish verification failure rate 7.69% vs <= 10%); $63 to ad_114 in West Coast (cost per outcome $9.40, post publish verification failure rate 7.45% vs <= 10%)."
+ }
+}

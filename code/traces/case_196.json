@@ -1,0 +1,294 @@
+{
+ "case_id": "case_196",
+ "request": {
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amazon.md",
+   "scopes": [
+    "scope_198",
+    "scope_199"
+   ],
+   "eligible_scopes": [
+    "scope_198"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_196"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_170",
+     "scope_198"
+    ],
+    [
+     "ad_81",
+     "scope_198"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_170",
+     "scope": {
+      "scope_id": "scope_198"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_198",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_170",
+     "scope_id": "scope_198",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_199",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_196"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_196",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 678
+    }
+   },
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 528
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_196",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "This is the Amazon treatment in Atlanta. The caption opens with “Check grocery delivery for your ZIP code before building a basket.” The button reads “Shop Now”. Added an opening line to the existing "
+    ],
+    "held_fixed": [
+     "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Amazon control ran on Instagram feed in Atlan"
+    ],
+    "finding": "arm_01 (ad_81) 78 qualifying outcomes on $673.5 ($8.63 each), substitution_rate 8.85% meets the 10% limit; arm_02 (ad_170) 132 qualifying outcomes on $673.5 ($5.1 each), substitution_rate 9.09% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_81"
+      ],
+      "delivery_ids": [
+       "delivery_631"
+      ],
+      "spend_usd": 673.5,
+      "qualifying_outcomes": 78,
+      "cost_per_outcome": 8.63,
+      "secondary_value": 8.85,
+      "secondary_counts": "60/678",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_170"
+      ],
+      "delivery_ids": [
+       "delivery_632"
+      ],
+      "spend_usd": 673.5,
+      "qualifying_outcomes": 132,
+      "cost_per_outcome": 5.1,
+      "secondary_value": 9.09,
+      "secondary_counts": "48/528",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_170",
+     "ad_170 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled eligible first grocery order falls and substitution rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_196",
+    "detail": "Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-04."
+   },
+   {
+    "source_id": "campaign_briefs/amazon.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_198",
+    "detail": "Eligible Atlanta placement (New Amazon Grocery customers checking ZIP-code delivery, Instagram iOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_1318",
+    "detail": "Atlanta ad_81: 78 qualifying outcomes on $673.5 spend."
+   },
+   {
+    "source_id": "secondary-report_724",
+    "detail": "Atlanta ad_81: substitution_rate 60 of 678 (8.85%)."
+   },
+   {
+    "source_id": "outcome-report_1320",
+    "detail": "Atlanta ad_170: 132 qualifying outcomes on $673.5 spend."
+   },
+   {
+    "source_id": "secondary-report_725",
+    "detail": "Atlanta ad_170: substitution_rate 48 of 528 (9.09%)."
+   },
+   {
+    "source_id": "delivery_632",
+    "detail": "ad_170 ran in Atlanta: $673.5 spend, 45,088 impressions, 1,769 clicks."
+   },
+   {
+    "source_id": "scope_199",
+    "detail": "Chicago New Amazon Grocery customers checking ZIP-code delivery (Android, age 55+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_196",
+    "detail": "Completed comparison: arm_01 ad_81 78 outcomes on $673.5, secondary 60/678; arm_02 ad_170 132 outcomes on $673.5, secondary 48/528"
+   }
+  ],
+  "rationale": "Fund $160 to ad_170 in Atlanta (cost per outcome $5.10, substitution rate 9.09% vs <= 10%)."
+ }
+}

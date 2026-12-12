@@ -1,0 +1,346 @@
+{
+ "case_id": "case_305",
+ "request": {
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ikea.md",
+   "scopes": [
+    "scope_1229",
+    "scope_1230"
+   ],
+   "eligible_scopes": [
+    "scope_1229"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_887",
+    "ad-limit_889",
+    "ad-limit_891",
+    "ad-limit_892"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_888",
+    "ad-limit_890"
+   ],
+   "comparisons": [
+    "ab-test_305"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_887": "superseded",
+    "ad-limit_889": "superseded",
+    "ad-limit_891": "creative_requirement",
+    "ad-limit_892": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_213@scope_1229#0",
+     "ad_id": "ad_213",
+     "scope_id": "scope_1229",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "source": "ad-limit_891",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.10 with the requirement (best 0.13); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_212@scope_1229#0",
+     "ad_id": "ad_212",
+     "scope_id": "scope_1229",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "source": "ad-limit_892",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.13 with the requirement (best 0.13); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_212",
+     "scope_1229"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_212",
+     "scope": {
+      "scope_id": "scope_1229"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_213",
+     "scope_id": "scope_1229",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.10 with the requirement (best 0.13); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_212",
+     "scope_id": "scope_1229",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_02",
+     "scope_id": "scope_1230",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_305"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_305",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 476
+    }
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 357
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_305",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_213) 49 qualifying outcomes on $689.43 ($14.07 each), kit_eligibility_rejection_rate 8.82% meets the 12% limit; arm_02 (ad_212) 36 qualifying outcomes on $689.43 ($19.15 each), kit_eligibility_rejection_rate 9.8% meets the 12% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_213"
+      ],
+      "delivery_ids": [
+       "delivery_2166"
+      ],
+      "spend_usd": 689.43,
+      "qualifying_outcomes": 49,
+      "cost_per_outcome": 14.07,
+      "secondary_value": 8.82,
+      "secondary_counts": "42/476",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_212"
+      ],
+      "delivery_ids": [
+       "delivery_2167"
+      ],
+      "spend_usd": 689.43,
+      "qualifying_outcomes": 36,
+      "cost_per_outcome": 19.15,
+      "secondary_value": 9.8,
+      "secondary_counts": "35/357",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_212",
+     "ad_212 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per confirmed eligible kit request falls and kit eligibility rejection rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_305",
+    "detail": "Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29."
+   },
+   {
+    "source_id": "campaign_briefs/ikea.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1229",
+    "detail": "Eligible New York City placement (Dresser owners checking whether their model qualifies, Google Ads iOS). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_5258",
+    "detail": "New York City ad_213: 49 qualifying outcomes on $689.43 spend."
+   },
+   {
+    "source_id": "secondary-report_2206",
+    "detail": "New York City ad_213: kit_eligibility_rejection_rate 42 of 476 (8.82%)."
+   },
+   {
+    "source_id": "ad-limit_891",
+    "detail": "ad_213 in New York City: Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check (max $120)."
+   },
+   {
+    "source_id": "outcome-report_5259",
+    "detail": "New York City ad_212: 36 qualifying outcomes on $689.43 spend."
+   },
+   {
+    "source_id": "secondary-report_2207",
+    "detail": "New York City ad_212: kit_eligibility_rejection_rate 35 of 357 (9.8%)."
+   },
+   {
+    "source_id": "ad-limit_892",
+    "detail": "ad_212 in New York City: Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check (max $120)."
+   },
+   {
+    "source_id": "delivery_2167",
+    "detail": "ad_212 ran in New York City: $689.43 spend, 57,679 impressions, 1,258 clicks."
+   },
+   {
+    "source_id": "scope_1230",
+    "detail": "Chicago Dresser owners checking whether their model qualifies (Android, age 45-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_305",
+    "detail": "Completed comparison: arm_01 ad_213 49 outcomes on $689.43, secondary 42/476; arm_02 ad_212 36 outcomes on $689.43, secondary 35/357"
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The model-check educ': not met (lexical). lexical match 0.10 with the requirement (best 0.13); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_212",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The model-check educ': met (lexical). lexical match 0.13 with the requirement (best 0.13); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $120 to ad_212 in New York City (cost per outcome $19.15, kit eligibility rejection rate 9.8% vs <= 12%). Not funded: ad_213 in New York City (creative requirement not met: lexical match 0.10 with the requirement (best 0.13); model verdict unavailable)."
+ }
+}

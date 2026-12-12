@@ -1,0 +1,228 @@
+{
+ "case_id": "case_312",
+ "request": {
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/red-bull.md",
+   "scopes": [
+    "scope_838",
+    "scope_839"
+   ],
+   "eligible_scopes": [
+    "scope_838",
+    "scope_839"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_268",
+    "ad-limit_269",
+    "ad-limit_271"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_270"
+   ],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_268": "superseded",
+    "ad-limit_269": "spend_cap",
+    "ad-limit_271": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_67",
+     "scope_838"
+    ],
+    [
+     "ad_68",
+     "scope_839"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_838"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_838",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_839",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_312",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 792
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_839"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 693
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_312",
+    "detail": "Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "campaign_briefs/red-bull.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_838",
+    "detail": "Eligible Greater London placement (Grocery shoppers who opened the retailer finder for a festive pack, YouTube iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "scope_839",
+    "detail": "Eligible West Midlands placement (Grocery shoppers who opened the retailer finder for a festive pack, YouTube Android). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_3369",
+    "detail": "Greater London ad_67: 198 qualifying outcomes on $941.05 spend."
+   },
+   {
+    "source_id": "secondary-report_1671",
+    "detail": "Greater London ad_67: stock_related_cancellation_rate 44 of 792 (5.56%)."
+   },
+   {
+    "source_id": "ad-limit_269",
+    "detail": "ad_67 in Greater London: Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred. (max $145)."
+   },
+   {
+    "source_id": "delivery_1602",
+    "detail": "ad_67 ran in Greater London: $941.05 spend, 126,585 impressions, 2,272 clicks."
+   },
+   {
+    "source_id": "outcome-report_3371",
+    "detail": "West Midlands ad_68: 132 qualifying outcomes on $941.05 spend."
+   },
+   {
+    "source_id": "secondary-report_1672",
+    "detail": "West Midlands ad_68: stock_related_cancellation_rate 44 of 693 (6.35%)."
+   },
+   {
+    "source_id": "ad-limit_271",
+    "detail": "ad_68 in West Midlands: Approved local backup capacity. (max $72)."
+   }
+  ],
+  "rationale": "Fund $145 to ad_67 in Greater London (cost per outcome $4.75, stock related cancellation rate 5.56% vs <= 8%)."
+ }
+}

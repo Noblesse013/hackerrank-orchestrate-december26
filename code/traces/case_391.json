@@ -1,0 +1,347 @@
+{
+ "case_id": "case_391",
+ "request": {
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. Inspect the served playback windows and the latest handoff. Explain what ran, what the trial measured, and a clean next test for the placement. Count the first paid and fulfilled grocery order once per eligible customer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amazon.md",
+   "scopes": [
+    "scope_1275",
+    "scope_1276"
+   ],
+   "eligible_scopes": [
+    "scope_1275"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_935",
+    "ad-limit_937",
+    "ad-limit_939",
+    "ad-limit_940"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_936",
+    "ad-limit_938"
+   ],
+   "comparisons": [
+    "ab-test_391"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_935": "superseded",
+    "ad-limit_937": "superseded",
+    "ad-limit_939": "creative_requirement",
+    "ad-limit_940": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_221@scope_1275#0",
+     "ad_id": "ad_221",
+     "scope_id": "scope_1275",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_939",
+     "played_window": [
+      "00:04.9",
+      "00:10.5"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_220@scope_1275#0",
+     "ad_id": "ad_220",
+     "scope_id": "scope_1275",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_940",
+     "played_window": [
+      "00:04.9",
+      "00:10.5"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [],
+   "allocations": [],
+   "unallocated_budget_usd": 160,
+   "candidate_status": [
+    {
+     "ad_id": "ad_221",
+     "scope_id": "scope_1275",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_220",
+     "scope_id": "scope_1275",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_83",
+     "scope_id": "scope_1276",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_391"
+   ],
+   "segment_deliveries": [
+    "delivery_2229",
+    "delivery_2230"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_391",
+  "allocations": [],
+  "unallocated_budget_usd": 160,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_221",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 82,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 376
+    }
+   },
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 432
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_221",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:08.9–00:10.5 scene.",
+    "reference": "00:08.9–00:10.5",
+    "reason": "That segment drew 56 CTA clicks from 6899 playbacks (0.81 per 100), the strongest in the clip.",
+    "source_id": "video-segment_617"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_391",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_221) 82 qualifying outcomes on $664.08 ($8.1 each), substitution_rate 6.38% meets the 10% limit; arm_02 (ad_220) 110 qualifying outcomes on $664.08 ($6.04 each), substitution_rate 7.41% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_221"
+      ],
+      "delivery_ids": [
+       "delivery_2229"
+      ],
+      "spend_usd": 664.08,
+      "qualifying_outcomes": 82,
+      "cost_per_outcome": 8.1,
+      "secondary_value": 6.38,
+      "secondary_counts": "24/376",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_220"
+      ],
+      "delivery_ids": [
+       "delivery_2230"
+      ],
+      "spend_usd": 664.08,
+      "qualifying_outcomes": 110,
+      "cost_per_outcome": 6.04,
+      "secondary_value": 7.41,
+      "secondary_counts": "32/432",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current creative",
+     "creative with open with the 00:08.9–00:10.5 scene"
+    ],
+    "varied": [
+     "open with the 00:08.9–00:10.5 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled eligible first grocery order falls and substitution rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_391",
+    "detail": "Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-03."
+   },
+   {
+    "source_id": "campaign_briefs/amazon.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1275",
+    "detail": "Eligible Atlanta placement (Shoppers checking available slots for a first grocery order, Instagram iPadOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5274",
+    "detail": "Atlanta ad_221: 82 qualifying outcomes on $664.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2257",
+    "detail": "Atlanta ad_221: substitution_rate 24 of 376 (6.38%)."
+   },
+   {
+    "source_id": "ad-limit_939",
+    "detail": "ad_221 in Atlanta: Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal tab (max $160)."
+   },
+   {
+    "source_id": "outcome-report_5275",
+    "detail": "Atlanta ad_220: 110 qualifying outcomes on $664.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2258",
+    "detail": "Atlanta ad_220: substitution_rate 32 of 432 (7.41%)."
+   },
+   {
+    "source_id": "ad-limit_940",
+    "detail": "ad_220 in Atlanta: Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal tab (max $160)."
+   },
+   {
+    "source_id": "scope_1276",
+    "detail": "Chicago Shoppers checking available slots for a first grocery order (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_391",
+    "detail": "Completed comparison: arm_01 ad_221 82 outcomes on $664.08, secondary 24/376; arm_02 ad_220 110 outcomes on $664.08, secondary 32/432"
+   },
+   {
+    "source_id": "video-segment_617",
+    "detail": "ad_221 00:08.9–00:10.5: 56 CTA clicks from 6899 playbacks (0.81 per 100)."
+   },
+   {
+    "source_id": "video-segment_620",
+    "detail": "ad_220 00:08.9–00:10.5: 66 CTA clicks from 6759 playbacks (0.98 per 100)."
+   },
+   {
+    "source_id": "ad_221",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The meal-planning pl': not met (lexical). lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_220",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The meal-planning pl': not met (lexical). lexical match 0.04 with the requirement (best 0.04); model verdict unavailable"
+   }
+  ],
+  "rationale": "Hold the spend: no eligible ad has a settled qualifying result that also meets the secondary limit at the cutoff. Not funded: ad_221 in Atlanta (creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable); ad_220 in Atlanta (creative requirement not met: lexical match 0.04 with the requirement (best 0.04); model verdict unavailable). $160 stays unallocated because the caps and limits do not support more spend."
+ }
+}

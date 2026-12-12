@@ -1,0 +1,269 @@
+{
+ "case_id": "case_276",
+ "request": {
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use AI factory build and infrastructure guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-21",
+  "decision_deadline": "2026-08-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/nvidia.md",
+   "scopes": [
+    "scope_1204",
+    "scope_1205"
+   ],
+   "eligible_scopes": [
+    "scope_1204"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "AI factory build and infrastructure guide message",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_46@scope_1204#0",
+     "ad_id": "ad_46",
+     "scope_id": "scope_1204",
+     "requirement": "AI factory build and infrastructure guide message",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.80 with the requirement (best 0.80); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_47@scope_1204#0",
+     "ad_id": "ad_47",
+     "scope_id": "scope_1204",
+     "requirement": "AI factory build and infrastructure guide message",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.60 with the requirement (best 0.80); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_46",
+     "scope_1204"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1204"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_1204",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_1204",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.60 with the requirement (best 0.80); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_49",
+     "scope_id": "scope_1205",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_276",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 360
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 294
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_46",
+     "ad_46 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per unique confirmed ai factory guide download falls and failed guide delivery rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_276",
+    "detail": "Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-21."
+   },
+   {
+    "source_id": "campaign_briefs/nvidia.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1204",
+    "detail": "Eligible Northeast placement (Engineering teams comparing enterprise AI infrastructure, Facebook iOS). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_4480",
+    "detail": "Northeast ad_46: 90 qualifying outcomes on $400.56 spend."
+   },
+   {
+    "source_id": "secondary-report_2179",
+    "detail": "Northeast ad_46: failed_guide_delivery_rate 18 of 360 (5%)."
+   },
+   {
+    "source_id": "delivery_2133",
+    "detail": "ad_46 ran in Northeast: $400.56 spend, 32,734 impressions, 1,046 clicks."
+   },
+   {
+    "source_id": "outcome-report_4482",
+    "detail": "Northeast ad_47: 90 qualifying outcomes on $400.56 spend."
+   },
+   {
+    "source_id": "secondary-report_2180",
+    "detail": "Northeast ad_47: failed_guide_delivery_rate 18 of 294 (6.12%)."
+   },
+   {
+    "source_id": "scope_1205",
+    "detail": "West Coast Engineering teams comparing enterprise AI infrastructure (Android, age 25-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative check vs 'AI factory build and infrastructure guide message': met (lexical). lexical match 0.80 with the requirement (best 0.80); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Creative check vs 'AI factory build and infrastructure guide message': not met (lexical). lexical match 0.60 with the requirement (best 0.80); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $120 to ad_46 in Northeast (cost per outcome $4.45, failed guide delivery rate 5% vs <= 8%). Not funded: ad_47 in Northeast (creative requirement not met: lexical match 0.60 with the requirement (best 0.80); model verdict unavailable)."
+ }
+}

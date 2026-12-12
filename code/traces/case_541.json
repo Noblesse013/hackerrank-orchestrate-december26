@@ -1,0 +1,306 @@
+{
+ "case_id": "case_541",
+ "request": {
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+  "as_of": "2026-11-14",
+  "decision_deadline": "2026-11-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/github.md",
+   "scopes": [
+    "scope_250",
+    "scope_251",
+    "scope_252"
+   ],
+   "eligible_scopes": [
+    "scope_250"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_541"
+   ],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_139",
+     "scope_250"
+    ],
+    [
+     "ad_187",
+     "scope_250"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_250"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_250",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_187",
+     "scope_id": "scope_250",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_251",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_187",
+     "scope_id": "scope_252",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_541"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_541",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "spend_usd": 425.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 276
+    }
+   },
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "spend_usd": 255.5,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 270
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_541",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence."
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+    ],
+    "finding": "arm_01 (ad_139) 65 qualifying outcomes on $425.85 ($6.55 each), workflow_verification_failure_rate 10.87% meets the 12% limit; arm_02 (ad_187) 120 qualifying outcomes on $425.85 ($3.55 each), workflow_verification_failure_rate 10.48% meets the 12% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_139"
+      ],
+      "delivery_ids": [
+       "delivery_711"
+      ],
+      "spend_usd": 425.85,
+      "qualifying_outcomes": 65,
+      "cost_per_outcome": 6.55,
+      "secondary_value": 10.87,
+      "secondary_counts": "30/276",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_187"
+      ],
+      "delivery_ids": [
+       "delivery_712",
+       "delivery_713"
+      ],
+      "spend_usd": 425.85,
+      "qualifying_outcomes": 120,
+      "cost_per_outcome": 3.55,
+      "secondary_value": 10.48,
+      "secondary_counts": "55/525",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_139",
+     "ad_139 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first verified assigned workflow after install falls and workflow verification failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_541",
+    "detail": "Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-14."
+   },
+   {
+    "source_id": "campaign_briefs/github.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_250",
+    "detail": "Eligible Northeast placement (Developers working through their first Copilot app workflow, YouTube iOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1478",
+    "detail": "Northeast ad_139: 65 qualifying outcomes on $425.85 spend."
+   },
+   {
+    "source_id": "secondary-report_809",
+    "detail": "Northeast ad_139: workflow_verification_failure_rate 30 of 276 (10.87%)."
+   },
+   {
+    "source_id": "delivery_711",
+    "detail": "ad_139 ran in Northeast: $425.85 spend, 32,123 impressions, 1,000 clicks."
+   },
+   {
+    "source_id": "outcome-report_1480",
+    "detail": "Northeast ad_187: 30 qualifying outcomes on $255.5 spend."
+   },
+   {
+    "source_id": "secondary-report_810",
+    "detail": "Northeast ad_187: workflow_verification_failure_rate 30 of 270 (11.11%)."
+   },
+   {
+    "source_id": "scope_251",
+    "detail": "West Coast Developers working through their first Copilot app workflow (Android, age 35-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "scope_252",
+    "detail": "Northeast Open prospecting outside the assigned eligibility cohort (iOS, age 35-54) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_541",
+    "detail": "Completed comparison: arm_01 ad_139 65 outcomes on $425.85, secondary 30/276; arm_02 ad_187 120 outcomes on $425.85, secondary 55/525"
+   }
+  ],
+  "rationale": "Fund $130 to ad_139 in Northeast (cost per outcome $6.55, workflow verification failure rate 10.87% vs <= 12%)."
+ }
+}

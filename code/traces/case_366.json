@@ -1,0 +1,224 @@
+{
+ "case_id": "case_366",
+ "request": {
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/att.md",
+   "scopes": [
+    "scope_517",
+    "scope_518"
+   ],
+   "eligible_scopes": [
+    "scope_517"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_106"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "conditional_test": {
+     "ad_id": "ad_28",
+     "condition": "settled qualifying count is zero"
+    },
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_106": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_29",
+     "scope_517"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_517"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated_budget_usd": 73,
+   "candidate_status": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_517",
+     "fundable": false,
+     "reason": "qualifying outcome pending at cutoff"
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_517",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_518",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft",
+    "conditional test for ad_28 not triggered (settled count is not zero)"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_366",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 518.6,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 635
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 615.8,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 530
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_366",
+    "detail": "Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-11."
+   },
+   {
+    "source_id": "campaign_briefs/att.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_517",
+    "detail": "Eligible Dallas–Fort Worth placement (Households that priced four lines on the plan calculator, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_2291",
+    "detail": "Dallas–Fort Worth ad_28: pending qualifying outcomes on $518.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1170",
+    "detail": "Dallas–Fort Worth ad_28: number_transfer_failure_rate 50 of 635 (7.87%)."
+   },
+   {
+    "source_id": "outcome-report_2290",
+    "detail": "Dallas–Fort Worth ad_29: 60 qualifying outcomes on $615.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1171",
+    "detail": "Dallas–Fort Worth ad_29: number_transfer_failure_rate 40 of 530 (7.55%)."
+   },
+   {
+    "source_id": "ad-limit_106",
+    "detail": "ad_29 in Dallas–Fort Worth: Current approved ceiling for this delivery line. (max $72)."
+   },
+   {
+    "source_id": "delivery_1102",
+    "detail": "ad_29 ran in Dallas–Fort Worth: $615.8 spend, 46,393 impressions, 2,357 clicks."
+   },
+   {
+    "source_id": "scope_518",
+    "detail": "Houston Households that priced four lines on the plan calculator (Android, age 35-54) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $72 to ad_29 in Dallas–Fort Worth (cost per outcome $10.26, number transfer failure rate 7.55% vs <= 10%). Not funded: ad_28 in Dallas–Fort Worth (qualifying outcome pending at cutoff). $73 stays unallocated because the caps and limits do not support more spend."
+ }
+}

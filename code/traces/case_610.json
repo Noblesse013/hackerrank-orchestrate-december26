@@ -1,0 +1,247 @@
+{
+ "case_id": "case_610",
+ "request": {
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/bose.md",
+   "scopes": [
+    "scope_1369",
+    "scope_1370"
+   ],
+   "eligible_scopes": [
+    "scope_1369"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "Coastal Collection open-ear earbuds still",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_123@scope_1369#0",
+     "ad_id": "ad_123",
+     "scope_id": "scope_1369",
+     "requirement": "Coastal Collection open-ear earbuds still",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.83 with the requirement (best 0.83); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_124@scope_1369#0",
+     "ad_id": "ad_124",
+     "scope_id": "scope_1369",
+     "requirement": "Coastal Collection open-ear earbuds still",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.33 with the requirement (best 0.83); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_123",
+     "scope_1369"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1369"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_1369",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_1369",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.33 with the requirement (best 0.83); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_126",
+     "scope_id": "scope_1370",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_610",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4185.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 360
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4185.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 248
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_610",
+    "detail": "Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-19."
+   },
+   {
+    "source_id": "campaign_briefs/bose.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1369",
+    "detail": "Eligible New York placement (People checking delivery for limited-edition Bose headphones and earbuds, Facebook iOS). Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_4950",
+    "detail": "New York ad_123: 112 qualifying outcomes on $518.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2368",
+    "detail": "New York ad_123: coastal_collection_return_rate 18 of 360 (5%)."
+   },
+   {
+    "source_id": "delivery_2357",
+    "detail": "ad_123 ran in New York: $518.72 spend, 49,398 impressions, 1,629 clicks."
+   },
+   {
+    "source_id": "outcome-report_4952",
+    "detail": "New York ad_124: 112 qualifying outcomes on $518.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2369",
+    "detail": "New York ad_124: coastal_collection_return_rate 12 of 248 (4.84%)."
+   },
+   {
+    "source_id": "scope_1370",
+    "detail": "Massachusetts People checking delivery for limited-edition Bose headphones and earbuds (Android, age 55+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Creative check vs 'Coastal Collection open-ear earbuds still': met (lexical). lexical match 0.83 with the requirement (best 0.83); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "Creative check vs 'Coastal Collection open-ear earbuds still': not met (lexical). lexical match 0.33 with the requirement (best 0.83); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $155 to ad_123 in New York (net value $4,185.28, coastal collection return rate 5% vs <= 8%). Not funded: ad_124 in New York (creative requirement not met: lexical match 0.33 with the requirement (best 0.83); model verdict unavailable)."
+ }
+}

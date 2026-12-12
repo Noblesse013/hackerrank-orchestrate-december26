@@ -1,0 +1,314 @@
+{
+ "case_id": "case_518",
+ "request": {
+  "case_id": "case_518",
+  "campaign_id": "campaign_27",
+  "question": "Which Northeast Creme Bar placement offers the larger positive contribution on retained baskets? Finance signed the economics for both options. Use the published offer credit and media cost, and apply the substitution ceiling before ranking. Count one paid and fulfilled order when it still contains an eligible featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": 160,
+  "objective": "net_value",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.7,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/hersheys.md",
+   "scopes": [
+    "scope_594",
+    "scope_595"
+   ],
+   "eligible_scopes": [
+    "scope_594"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_764",
+    "ad-limit_766"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_765"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_reservation",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_764": "contribution_terms",
+    "ad-limit_766": "contribution_terms"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_reservation",
+   "ranked": [
+    [
+     "ad_127",
+     "scope_594"
+    ],
+    [
+     "ad_128",
+     "scope_594"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_594"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_594",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_594",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_595",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_594",
+     "price": 160.0,
+     "projected_outcomes": 31,
+     "limit_id": "ad-limit_764",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 7.45,
+     "projected_net_value": 70.95
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_594",
+     "price": 160.0,
+     "projected_outcomes": 39,
+     "limit_id": "ad-limit_766",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 5.4,
+     "projected_net_value": 50.6
+    }
+   ]
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_518",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "net_value",
+     "value": 308.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 572
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 201.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 469
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "quote_usd": 160,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 31,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 70.95,
+     "unit": "USD",
+     "status": "projected"
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "quote_usd": 160,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 39,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 50.6,
+     "unit": "USD",
+     "status": "projected"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_127",
+     "ad_127 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained order with featured creme bar falls and featured bar substitution rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_518",
+    "detail": "Budget $160, objective net_value on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07."
+   },
+   {
+    "source_id": "campaign_briefs/hersheys.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_594",
+    "detail": "Eligible Northeast placement (Shoppers browsing both featured Creme Bar flavors, YouTube iOS). Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_2551",
+    "detail": "Northeast ad_127: 126 qualifying outcomes on $630.14 spend."
+   },
+   {
+    "source_id": "secondary-report_1287",
+    "detail": "Northeast ad_127: featured_bar_substitution_rate 44 of 572 (7.69%)."
+   },
+   {
+    "source_id": "ad-limit_764",
+    "detail": "ad_127 in Northeast: Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualifying order, after merchandise and fulfillment costs and before the per- (max $160)."
+   },
+   {
+    "source_id": "delivery_1218",
+    "detail": "ad_127 ran in Northeast: $630.14 spend, 46,549 impressions, 1,641 clicks."
+   },
+   {
+    "source_id": "outcome-report_2550",
+    "detail": "Northeast ad_128: 154 qualifying outcomes on $630.14 spend."
+   },
+   {
+    "source_id": "secondary-report_1288",
+    "detail": "Northeast ad_128: featured_bar_substitution_rate 35 of 469 (7.46%)."
+   },
+   {
+    "source_id": "ad-limit_766",
+    "detail": "ad_128 in Northeast: Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per- (max $160)."
+   },
+   {
+    "source_id": "scope_595",
+    "detail": "Toronto Shoppers browsing both featured Creme Bar flavors (Android, age 18-24) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $160 to ad_127 in Northeast (net value $308.56, featured bar substitution rate 7.69% vs <= 10%)."
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "case_id": "case_577",
+ "request": {
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/barnes-and-noble.md",
+   "scopes": [
+    "scope_630",
+    "scope_631"
+   ],
+   "eligible_scopes": [
+    "scope_630"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_51",
+     "scope_630"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_630"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_630",
+     "fundable": false,
+     "reason": "secondary 9.0% misses the <= 8% limit"
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_630",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_631",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_577",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 228,
+    "primary": {
+     "name": "net_value",
+     "value": 4736.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 81,
+     "denominator": 900
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "net_value",
+     "value": 3176.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 1200
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_577",
+    "detail": "Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "campaign_briefs/barnes-and-noble.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_630",
+    "detail": "Eligible Northeast placement (Parents and relatives checking store stock for the holiday, Instagram iOS). Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_2679",
+    "detail": "Northeast ad_50: 228 qualifying outcomes on $1191.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1344",
+    "detail": "Northeast ad_50: late_gift_delivery_rate 81 of 900 (9%)."
+   },
+   {
+    "source_id": "outcome-report_2681",
+    "detail": "Northeast ad_51: 168 qualifying outcomes on $1191.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1345",
+    "detail": "Northeast ad_51: late_gift_delivery_rate 72 of 1200 (6%)."
+   },
+   {
+    "source_id": "delivery_1276",
+    "detail": "ad_51 ran in Northeast: $1191.36 spend, 69,491 impressions, 3,085 clicks."
+   },
+   {
+    "source_id": "scope_631",
+    "detail": "Midwest Parents and relatives checking store stock for the holiday (Android, age 55+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $125 to ad_51 in Northeast (net value $3,176.64, late gift delivery rate 6% vs <= 8%). Not funded: ad_50 in Northeast (secondary 9.0% misses the <= 8% limit)."
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "case_id": "case_546",
+ "request": {
+  "case_id": "case_546",
+  "campaign_id": "campaign_06",
+  "question": "The latest performance deck credits one creative for households with four active lines and completed ports. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-12",
+  "decision_deadline": "2026-03-16",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/att.md",
+   "scopes": [
+    "scope_1008",
+    "scope_1009"
+   ],
+   "eligible_scopes": [
+    "scope_1008",
+    "scope_1009"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_422",
+    "ad-limit_423"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_422": "spend_cap",
+    "ad-limit_423": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_29",
+     "scope_1008"
+    ],
+    [
+     "ad_28",
+     "scope_1008"
+    ],
+    [
+     "ad_29",
+     "scope_1009"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1008"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1009"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated_budget_usd": 38,
+   "candidate_status": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_1008",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1008",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1009",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_546",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1008"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1009"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1008"
+    },
+    "spend_usd": 362.88,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 496
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1008"
+    },
+    "spend_usd": 362.88,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 188
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1009"
+    },
+    "spend_usd": 385.6,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 204
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_29",
+     "ad_29 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per four distinct lines active and ports complete falls and number transfer failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_546",
+    "detail": "Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-12."
+   },
+   {
+    "source_id": "campaign_briefs/att.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1008",
+    "detail": "Eligible Dallas–Fort Worth placement (Households that priced four lines on the plan calculator, Instagram iOS). Spend cap $72."
+   },
+   {
+    "source_id": "scope_1009",
+    "detail": "Eligible Houston placement (Households that priced four lines on the plan calculator, Instagram Android). Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3886",
+    "detail": "Dallas–Fort Worth ad_28: 64 qualifying outcomes on $362.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1918",
+    "detail": "Dallas–Fort Worth ad_28: number_transfer_failure_rate 40 of 496 (8.06%)."
+   },
+   {
+    "source_id": "ad-limit_422",
+    "detail": "ad_28 in Dallas–Fort Worth: Placement approval for this variant and segment. (max $72)."
+   },
+   {
+    "source_id": "outcome-report_3888",
+    "detail": "Dallas–Fort Worth ad_29: 88 qualifying outcomes on $362.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1919",
+    "detail": "Dallas–Fort Worth ad_29: number_transfer_failure_rate 16 of 188 (8.51%)."
+   },
+   {
+    "source_id": "ad-limit_423",
+    "detail": "ad_29 in Dallas–Fort Worth: Placement approval for this variant and segment. (max $72)."
+   },
+   {
+    "source_id": "delivery_1850",
+    "detail": "ad_29 ran in Dallas–Fort Worth: $362.88 spend, 22,368 impressions, 858 clicks."
+   },
+   {
+    "source_id": "outcome-report_3890",
+    "detail": "Houston ad_29: 52 qualifying outcomes on $385.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1920",
+    "detail": "Houston ad_29: number_transfer_failure_rate 12 of 204 (5.88%)."
+   },
+   {
+    "source_id": "delivery_1851",
+    "detail": "ad_29 ran in Houston: $385.6 spend, 21,432 impressions, 1,107 clicks."
+   }
+  ],
+  "rationale": "Fund $72 to ad_29 in Dallas–Fort Worth (cost per outcome $4.12, number transfer failure rate 8.51% vs <= 10%); $35 to ad_29 in Houston (cost per outcome $7.42, number transfer failure rate 5.88% vs <= 10%). $38 stays unallocated because the caps and limits do not support more spend."
+ }
+}

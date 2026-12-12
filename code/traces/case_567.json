@@ -1,0 +1,228 @@
+{
+ "case_id": "case_567",
+ "request": {
+  "case_id": "case_567",
+  "campaign_id": "campaign_08",
+  "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-05",
+  "decision_deadline": "2026-11-09",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/apple.md",
+   "scopes": [
+    "scope_1025",
+    "scope_1026"
+   ],
+   "eligible_scopes": [
+    "scope_1025",
+    "scope_1026"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_442",
+    "ad-limit_443",
+    "ad-limit_445"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_444"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_442": "superseded",
+    "ad-limit_443": "spend_cap",
+    "ad-limit_445": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_37",
+     "scope_1025"
+    ],
+    [
+     "ad_38",
+     "scope_1026"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1025"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_1025",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_38",
+     "scope_id": "scope_1026",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_567",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1025"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1025"
+    },
+    "spend_usd": 1049.22,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 4.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 783
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1026"
+    },
+    "spend_usd": 1049.22,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 855
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_567",
+    "detail": "Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-05."
+   },
+   {
+    "source_id": "campaign_briefs/apple.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1025",
+    "detail": "Eligible California placement (Phone owners comparing the upgrade price after trade-in, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "scope_1026",
+    "detail": "Eligible New York placement (Phone owners comparing the upgrade price after trade-in, Instagram Android). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_3938",
+    "detail": "California ad_37: 126 qualifying outcomes on $1049.22 spend."
+   },
+   {
+    "source_id": "secondary-report_1942",
+    "detail": "California ad_37: invalid_estimate_rate 36 of 783 (4.6%)."
+   },
+   {
+    "source_id": "ad-limit_443",
+    "detail": "ad_37 in California: Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred. (max $155)."
+   },
+   {
+    "source_id": "delivery_1873",
+    "detail": "ad_37 ran in California: $1049.22 spend, 80,235 impressions, 3,221 clicks."
+   },
+   {
+    "source_id": "outcome-report_3940",
+    "detail": "New York ad_38: 72 qualifying outcomes on $1049.22 spend."
+   },
+   {
+    "source_id": "secondary-report_1943",
+    "detail": "New York ad_38: invalid_estimate_rate 45 of 855 (5.26%)."
+   },
+   {
+    "source_id": "ad-limit_445",
+    "detail": "ad_38 in New York: Approved local backup capacity. (max $77)."
+   }
+  ],
+  "rationale": "Fund $155 to ad_37 in California (cost per outcome $8.33, invalid estimate rate 4.6% vs <= 8%)."
+ }
+}

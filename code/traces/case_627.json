@@ -1,0 +1,372 @@
+{
+ "case_id": "case_627",
+ "request": {
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/github.md",
+   "scopes": [
+    "scope_1377",
+    "scope_1378"
+   ],
+   "eligible_scopes": [
+    "scope_1377"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_833",
+    "ad-limit_835",
+    "ad-limit_837",
+    "ad-limit_838"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_834",
+    "ad-limit_836"
+   ],
+   "comparisons": [
+    "ab-test_627"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_833": "superseded",
+    "ad-limit_835": "superseded",
+    "ad-limit_837": "creative_requirement",
+    "ad-limit_838": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_202@scope_1377#0",
+     "ad_id": "ad_202",
+     "scope_id": "scope_1377",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_837",
+     "played_window": [
+      "00:02.7",
+      "00:06.2"
+     ],
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.04 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_203@scope_1377#0",
+     "ad_id": "ad_203",
+     "scope_id": "scope_1377",
+     "requirement": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "source": "ad-limit_838",
+     "played_window": [
+      "00:08.7",
+      "00:11.6"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_203",
+     "scope_1377"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_203",
+     "scope": {
+      "scope_id": "scope_1377"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_202",
+     "scope_id": "scope_1377",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.04 with the requirement (best 0.07); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_203",
+     "scope_id": "scope_1377",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_141",
+     "scope_id": "scope_1378",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_627"
+   ],
+   "segment_deliveries": [
+    "delivery_2369",
+    "delivery_2370"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_627",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 305
+    }
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 294
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_202",
+    "element": "video opening",
+    "proposed_change": "Test a cut that opens with the 00:05.2–00:06.2 scene.",
+    "reference": "00:05.2–00:06.2",
+    "reason": "That segment drew 35 CTA clicks from 4128 playbacks (0.85 per 100), the strongest in the clip.",
+    "source_id": "video-segment_575"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_627",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "finding": "arm_01 (ad_202) 47 qualifying outcomes on $419.46 ($8.92 each), workflow_verification_failure_rate 8.2% meets the 12% limit; arm_02 (ad_203) 64 qualifying outcomes on $419.46 ($6.55 each), workflow_verification_failure_rate 8.16% meets the 12% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_202"
+      ],
+      "delivery_ids": [
+       "delivery_2369"
+      ],
+      "spend_usd": 419.46,
+      "qualifying_outcomes": 47,
+      "cost_per_outcome": 8.92,
+      "secondary_value": 8.2,
+      "secondary_counts": "25/305",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_203"
+      ],
+      "delivery_ids": [
+       "delivery_2370"
+      ],
+      "spend_usd": 419.46,
+      "qualifying_outcomes": 64,
+      "cost_per_outcome": 6.55,
+      "secondary_value": 8.16,
+      "secondary_counts": "24/294",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_203",
+     "ad_203 with open with the 00:05.2–00:06.2 scene"
+    ],
+    "varied": [
+     "open with the 00:05.2–00:06.2 scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per first verified assigned workflow after install falls and workflow verification failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_627",
+    "detail": "Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-13."
+   },
+   {
+    "source_id": "campaign_briefs/github.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1377",
+    "detail": "Eligible Northeast placement (New Copilot app users checking their first workflow result, YouTube iOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_5240",
+    "detail": "Northeast ad_202: 47 qualifying outcomes on $419.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2380",
+    "detail": "Northeast ad_202: workflow_verification_failure_rate 25 of 305 (8.2%)."
+   },
+   {
+    "source_id": "ad-limit_837",
+    "detail": "ad_202 in Northeast: Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visi (max $130)."
+   },
+   {
+    "source_id": "outcome-report_5241",
+    "detail": "Northeast ad_203: 64 qualifying outcomes on $419.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2381",
+    "detail": "Northeast ad_203: workflow_verification_failure_rate 24 of 294 (8.16%)."
+   },
+   {
+    "source_id": "ad-limit_838",
+    "detail": "ad_203 in Northeast: Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visi (max $130)."
+   },
+   {
+    "source_id": "delivery_2370",
+    "detail": "ad_203 ran in Northeast: $419.46 spend, 32,470 impressions, 1,002 clicks."
+   },
+   {
+    "source_id": "scope_1378",
+    "detail": "West Coast New Copilot app users checking their first workflow result (Android, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_627",
+    "detail": "Completed comparison: arm_01 ad_202 47 outcomes on $419.46, secondary 25/305; arm_02 ad_203 64 outcomes on $419.46, secondary 24/294"
+   },
+   {
+    "source_id": "video-segment_575",
+    "detail": "ad_202 00:05.2–00:06.2: 35 CTA clicks from 4128 playbacks (0.85 per 100)."
+   },
+   {
+    "source_id": "video-segment_578",
+    "detail": "ad_203 00:10.8–00:11.6: 40 CTA clicks from 4630 playbacks (0.86 per 100)."
+   },
+   {
+    "source_id": "ad_202",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The output-verificat': not met (lexical). lexical match 0.04 with the requirement (best 0.07); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_203",
+    "detail": "Creative check vs 'Signed trafficking handoff for both trial variants in this placement. The output-verificat': met (lexical). lexical match 0.07 with the requirement (best 0.07); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $130 to ad_203 in Northeast (cost per outcome $6.55, workflow verification failure rate 8.16% vs <= 12%). Not funded: ad_202 in Northeast (creative requirement not met: lexical match 0.04 with the requirement (best 0.07); model verdict unavailable)."
+ }
+}

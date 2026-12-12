@@ -1,0 +1,224 @@
+{
+ "case_id": "case_406",
+ "request": {
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/lovable.md",
+   "scopes": [
+    "scope_534",
+    "scope_535"
+   ],
+   "eligible_scopes": [
+    "scope_534"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_108"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "conditional_test": {
+     "ad_id": "ad_113",
+     "condition": "settled qualifying count is zero"
+    },
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_108": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_114",
+     "scope_534"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_534"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated_budget_usd": 73,
+   "candidate_status": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_534",
+     "fundable": false,
+     "reason": "qualifying outcome pending at cutoff"
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_534",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_535",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft",
+    "conditional test for ad_113 not triggered (settled count is not zero)"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_406",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 352.45,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 459
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 418.5,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 321
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_406",
+    "detail": "Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+   },
+   {
+    "source_id": "campaign_briefs/lovable.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_534",
+    "detail": "Eligible Northeast placement (New builders who opened the starter project, LinkedIn iOS). Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_2350",
+    "detail": "Northeast ad_113: pending qualifying outcomes on $352.45 spend."
+   },
+   {
+    "source_id": "secondary-report_1196",
+    "detail": "Northeast ad_113: post_publish_verification_failure_rate 34 of 459 (7.41%)."
+   },
+   {
+    "source_id": "outcome-report_2349",
+    "detail": "Northeast ad_114: 50 qualifying outcomes on $418.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "Northeast ad_114: post_publish_verification_failure_rate 24 of 321 (7.48%)."
+   },
+   {
+    "source_id": "ad-limit_108",
+    "detail": "ad_114 in Northeast: Current approved ceiling for this delivery line. (max $72)."
+   },
+   {
+    "source_id": "delivery_1128",
+    "detail": "ad_114 ran in Northeast: $418.5 spend, 24,891 impressions, 571 clicks."
+   },
+   {
+    "source_id": "scope_535",
+    "detail": "West Coast New builders who opened the starter project (Android, age 25-34) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $72 to ad_114 in Northeast (cost per outcome $8.37, post publish verification failure rate 7.48% vs <= 10%). Not funded: ad_113 in Northeast (qualifying outcome pending at cutoff). $73 stays unallocated because the caps and limits do not support more spend."
+ }
+}

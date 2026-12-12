@@ -1,0 +1,209 @@
+{
+ "case_id": "case_555",
+ "request": {
+  "case_id": "case_555",
+  "campaign_id": "campaign_14",
+  "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/draftkings.md",
+   "scopes": [
+    "scope_619"
+   ],
+   "eligible_scopes": [
+    "scope_619"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_120"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "min_confirmed_outcomes": 10,
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_120": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_64",
+     "scope_619"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_619"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated_budget_usd": 70,
+   "candidate_status": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_619",
+     "fundable": false,
+     "reason": "qualifying outcome pending at cutoff"
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_619",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_555",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 130
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_555",
+    "detail": "Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15."
+   },
+   {
+    "source_id": "campaign_briefs/draftkings.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_619",
+    "detail": "Eligible designated area A placement (Eligible first-time app users following football, Facebook iOS). Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_2639",
+    "detail": "designated area A ad_63: pending qualifying outcomes on $110.92 spend."
+   },
+   {
+    "source_id": "secondary-report_1326",
+    "detail": "designated area A ad_63: install_eligibility_rejection_rate 3 of 130 (2.31%)."
+   },
+   {
+    "source_id": "outcome-report_2638",
+    "detail": "designated area A ad_64: 12 qualifying outcomes on $110.92 spend."
+   },
+   {
+    "source_id": "secondary-report_1327",
+    "detail": "designated area A ad_64: install_eligibility_rejection_rate 2 of 100 (2%)."
+   },
+   {
+    "source_id": "ad-limit_120",
+    "detail": "ad_64 in designated area A: Current approved ceiling for this delivery line. (max $70)."
+   },
+   {
+    "source_id": "delivery_1258",
+    "detail": "ad_64 ran in designated area A: $110.92 spend, 8,355 impressions, 310 clicks."
+   }
+  ],
+  "rationale": "Fund $70 to ad_64 in designated area A (cost per outcome $9.24, install eligibility rejection rate 2% vs <= 5%). Not funded: ad_63 in designated area A (qualifying outcome pending at cutoff). $70 stays unallocated because the caps and limits do not support more spend."
+ }
+}

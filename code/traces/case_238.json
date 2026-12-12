@@ -1,0 +1,213 @@
+{
+ "case_id": "case_238",
+ "request": {
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/puma.md",
+   "scopes": [
+    "scope_444"
+   ],
+   "eligible_scopes": [
+    "scope_444"
+   ],
+   "deliveries": 2,
+   "visible_limits": [
+    "ad-limit_95"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "min_confirmed_outcomes": 9,
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_95": "spend_cap"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_97",
+     "scope_444"
+    ],
+    [
+     "ad_98",
+     "scope_444"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_444"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_444",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_444",
+     "fundable": true,
+     "reason": "fundable"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_238",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 69
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 88
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_238",
+    "detail": "Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14."
+   },
+   {
+    "source_id": "campaign_briefs/puma.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_444",
+    "detail": "Eligible Colorado placement (Early-access subscribers with no PUMA app purchase, Google Ads iOS). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_2035",
+    "detail": "Colorado ad_97: 20 qualifying outcomes on $120.13 spend."
+   },
+   {
+    "source_id": "secondary-report_1058",
+    "detail": "Colorado ad_97: seven_day_uninstall_rate 5 of 69 (7.25%)."
+   },
+   {
+    "source_id": "delivery_989",
+    "detail": "ad_97 ran in Colorado: $120.13 spend, 7,693 impressions, 218 clicks."
+   },
+   {
+    "source_id": "outcome-report_2033",
+    "detail": "Colorado ad_98: 11 qualifying outcomes on $120.13 spend."
+   },
+   {
+    "source_id": "secondary-report_1059",
+    "detail": "Colorado ad_98: seven_day_uninstall_rate 7 of 88 (7.95%)."
+   },
+   {
+    "source_id": "ad-limit_95",
+    "detail": "ad_98 in Colorado: Current approved ceiling for this delivery line. (max $65)."
+   }
+  ],
+  "rationale": "Fund $130 to ad_97 in Colorado (cost per outcome $6.01, seven day uninstall rate 7.25% vs <= 10%)."
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "case_id": "case_513",
+ "request": {
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run. Credit each paid featured-drink order once after fulfillment.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/chagee.md",
+   "scopes": [
+    "scope_1323",
+    "scope_1324"
+   ],
+   "eligible_scopes": [
+    "scope_1323"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_655",
+    "ad-limit_656",
+    "ad-limit_658",
+    "ad-limit_659"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_657",
+    "ad-limit_660"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_655": "superseded",
+    "ad-limit_656": "creative_requirement",
+    "ad-limit_658": "superseded",
+    "ad-limit_659": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_102@scope_1323#0",
+     "ad_id": "ad_102",
+     "scope_id": "scope_1323",
+     "requirement": "Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+     "source": "ad-limit_659",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.10 with the requirement (best 0.10); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_101@scope_1323#0",
+     "ad_id": "ad_101",
+     "scope_id": "scope_1323",
+     "requirement": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+     "source": "ad-limit_656",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.14 with the requirement (best 0.14); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_102",
+     "scope_1323"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1323"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_1323",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_1323",
+     "fundable": false,
+     "reason": "secondary 8.91% misses the <= 8% limit"
+    },
+    {
+     "ad_id": "ad_106",
+     "scope_id": "scope_1324",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_513",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 306
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 31,
+     "denominator": 348
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_102",
+     "ad_102 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per fulfilled paid featured tiramisu drink order falls and paid pickup cancellation rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_513",
+    "detail": "Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "campaign_briefs/chagee.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1323",
+    "detail": "Eligible Los Angeles placement (Local tea shoppers checking what they can order for pickup, Facebook iOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_4821",
+    "detail": "Los Angeles ad_102: 138 qualifying outcomes on $736.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 18 of 306 (5.88%)."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "ad_102 in Los Angeles: Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. (max $135)."
+   },
+   {
+    "source_id": "delivery_2295",
+    "detail": "ad_102 ran in Los Angeles: $736.08 spend, 51,846 impressions, 1,290 clicks."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "Los Angeles ad_101: 138 qualifying outcomes on $736.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 31 of 348 (8.91%)."
+   },
+   {
+    "source_id": "ad-limit_656",
+    "detail": "ad_101 in Los Angeles: The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placemen (max $135)."
+   },
+   {
+    "source_id": "scope_1324",
+    "detail": "Orange County Local tea shoppers checking what they can order for pickup (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Ho Chi Minh City on 2026-07-15: $749.52 spend, 1,192 clicks, 120 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1081",
+    "detail": "delivery_740 next_step_started = 488 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1082",
+    "detail": "delivery_740 fulfilled_mint_drink_pickup_order = 120 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Hanoi on 2026-07-16: $936.84 spend, 1,908 clicks, 216 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1083",
+    "detail": "delivery_741 next_step_started = 456 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1084",
+    "detail": "delivery_741 fulfilled_mint_drink_pickup_order = 216 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative check vs 'Cross-check this unit against the same placement sign-off. The current pickup card must sh': met (lexical). lexical match 0.10 with the requirement (best 0.10); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Creative check vs 'The current pickup card must show both matcha presentations together, including the green-': met (lexical). lexical match 0.14 with the requirement (best 0.14); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $135 to ad_102 in Los Angeles (cost per outcome $5.33, paid pickup cancellation rate 5.88% vs <= 8%). Not funded: ad_101 in Los Angeles (secondary 8.91% misses the <= 8% limit)."
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "case_id": "case_160",
+ "request": {
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2050 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-13",
+  "decision_deadline": "2026-12-15",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cadbury.md",
+   "scopes": [
+    "scope_1144",
+    "scope_1145"
+   ],
+   "eligible_scopes": [
+    "scope_1144"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "reference_delivery_ids": [
+     "delivery_2050"
+    ],
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_21",
+     "scope_1144"
+    ],
+    [
+     "ad_23",
+     "scope_1144"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1144"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_1144",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1144",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1145",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_160",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 19,
+     "denominator": 475
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 520
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_21",
+     "ad_21 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per confirmed eligible gift claim falls and rejected eligible area claim rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_160",
+    "detail": "Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-13."
+   },
+   {
+    "source_id": "campaign_briefs/cadbury.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1144",
+    "detail": "Eligible Greater London placement (Christmas gift shoppers checking how to claim a bar, Facebook iOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_4301",
+    "detail": "Greater London ad_21: 140 qualifying outcomes on $1135.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2104",
+    "detail": "Greater London ad_21: rejected_eligible_area_claim_rate 19 of 475 (4%)."
+   },
+   {
+    "source_id": "delivery_2047",
+    "detail": "ad_21 ran in Greater London: $1135.4 spend, 73,910 impressions, 900 clicks."
+   },
+   {
+    "source_id": "outcome-report_4303",
+    "detail": "Greater London ad_23: 100 qualifying outcomes on $1135.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2105",
+    "detail": "Greater London ad_23: rejected_eligible_area_claim_rate 30 of 520 (5.77%)."
+   },
+   {
+    "source_id": "scope_1145",
+    "detail": "West Midlands Christmas gift shoppers checking how to claim a bar (Android, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_726",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-01: $358.64 spend, 776 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1053",
+    "detail": "delivery_726 next_step_started = 376 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1054",
+    "detail": "delivery_726 fulfilled_paid_chocolate_gift_order = 72 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_727",
+    "detail": "Reference ad_20 (Lindt) in West Midlands on 2026-12-03: $516.15 spend, 1,071 clicks, 153 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1055",
+    "detail": "delivery_727 next_step_started = 441 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1056",
+    "detail": "delivery_727 fulfilled_paid_chocolate_gift_order = 153 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2050",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $735.84 spend, 1,539 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4307",
+    "detail": "delivery_2050 outbound_click = 1539 (Paid outbound clicks. Reporting window 2026-11-26 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4308",
+    "detail": "delivery_2050 fulfilled_paid_chocolate_gift_order = 72 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $895.7 spend, 1,420 clicks, 80 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "delivery_2096 engagement_interaction = 1710 (All counted interactions, including clicks and reactions. Reporting window 2026-11-19 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4404",
+    "detail": "delivery_2096 fulfilled_paid_chocolate_gift_order = 80 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   }
+  ],
+  "rationale": "Fund $135 to ad_21 in Greater London (cost per outcome $8.11, rejected eligible area claim rate 4% vs <= 8%)."
+ }
+}

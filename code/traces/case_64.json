@@ -1,0 +1,247 @@
+{
+ "case_id": "case_64",
+ "request": {
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-27",
+  "decision_deadline": "2026-08-30",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/linkedin.md",
+   "scopes": [
+    "scope_1089",
+    "scope_1090"
+   ],
+   "eligible_scopes": [
+    "scope_1089"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "views-without-conversions creative and copy",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_131@scope_1089#0",
+     "ad_id": "ad_131",
+     "scope_id": "scope_1089",
+     "requirement": "views-without-conversions creative and copy",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.00 with the requirement (best 0.75); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_132@scope_1089#0",
+     "ad_id": "ad_132",
+     "scope_id": "scope_1089",
+     "requirement": "views-without-conversions creative and copy",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.75 with the requirement (best 0.75); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_132",
+     "scope_1089"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1089"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_1089",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.00 with the requirement (best 0.75); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_1089",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_134",
+     "scope_id": "scope_1090",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_64",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "spend_usd": 294.12,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 204
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "spend_usd": 294.12,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 252
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_64",
+    "detail": "Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27."
+   },
+   {
+    "source_id": "campaign_briefs/linkedin.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1089",
+    "detail": "Eligible Texas placement (Marketing leads who have yet to publish their first sandbox ad, LinkedIn macOS). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_4142",
+    "detail": "Texas ad_131: 36 qualifying outcomes on $294.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2038",
+    "detail": "Texas ad_131: first_sandbox_publish_failure_rate 16 of 204 (7.84%)."
+   },
+   {
+    "source_id": "outcome-report_4144",
+    "detail": "Texas ad_132: 36 qualifying outcomes on $294.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2039",
+    "detail": "Texas ad_132: first_sandbox_publish_failure_rate 16 of 252 (6.35%)."
+   },
+   {
+    "source_id": "delivery_1972",
+    "detail": "ad_132 ran in Texas: $294.12 spend, 21,640 impressions, 784 clicks."
+   },
+   {
+    "source_id": "scope_1090",
+    "detail": "New York Marketing leads who have yet to publish their first sandbox ad (macOS, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Creative check vs 'views-without-conversions creative and copy': not met (lexical). lexical match 0.00 with the requirement (best 0.75); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Creative check vs 'views-without-conversions creative and copy': met (lexical). lexical match 0.75 with the requirement (best 0.75); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $120 to ad_132 in Texas (cost per outcome $8.17, first sandbox publish failure rate 6.35% vs <= 10%). Not funded: ad_131 in Texas (creative requirement not met: lexical match 0.00 with the requirement (best 0.75); model verdict unavailable)."
+ }
+}

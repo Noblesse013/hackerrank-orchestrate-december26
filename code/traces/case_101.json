@@ -1,0 +1,280 @@
+{
+ "case_id": "case_101",
+ "request": {
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/chagee.md",
+   "scopes": [
+    "scope_1113",
+    "scope_1114"
+   ],
+   "eligible_scopes": [
+    "scope_1113"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_649",
+    "ad-limit_650",
+    "ad-limit_652",
+    "ad-limit_653"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_651",
+    "ad-limit_654"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_649": "superseded",
+    "ad-limit_650": "spend_cap",
+    "ad-limit_652": "superseded",
+    "ad-limit_653": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_101@scope_1113#0",
+     "ad_id": "ad_101",
+     "scope_id": "scope_1113",
+     "requirement": "Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "source": "ad-limit_653",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.27 with the requirement (best 0.27); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_101",
+     "scope_1113"
+    ],
+    [
+     "ad_102",
+     "scope_1113"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_1113"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_1113",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_1113",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_106",
+     "scope_id": "scope_1114",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_101",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 357
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 406
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_101",
+    "detail": "Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "campaign_briefs/chagee.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1113",
+    "detail": "Eligible Los Angeles placement (Local tea shoppers checking what they can order for pickup, Facebook iOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_4213",
+    "detail": "Los Angeles ad_102: 161 qualifying outcomes on $709.17 spend."
+   },
+   {
+    "source_id": "secondary-report_2068",
+    "detail": "Los Angeles ad_102: paid_pickup_cancellation_rate 21 of 357 (5.88%)."
+   },
+   {
+    "source_id": "ad-limit_650",
+    "detail": "ad_102 in Los Angeles: The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or a (max $135)."
+   },
+   {
+    "source_id": "outcome-report_4215",
+    "detail": "Los Angeles ad_101: 161 qualifying outcomes on $709.17 spend."
+   },
+   {
+    "source_id": "secondary-report_2069",
+    "detail": "Los Angeles ad_101: paid_pickup_cancellation_rate 21 of 406 (5.17%)."
+   },
+   {
+    "source_id": "ad-limit_653",
+    "detail": "ad_101 in Los Angeles: Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topp (max $135)."
+   },
+   {
+    "source_id": "delivery_2006",
+    "detail": "ad_101 ran in Los Angeles: $709.17 spend, 59,630 impressions, 1,969 clicks."
+   },
+   {
+    "source_id": "scope_1114",
+    "detail": "Orange County Local tea shoppers checking what they can order for pickup (Android, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Ho Chi Minh City on 2026-07-15: $749.52 spend, 1,192 clicks, 120 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1081",
+    "detail": "delivery_740 next_step_started = 488 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1082",
+    "detail": "delivery_740 fulfilled_mint_drink_pickup_order = 120 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Reference ad_105 (Gong cha Vietnam) in Hanoi on 2026-07-16: $936.84 spend, 1,908 clicks, 216 fulfilled_mint_drink_pickup_order. Not a usable benchmark: peer brand Gong cha Vietnam; measures fulfilled_mint_drink_pickup_order instead of fulfilled_paid_featured_tiramisu_drink_order; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1083",
+    "detail": "delivery_741 next_step_started = 456 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1084",
+    "detail": "delivery_741 fulfilled_mint_drink_pickup_order = 216 (One fulfilled paid pickup order including a featured mint drink.)"
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Creative check vs 'Cross-check this unit against the same placement sign-off. The participating shops can saf': met (lexical). lexical match 0.27 with the requirement (best 0.27); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $135 to ad_101 in Los Angeles (cost per outcome $4.40, paid pickup cancellation rate 5.17% vs <= 8%)."
+ }
+}

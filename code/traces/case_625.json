@@ -1,0 +1,353 @@
+{
+ "case_id": "case_625",
+ "request": {
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/renault.md",
+   "scopes": [
+    "scope_1375",
+    "scope_1376"
+   ],
+   "eligible_scopes": [
+    "scope_1375"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_691",
+    "ad-limit_692",
+    "ad-limit_694",
+    "ad-limit_695"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_693",
+    "ad-limit_696"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_691": "superseded",
+    "ad-limit_692": "creative_requirement",
+    "ad-limit_694": "superseded",
+    "ad-limit_695": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_75@scope_1375#0",
+     "ad_id": "ad_75",
+     "scope_id": "scope_1375",
+     "requirement": "Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "source": "ad-limit_695",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.11 with the requirement (best 0.11); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_76@scope_1375#0",
+     "ad_id": "ad_76",
+     "scope_id": "scope_1375",
+     "requirement": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "source": "ad-limit_692",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.30 with the requirement (best 0.30); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_75",
+     "scope_1375"
+    ],
+    [
+     "ad_76",
+     "scope_1375"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_1375"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_1375",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_1375",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_169",
+     "scope_id": "scope_1376",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_625",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 250
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 29,
+     "denominator": 203
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_75",
+     "ad_75 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per attended eligible kangoo e tech test drive falls and dealer no show rate stays <= 18% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_625",
+    "detail": "Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+   },
+   {
+    "source_id": "campaign_briefs/renault.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1375",
+    "detail": "Eligible Greater London placement (Local tradespeople weighing an electric van test drive, Google Ads iOS). Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_4968",
+    "detail": "Greater London ad_75: 60 qualifying outcomes on $376.3 spend."
+   },
+   {
+    "source_id": "secondary-report_2377",
+    "detail": "Greater London ad_75: dealer_no_show_rate 35 of 250 (14%)."
+   },
+   {
+    "source_id": "ad-limit_695",
+    "detail": "ad_75 in Greater London: Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork  (max $155)."
+   },
+   {
+    "source_id": "delivery_2366",
+    "detail": "ad_75 ran in Greater London: $376.3 spend, 41,323 impressions, 1,359 clicks."
+   },
+   {
+    "source_id": "outcome-report_4970",
+    "detail": "Greater London ad_76: 60 qualifying outcomes on $376.3 spend."
+   },
+   {
+    "source_id": "secondary-report_2378",
+    "detail": "Greater London ad_76: dealer_no_show_rate 29 of 203 (14.29%)."
+   },
+   {
+    "source_id": "ad-limit_692",
+    "detail": "ad_76 in Greater London: This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the p (max $128)."
+   },
+   {
+    "source_id": "scope_1376",
+    "detail": "West Midlands Local tradespeople weighing an electric van test drive (Android, age 25-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_730",
+    "detail": "Reference ad_77 (Ford Pro UK) in Greater London on 2026-04-16: $516.1 spend, 1,010 clicks, 50 attended_ranger_test_drive. Not a usable benchmark: peer brand Ford Pro UK; measures attended_ranger_test_drive instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1061",
+    "detail": "delivery_730 next_step_started = 360 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1062",
+    "detail": "delivery_730 attended_ranger_test_drive = 50 (An eligible buyer attended a booked Ranger test drive.)"
+   },
+   {
+    "source_id": "delivery_731",
+    "detail": "Reference ad_77 (Ford Pro UK) in West Midlands on 2026-04-15: $441.55 spend, 830 clicks, 30 attended_ranger_test_drive. Not a usable benchmark: peer brand Ford Pro UK; measures attended_ranger_test_drive instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1063",
+    "detail": "delivery_731 next_step_started = 210 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1064",
+    "detail": "delivery_731 attended_ranger_test_drive = 30 (An eligible buyer attended a booked Ranger test drive.)"
+   },
+   {
+    "source_id": "delivery_732",
+    "detail": "Reference ad_78 (Ford Pro UK) in Greater London on 2026-04-13: $77 spend, 102 clicks, 6 qualified_e_transit_enquiry. Not a usable benchmark: peer brand Ford Pro UK; measures qualified_e_transit_enquiry instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1065",
+    "detail": "delivery_732 next_step_started = 59 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1066",
+    "detail": "delivery_732 qualified_e_transit_enquiry = 6 (A company submitted an eligible E-Transit quote enquiry.)"
+   },
+   {
+    "source_id": "delivery_733",
+    "detail": "Reference ad_78 (Ford Pro UK) in West Midlands on 2026-04-16: $566.08 spend, 1,024 clicks, 144 qualified_e_transit_enquiry. Not a usable benchmark: peer brand Ford Pro UK; measures qualified_e_transit_enquiry instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1067",
+    "detail": "delivery_733 next_step_started = 376 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1068",
+    "detail": "delivery_733 qualified_e_transit_enquiry = 144 (A company submitted an eligible E-Transit quote enquiry.)"
+   },
+   {
+    "source_id": "delivery_2211",
+    "detail": "Reference ad_78 (Ford Pro UK) in Greater London on 2026-04-15: $85 spend, 270 clicks, 8 qualified_e_transit_enquiry. Not a usable benchmark: peer brand Ford Pro UK; measures qualified_e_transit_enquiry instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4646",
+    "detail": "delivery_2211 outbound_click = 270 (Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15.)"
+   },
+   {
+    "source_id": "outcome-report_4647",
+    "detail": "delivery_2211 qualified_e_transit_enquiry = 8 (Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry.)"
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Creative check vs 'Cross-check this unit against the same placement sign-off. This direct-booking flight uses': met (lexical). lexical match 0.11 with the requirement (best 0.11); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Creative check vs 'This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in t': met (lexical). lexical match 0.30 with the requirement (best 0.30); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $155 to ad_75 in Greater London (cost per outcome $6.27, dealer no show rate 14% vs <= 18%)."
+ }
+}

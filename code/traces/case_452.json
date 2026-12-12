@@ -1,0 +1,257 @@
+{
+ "case_id": "case_452",
+ "request": {
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amul.md",
+   "scopes": [
+    "scope_1296",
+    "scope_1297",
+    "scope_1298"
+   ],
+   "eligible_scopes": [
+    "scope_1296",
+    "scope_1297"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "Parbhani participating parlour wording and storefront creative",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_71@scope_1296#0",
+     "ad_id": "ad_71",
+     "scope_id": "scope_1296",
+     "requirement": "Parbhani participating parlour wording and storefront creative",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_72@scope_1297#0",
+     "ad_id": "ad_72",
+     "scope_id": "scope_1297",
+     "requirement": "Parbhani participating parlour wording and storefront creative",
+     "source": "request",
+     "played_window": null,
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.80 with the requirement (best 0.80); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_71",
+     "scope_1296"
+    ],
+    [
+     "ad_72",
+     "scope_1297"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1296"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1296",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1297",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_73",
+     "scope_id": "scope_1298",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_452",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1296"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1296"
+    },
+    "spend_usd": 488.52,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 312
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1297"
+    },
+    "spend_usd": 488.52,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 300
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_452",
+    "detail": "Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-21."
+   },
+   {
+    "source_id": "campaign_briefs/amul.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1296",
+    "detail": "Eligible Nashik placement (Nearby shoppers looking at the parlour flavours, Facebook Android). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1297",
+    "detail": "Eligible Parbhani placement (Nearby shoppers looking at the parlour flavours, Facebook iOS). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_4747",
+    "detail": "Nashik ad_71: 96 qualifying outcomes on $488.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2284",
+    "detail": "Nashik ad_71: invalid_campaign_code_rate 24 of 312 (7.69%)."
+   },
+   {
+    "source_id": "delivery_2259",
+    "detail": "ad_71 ran in Nashik: $488.52 spend, 76,323 impressions, 2,223 clicks."
+   },
+   {
+    "source_id": "outcome-report_4749",
+    "detail": "Parbhani ad_72: 96 qualifying outcomes on $488.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2285",
+    "detail": "Parbhani ad_72: invalid_campaign_code_rate 24 of 300 (8%)."
+   },
+   {
+    "source_id": "scope_1298",
+    "detail": "Nashik Nearby shoppers looking at the parlour flavours (Android, age 55+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Creative check vs 'Parbhani participating parlour wording and storefront creative': met (lexical). lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Creative check vs 'Parbhani participating parlour wording and storefront creative': met (lexical). lexical match 0.80 with the requirement (best 0.80); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $150 to ad_71 in Nashik (cost per outcome $5.09, invalid campaign code rate 7.69% vs <= 10%)."
+ }
+}

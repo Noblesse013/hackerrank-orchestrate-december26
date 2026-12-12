@@ -1,0 +1,232 @@
+{
+ "case_id": "case_49",
+ "request": {
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/amul.md",
+   "scopes": [
+    "scope_666",
+    "scope_667",
+    "scope_668",
+    "scope_669"
+   ],
+   "eligible_scopes": [
+    "scope_666",
+    "scope_668"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_72",
+     "scope_666"
+    ],
+    [
+     "ad_71",
+     "scope_668"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_666"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_666",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_667",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_668",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_669",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_49",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 316
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_668"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 296
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_49",
+    "detail": "Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+   },
+   {
+    "source_id": "campaign_briefs/amul.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_666",
+    "detail": "Eligible Parbhani placement (Nearby customers who opened the Amul parlour menu, Facebook iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_668",
+    "detail": "Eligible Nashik placement (Nearby customers who opened the Amul parlour menu, Facebook Android). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_2811",
+    "detail": "Parbhani ad_72: 64 qualifying outcomes on $382.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1404",
+    "detail": "Parbhani ad_72: invalid_campaign_code_rate 24 of 316 (7.59%)."
+   },
+   {
+    "source_id": "delivery_1335",
+    "detail": "ad_72 ran in Parbhani: $382.88 spend, 58,029 impressions, 2,052 clicks."
+   },
+   {
+    "source_id": "scope_667",
+    "detail": "Parbhani Nearby customers who opened the Amul parlour menu (web, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_2815",
+    "detail": "Nashik ad_71: 44 qualifying outcomes on $382.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1406",
+    "detail": "Nashik ad_71: invalid_campaign_code_rate 20 of 296 (6.76%)."
+   },
+   {
+    "source_id": "scope_669",
+    "detail": "Nashik Nearby customers who opened the Amul parlour menu (web, age 25-34) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $150 to ad_72 in Parbhani (cost per outcome $5.98, invalid campaign code rate 7.59% vs <= 10%)."
+ }
+}

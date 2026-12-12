@@ -1,0 +1,336 @@
+{
+ "case_id": "case_197",
+ "request": {
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "question": "Greater London Renault dealers have room for one paid media reservation. Use the signed booking windows to estimate which one is likely to bring more eligible businesses in for an attended E-Tech drive. Count one attended drive in the featured Kangoo E-Tech electric trim per eligible business. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "budget_usd": 155,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/renault.md",
+   "scopes": [
+    "scope_417",
+    "scope_418"
+   ],
+   "eligible_scopes": [
+    "scope_417"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_725",
+    "ad-limit_726",
+    "ad-limit_727"
+   ],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_block",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_725": "block_quote",
+    "ad-limit_726": "superseded",
+    "ad-limit_727": "block_quote"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_block",
+   "ranked": [
+    [
+     "ad_76",
+     "scope_417"
+    ],
+    [
+     "ad_75",
+     "scope_417"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_417"
+     },
+     "allocation_usd": 142
+    }
+   ],
+   "unallocated_budget_usd": 13,
+   "candidate_status": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_417",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_417",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_418",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_417",
+     "price": 69.0,
+     "projected_outcomes": 20,
+     "limit_id": "ad-limit_725",
+     "eligible": true
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_417",
+     "price": 142.0,
+     "projected_outcomes": 32,
+     "limit_id": "ad-limit_727",
+     "eligible": true
+    }
+   ]
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_197",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "allocation_usd": 142
+   }
+  ],
+  "unallocated_budget_usd": 13,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "spend_usd": 432.6,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 130,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 249
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "spend_usd": 432.6,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 100,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 196
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "quote_usd": 69,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 20,
+     "unit": "count",
+     "status": "projected"
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "quote_usd": 142,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 32,
+     "unit": "count",
+     "status": "projected"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_197",
+    "detail": "Budget $155, objective max_confirmed_outcomes on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+   },
+   {
+    "source_id": "campaign_briefs/renault.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_417",
+    "detail": "Eligible Greater London placement (Small fleet buyers who opened a participating dealer page, Instagram iOS). No scope-level spend cap; the budget and ad notes bound spend."
+   },
+   {
+    "source_id": "outcome-report_1938",
+    "detail": "Greater London ad_75: 130 qualifying outcomes on $432.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1018",
+    "detail": "Greater London ad_75: dealer_no_show_rate 39 of 249 (15.66%)."
+   },
+   {
+    "source_id": "ad-limit_725",
+    "detail": "ad_75 in Greater London: Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included (max $69)."
+   },
+   {
+    "source_id": "outcome-report_1940",
+    "detail": "Greater London ad_76: 100 qualifying outcomes on $432.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1019",
+    "detail": "Greater London ad_76: dealer_no_show_rate 30 of 196 (15.31%)."
+   },
+   {
+    "source_id": "ad-limit_727",
+    "detail": "ad_76 in Greater London: Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include (max $142)."
+   },
+   {
+    "source_id": "delivery_950",
+    "detail": "ad_76 ran in Greater London: $432.6 spend, 35,723 impressions, 820 clicks."
+   },
+   {
+    "source_id": "scope_418",
+    "detail": "Lyon Small fleet buyers who opened a participating dealer page (Android, age 18+) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_730",
+    "detail": "Reference ad_77 (Ford Pro UK) in Greater London on 2026-04-16: $516.1 spend, 1,010 clicks, 50 attended_ranger_test_drive. Not a usable benchmark: peer brand Ford Pro UK; measures attended_ranger_test_drive instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1061",
+    "detail": "delivery_730 next_step_started = 360 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1062",
+    "detail": "delivery_730 attended_ranger_test_drive = 50 (An eligible buyer attended a booked Ranger test drive.)"
+   },
+   {
+    "source_id": "delivery_731",
+    "detail": "Reference ad_77 (Ford Pro UK) in West Midlands on 2026-04-15: $441.55 spend, 830 clicks, 30 attended_ranger_test_drive. Not a usable benchmark: peer brand Ford Pro UK; measures attended_ranger_test_drive instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1063",
+    "detail": "delivery_731 next_step_started = 210 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1064",
+    "detail": "delivery_731 attended_ranger_test_drive = 30 (An eligible buyer attended a booked Ranger test drive.)"
+   },
+   {
+    "source_id": "delivery_732",
+    "detail": "Reference ad_78 (Ford Pro UK) in Greater London on 2026-04-13: $77 spend, 102 clicks, 6 qualified_e_transit_enquiry. Not a usable benchmark: peer brand Ford Pro UK; measures qualified_e_transit_enquiry instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1065",
+    "detail": "delivery_732 next_step_started = 59 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1066",
+    "detail": "delivery_732 qualified_e_transit_enquiry = 6 (A company submitted an eligible E-Transit quote enquiry.)"
+   },
+   {
+    "source_id": "delivery_733",
+    "detail": "Reference ad_78 (Ford Pro UK) in West Midlands on 2026-04-16: $566.08 spend, 1,024 clicks, 144 qualified_e_transit_enquiry. Not a usable benchmark: peer brand Ford Pro UK; measures qualified_e_transit_enquiry instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1067",
+    "detail": "delivery_733 next_step_started = 376 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1068",
+    "detail": "delivery_733 qualified_e_transit_enquiry = 144 (A company submitted an eligible E-Transit quote enquiry.)"
+   },
+   {
+    "source_id": "delivery_2211",
+    "detail": "Reference ad_78 (Ford Pro UK) in Greater London on 2026-04-15: $85 spend, 270 clicks, 8 qualified_e_transit_enquiry. Not a usable benchmark: peer brand Ford Pro UK; measures qualified_e_transit_enquiry instead of attended_eligible_kangoo_e_tech_test_drive; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4646",
+    "detail": "delivery_2211 outbound_click = 270 (Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15.)"
+   },
+   {
+    "source_id": "outcome-report_4647",
+    "detail": "delivery_2211 qualified_e_transit_enquiry = 8 (Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry.)"
+   }
+  ],
+  "rationale": "Fund $142 to ad_76 in Greater London (max confirmed outcomes 100, dealer no show rate 15.31% vs <= 18%). $13 stays unallocated because the caps and limits do not support more spend."
+ }
+}

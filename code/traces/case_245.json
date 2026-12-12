@@ -1,0 +1,314 @@
+{
+ "case_id": "case_245",
+ "request": {
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": 150,
+  "objective": "net_value",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.75,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/dailyobjects.md",
+   "scopes": [
+    "scope_449",
+    "scope_450"
+   ],
+   "eligible_scopes": [
+    "scope_449"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_743",
+    "ad-limit_745"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_744"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "booking_mode": "single_reservation",
+    "projection": "floor(price * historical outcomes / historical spend)",
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_743": "contribution_terms",
+    "ad-limit_745": "contribution_terms"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "single_reservation",
+   "ranked": [
+    [
+     "ad_33",
+     "scope_449"
+    ],
+    [
+     "ad_34",
+     "scope_449"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_449"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_449",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_449",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_450",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_449",
+     "price": 150.0,
+     "projected_outcomes": 20,
+     "limit_id": "ad-limit_743",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 9.75,
+     "projected_net_value": 45.0
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_449",
+     "price": 150.0,
+     "projected_outcomes": 24,
+     "limit_id": "ad-limit_745",
+     "eligible": true,
+     "value_per_outcome_net_of_incentive": 6.65,
+     "projected_net_value": 9.6
+    }
+   ]
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_245",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "net_value",
+     "value": 216.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 472
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "value": 70.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 345
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "quote_usd": 150,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 20,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 45.0,
+     "unit": "USD",
+     "status": "projected"
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "quote_usd": 150,
+    "primary": {
+     "name": "projected_qualifying_outcomes",
+     "value": 24,
+     "unit": "count",
+     "status": "projected"
+    },
+    "projected_net_value": {
+     "name": "projected_net_value",
+     "value": 9.6,
+     "unit": "USD",
+     "status": "projected"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_33",
+     "ad_33 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per retained eligible stack case order falls and eligible case return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_245",
+    "detail": "Budget $150, objective net_value on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+   },
+   {
+    "source_id": "campaign_briefs/dailyobjects.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_449",
+    "detail": "Eligible Mumbai placement (DailyObjects visitors comparing Stack case finishes, Facebook iOS). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_2052",
+    "detail": "Mumbai ad_33: 90 qualifying outcomes on $661.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1066",
+    "detail": "Mumbai ad_33: eligible_case_return_rate 36 of 472 (7.63%)."
+   },
+   {
+    "source_id": "ad-limit_743",
+    "detail": "ad_33 in Mumbai: Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per (max $150)."
+   },
+   {
+    "source_id": "delivery_997",
+    "detail": "ad_33 ran in Mumbai: $661.25 spend, 92,043 impressions, 2,105 clicks."
+   },
+   {
+    "source_id": "outcome-report_2051",
+    "detail": "Mumbai ad_34: 110 qualifying outcomes on $661.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1067",
+    "detail": "Mumbai ad_34: eligible_case_return_rate 25 of 345 (7.25%)."
+   },
+   {
+    "source_id": "ad-limit_745",
+    "detail": "ad_34 in Mumbai: Signed account finance terms for this full $150 booking. Contribution is $7.40 per qualifying order, after merchandise and fulfillment costs and before the per- (max $150)."
+   },
+   {
+    "source_id": "scope_450",
+    "detail": "Dubai DailyObjects visitors comparing Stack case finishes (iOS, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $150 to ad_33 in Mumbai (net value $216.25, eligible case return rate 7.63% vs <= 10%)."
+ }
+}

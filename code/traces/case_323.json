@@ -1,0 +1,215 @@
+{
+ "case_id": "case_323",
+ "request": {
+  "case_id": "case_323",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ikea.md",
+   "scopes": [
+    "scope_490",
+    "scope_491"
+   ],
+   "eligible_scopes": [
+    "scope_490"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_05",
+     "scope_490"
+    ],
+    [
+     "ad_01",
+     "scope_490"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_490"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_490",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_490",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_491",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_323",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 129
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 104
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_323",
+    "detail": "Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29."
+   },
+   {
+    "source_id": "campaign_briefs/ikea.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_490",
+    "detail": "Eligible New York City placement (eligible dresser owners, Facebook iOS). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_2200",
+    "detail": "New York City ad_01: 13 qualifying outcomes on $111.83 spend."
+   },
+   {
+    "source_id": "secondary-report_1130",
+    "detail": "New York City ad_01: kit_eligibility_rejection_rate 12 of 129 (9.3%)."
+   },
+   {
+    "source_id": "outcome-report_2199",
+    "detail": "New York City ad_05: 17 qualifying outcomes on $111.83 spend."
+   },
+   {
+    "source_id": "secondary-report_1131",
+    "detail": "New York City ad_05: kit_eligibility_rejection_rate 10 of 104 (9.62%)."
+   },
+   {
+    "source_id": "delivery_1062",
+    "detail": "ad_05 ran in New York City: $111.83 spend, 7,798 impressions, 333 clicks."
+   },
+   {
+    "source_id": "scope_491",
+    "detail": "Toronto eligible dresser owners (Android, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $120 to ad_05 in New York City (cost per outcome $6.58, kit eligibility rejection rate 9.62% vs <= 12%)."
+ }
+}

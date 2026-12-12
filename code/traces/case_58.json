@@ -1,0 +1,300 @@
+{
+ "case_id": "case_58",
+ "request": {
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/linkedin.md",
+   "scopes": [
+    "scope_241",
+    "scope_242",
+    "scope_243"
+   ],
+   "eligible_scopes": [
+    "scope_241"
+   ],
+   "deliveries": 4,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [
+    "ab-test_58"
+   ],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_131",
+     "scope_241"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_241"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_241",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_184",
+     "scope_id": "scope_241",
+     "fundable": false,
+     "reason": "qualifying outcome pending at cutoff"
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_242",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [
+    "ab-test_58"
+   ],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_58",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 315
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 570
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence."
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+    ],
+    "finding": "arm_01 (ad_131) 55 qualifying outcomes on $615.9 ($11.2 each), first_sandbox_publish_failure_rate 8.89% meets the 10% limit; arm_02 (ad_184) pending qualifying outcomes on $615.9, first_sandbox_publish_failure_rate 8.77% meets the 10% limit.",
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_131"
+      ],
+      "delivery_ids": [
+       "delivery_697"
+      ],
+      "spend_usd": 615.9,
+      "qualifying_outcomes": 55,
+      "cost_per_outcome": 11.2,
+      "secondary_value": 8.89,
+      "secondary_counts": "28/315",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_184"
+      ],
+      "delivery_ids": [
+       "delivery_698",
+       "delivery_699"
+      ],
+      "spend_usd": 615.9,
+      "qualifying_outcomes": null,
+      "cost_per_outcome": null,
+      "secondary_value": 8.77,
+      "secondary_counts": "50/570",
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ]
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_131",
+     "ad_131 with the single creative element in question"
+    ],
+    "varied": [
+     "the single creative element in question"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "copy",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch only if cost per verified first sandbox campaign published falls and first sandbox publish failure rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_58",
+    "detail": "Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28."
+   },
+   {
+    "source_id": "campaign_briefs/linkedin.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_241",
+    "detail": "Eligible Texas placement (B2B marketers building their first Campaign Manager draft, LinkedIn web). Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "Texas ad_131: 55 qualifying outcomes on $615.9 spend."
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "Texas ad_131: first_sandbox_publish_failure_rate 28 of 315 (8.89%)."
+   },
+   {
+    "source_id": "delivery_697",
+    "detail": "ad_131 ran in Texas: $615.9 spend, 35,519 impressions, 1,096 clicks."
+   },
+   {
+    "source_id": "outcome-report_5213",
+    "detail": "Texas ad_184: pending qualifying outcomes on $615.9 spend."
+   },
+   {
+    "source_id": "outcome-report_5215",
+    "detail": "Texas ad_184: pending qualifying outcomes on $615.9 spend."
+   },
+   {
+    "source_id": "secondary-report_796",
+    "detail": "Texas ad_184: first_sandbox_publish_failure_rate 50 of 570 (8.77%)."
+   },
+   {
+    "source_id": "secondary-report_797",
+    "detail": "Texas ad_184: first_sandbox_publish_failure_rate 50 of 570 (8.77%)."
+   },
+   {
+    "source_id": "scope_242",
+    "detail": "New York B2B marketers building their first Campaign Manager draft (web, age 35-44) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ab-test_58",
+    "detail": "Completed comparison: arm_01 ad_131 55 outcomes on $615.9, secondary 28/315; arm_02 ad_184 None outcomes on $615.9, secondary 50/570"
+   }
+  ],
+  "rationale": "Fund $120 to ad_131 in Texas (cost per outcome $11.20, first sandbox publish failure rate 8.89% vs <= 10%). Not funded: ad_184 in Texas (qualifying outcome pending at cutoff)."
+ }
+}

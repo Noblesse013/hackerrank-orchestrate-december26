@@ -1,0 +1,211 @@
+{
+ "case_id": "case_209",
+ "request": {
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "question": "Ramp’s Northeast team is nearly out of demo slots. Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "target_company_share_of_booked_demos",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 80
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/ramp.md",
+   "scopes": [
+    "scope_425",
+    "scope_426"
+   ],
+   "eligible_scopes": [
+    "scope_425"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_55",
+     "scope_425"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_425"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_425",
+     "fundable": false,
+     "reason": "secondary 77.5% misses the >= 80% limit"
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_425",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_426",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_209",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 77.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": false,
+     "numerator": 93,
+     "denominator": 120
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 82.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": true,
+     "numerator": 99,
+     "denominator": 120
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_209",
+    "detail": "Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, target_company_share_of_booked_demos >= 80%, cutoff 2026-01-15."
+   },
+   {
+    "source_id": "campaign_briefs/ramp.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_425",
+    "detail": "Eligible Northeast placement (Controllers looking for a way to assign AI spend by team, LinkedIn Windows). Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1966",
+    "detail": "Northeast ad_54: 150 qualifying outcomes on $425.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2506",
+    "detail": "Northeast ad_54: target_company_share_of_booked_demos 93 of 120 (77.5%)."
+   },
+   {
+    "source_id": "outcome-report_1968",
+    "detail": "Northeast ad_55: 114 qualifying outcomes on $425.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2508",
+    "detail": "Northeast ad_55: target_company_share_of_booked_demos 99 of 120 (82.5%)."
+   },
+   {
+    "source_id": "delivery_962",
+    "detail": "ad_55 ran in Northeast: $425.46 spend, 30,080 impressions, 1,040 clicks."
+   },
+   {
+    "source_id": "scope_426",
+    "detail": "Singapore Controllers looking for a way to assign AI spend by team (Windows, age 18+) is not an eligible scope for this request."
+   }
+  ],
+  "rationale": "Fund $130 to ad_55 in Northeast (cost per outcome $3.73, target company share of booked demos 82.5% vs >= 80%). Not funded: ad_54 in Northeast (secondary 77.5% misses the >= 80% limit)."
+ }
+}

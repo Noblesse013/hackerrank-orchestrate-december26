@@ -1,0 +1,222 @@
+{
+ "case_id": "case_599",
+ "request": {
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/fanout.md",
+   "scopes": [
+    "scope_1358",
+    "scope_1359"
+   ],
+   "eligible_scopes": [
+    "scope_1358"
+   ],
+   "deliveries": 3,
+   "visible_limits": [],
+   "hidden_after_cutoff": [],
+   "comparisons": [],
+   "ms": 0
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "creative_requirement": "calendar-first text proof with no checklist",
+    "_source": "rules"
+   },
+   "limit_kinds": {},
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_58@scope_1358#0",
+     "ad_id": "ad_58",
+     "scope_id": "scope_1358",
+     "requirement": "calendar-first text proof with no checklist",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_61@scope_1358#0",
+     "ad_id": "ad_61",
+     "scope_id": "scope_1358",
+     "requirement": "calendar-first text proof with no checklist",
+     "source": "request",
+     "played_window": null,
+     "satisfied": false,
+     "method": "lexical",
+     "reason": "lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [],
+   "allocations": [],
+   "unallocated_budget_usd": 135,
+   "candidate_status": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_1358",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1358",
+     "fundable": false,
+     "reason": "creative requirement not met: lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+    },
+    {
+     "ad_id": "ad_59",
+     "scope_id": "scope_1359",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_599",
+  "allocations": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 434
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 427
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_599",
+    "detail": "Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09."
+   },
+   {
+    "source_id": "campaign_briefs/fanout.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1358",
+    "detail": "Eligible US Eastern placement (Teams checking the preview before publishing to both channels, Fanout macOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_4918",
+    "detail": "US Eastern ad_58: 105 qualifying outcomes on $581.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2356",
+    "detail": "US Eastern ad_58: two_channel_publication_failure_rate 42 of 434 (9.68%)."
+   },
+   {
+    "source_id": "outcome-report_4920",
+    "detail": "US Eastern ad_61: 105 qualifying outcomes on $581.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2357",
+    "detail": "US Eastern ad_61: two_channel_publication_failure_rate 35 of 427 (8.2%)."
+   },
+   {
+    "source_id": "scope_1359",
+    "detail": "US Pacific Teams checking the preview before publishing to both channels (macOS, age 25-34) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Creative check vs 'calendar-first text proof with no checklist': not met (lexical). lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Creative check vs 'calendar-first text proof with no checklist': not met (lexical). lexical match 0.20 with the requirement (best 0.20); model verdict unavailable"
+   }
+  ],
+  "rationale": "Hold the spend: no eligible ad has a settled qualifying result that also meets the secondary limit at the cutoff. Not funded: ad_58 in US Eastern (creative requirement not met: lexical match 0.20 with the requirement (best 0.20); model verdict unavailable); ad_61 in US Eastern (creative requirement not met: lexical match 0.20 with the requirement (best 0.20); model verdict unavailable). $135 stays unallocated because the caps and limits do not support more spend."
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "case_id": "case_614",
+ "request": {
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide which current cut can run. Explain what you would keep in a shorter version. Count only eligible gift claims confirmed for dispatch.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "steps": [
+  {
+   "step": "retrieve",
+   "tool": "build_pack",
+   "brief": "campaign_briefs/cadbury.md",
+   "scopes": [
+    "scope_1373",
+    "scope_1374"
+   ],
+   "eligible_scopes": [
+    "scope_1373"
+   ],
+   "deliveries": 3,
+   "visible_limits": [
+    "ad-limit_679",
+    "ad-limit_680",
+    "ad-limit_682",
+    "ad-limit_683"
+   ],
+   "hidden_after_cutoff": [
+    "ad-limit_681",
+    "ad-limit_684"
+   ],
+   "comparisons": [],
+   "ms": 1
+  },
+  {
+   "step": "interpret",
+   "source": "rules",
+   "model": null,
+   "constraints": {
+    "_source": "rules"
+   },
+   "limit_kinds": {
+    "ad-limit_679": "superseded",
+    "ad-limit_680": "creative_requirement",
+    "ad-limit_682": "superseded",
+    "ad-limit_683": "creative_requirement"
+   },
+   "notes": [
+    "model reading unavailable; using pattern reading only"
+   ]
+  },
+  {
+   "step": "inspect_creative",
+   "checks": [
+    {
+     "item_id": "ad_21@scope_1373#0",
+     "ad_id": "ad_21",
+     "scope_id": "scope_1373",
+     "requirement": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+     "source": "ad-limit_680",
+     "played_window": [
+      "00:00.0",
+      "00:06.1"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.21 with the requirement (best 0.21); model verdict unavailable"
+    },
+    {
+     "item_id": "ad_23@scope_1373#0",
+     "ad_id": "ad_23",
+     "scope_id": "scope_1373",
+     "requirement": "Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+     "source": "ad-limit_683",
+     "played_window": [
+      "00:00.0",
+      "00:10.0"
+     ],
+     "satisfied": true,
+     "method": "lexical",
+     "reason": "lexical match 0.08 with the requirement (best 0.08); model verdict unavailable"
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "standard",
+   "ranked": [
+    [
+     "ad_21",
+     "scope_1373"
+    ],
+    [
+     "ad_23",
+     "scope_1373"
+    ]
+   ],
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 116
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 19
+    }
+   ],
+   "unallocated_budget_usd": 0,
+   "candidate_status": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_1373",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1373",
+     "fundable": true,
+     "reason": "fundable"
+    },
+    {
+     "ad_id": "ad_18",
+     "scope_id": "scope_1374",
+     "fundable": false,
+     "reason": "scope not eligible for this client"
+    }
+   ],
+   "quotes": []
+  },
+  {
+   "step": "analyze",
+   "comparisons": [],
+   "segment_deliveries": [
+    "delivery_2363",
+    "delivery_2364"
+   ],
+   "test": null
+  },
+  {
+   "step": "write",
+   "draft_model": null,
+   "used_model_rationale": false,
+   "used_model_creative": false,
+   "validation_notes": [
+    "no model draft"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_614",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 116
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 19
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 352
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_614",
+    "detail": "Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11."
+   },
+   {
+    "source_id": "campaign_briefs/cadbury.md",
+    "detail": "Campaign brief: goal, qualifying outcome and budget."
+   },
+   {
+    "source_id": "scope_1373",
+    "detail": "Eligible Greater London placement (People looking for a participating Secret Santa poster, Instagram iOS). Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_4962",
+    "detail": "Greater London ad_21: 144 qualifying outcomes on $770.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2374",
+    "detail": "Greater London ad_21: rejected_eligible_area_claim_rate 24 of 480 (5%)."
+   },
+   {
+    "source_id": "ad-limit_680",
+    "detail": "ad_21 in Greater London: Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. (max $116)."
+   },
+   {
+    "source_id": "delivery_2363",
+    "detail": "ad_21 ran in Greater London: $770.24 spend, 63,289 impressions, 1,673 clicks."
+   },
+   {
+    "source_id": "outcome-report_4964",
+    "detail": "Greater London ad_23: 144 qualifying outcomes on $770.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2375",
+    "detail": "Greater London ad_23: rejected_eligible_area_claim_rate 16 of 352 (4.55%)."
+   },
+   {
+    "source_id": "ad-limit_683",
+    "detail": "ad_23 in Greater London: Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and th (max $135)."
+   },
+   {
+    "source_id": "delivery_2364",
+    "detail": "ad_23 ran in Greater London: $770.24 spend, 67,849 impressions, 1,883 clicks."
+   },
+   {
+    "source_id": "scope_1374",
+    "detail": "West Midlands People looking for a participating Secret Santa poster (Android, age 18-24) is not an eligible scope for this request."
+   },
+   {
+    "source_id": "delivery_726",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-01: $358.64 spend, 776 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1053",
+    "detail": "delivery_726 next_step_started = 376 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1054",
+    "detail": "delivery_726 fulfilled_paid_chocolate_gift_order = 72 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_727",
+    "detail": "Reference ad_20 (Lindt) in West Midlands on 2026-12-03: $516.15 spend, 1,071 clicks, 153 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_1055",
+    "detail": "delivery_727 next_step_started = 441 (Tracked starts of the next step in the peer exercise.)"
+   },
+   {
+    "source_id": "outcome-report_1056",
+    "detail": "delivery_727 fulfilled_paid_chocolate_gift_order = 153 (A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2050",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $735.84 spend, 1,539 clicks, 72 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4307",
+    "detail": "delivery_2050 outbound_click = 1539 (Paid outbound clicks. Reporting window 2026-11-26 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4308",
+    "detail": "delivery_2050 fulfilled_paid_chocolate_gift_order = 72 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Reference ad_20 (Lindt) in Greater London on 2026-12-02: $895.7 spend, 1,420 clicks, 80 fulfilled_paid_chocolate_gift_order. Not a usable benchmark: peer brand Lindt; measures fulfilled_paid_chocolate_gift_order instead of confirmed_eligible_gift_claim; not a bookable scope for this client."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "delivery_2096 engagement_interaction = 1710 (All counted interactions, including clicks and reactions. Reporting window 2026-11-19 through 2026-12-02.)"
+   },
+   {
+    "source_id": "outcome-report_4404",
+    "detail": "delivery_2096 fulfilled_paid_chocolate_gift_order = 80 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.)"
+   },
+   {
+    "source_id": "video-segment_465",
+    "detail": "ad_21 00:03.3–00:04.8: 220 CTA clicks from 14948 playbacks (1.47 per 100)."
+   },
+   {
+    "source_id": "video-segment_501",
+    "detail": "ad_23 00:04.0–00:10.0: 288 CTA clicks from 8477 playbacks (3.4 per 100)."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative check vs 'Talent window for the live postal booth is cleared. Keep both the physical Postal Service ': met (lexical). lexical match 0.21 with the requirement (best 0.21); model verdict unavailable"
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Creative check vs 'Cross-check this unit against the same placement sign-off. Talent window for the live post': met (lexical). lexical match 0.08 with the requirement (best 0.08); model verdict unavailable"
+   }
+  ],
+  "rationale": "Fund $116 to ad_21 in Greater London (cost per outcome $5.35, rejected eligible area claim rate 5% vs <= 8%); $19 to ad_23 in Greater London (cost per outcome $5.35, rejected eligible area claim rate 4.55% vs <= 8%)."
+ }
+}
